@@ -32,7 +32,8 @@
 .admin-page-menu[data-item-tone="mint"] { --item-ink:var(--green); --item-tint:var(--tint-green); }
 .admin-page-menu[data-item-tone="amber"] { --item-ink:#bd7351; --item-tint:var(--tint-amber); }
 .admin-page-menu[data-item-tone="rose"] { --item-ink:var(--red); --item-tint:#fff0f5; }
-.admin-page-menu { display:grid; grid-template-columns:32px minmax(0,1fr) 12px; align-items:center;
+.admin-page-menu { display:grid; inline-size:100%; box-sizing:border-box;
+  grid-template-columns:32px minmax(0,1fr) 12px; align-items:center;
   gap:10px; min-block-size:58px; padding:10px 12px; border:0; border-radius:10px;
   background:transparent; color:var(--text-soft); text-align:start; text-decoration:none;
   transition:background-color 160ms ease,color 160ms ease; }
@@ -40,7 +41,8 @@
   border-radius:9px; color:var(--item-ink); background:var(--item-tint); }
 .admin-page-menu__icon svg { display:block; inline-size:17px; block-size:17px; }
 .admin-page-menu__copy { min-inline-size:0; }
-.admin-page-menu__copy b { display:block; font:550 13px/1.5 var(--sans); }
+.admin-page-menu__copy b { display:block; font:550 13px/1.5 var(--sans);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .admin-page-menu__copy small { display:block; margin-block-start:4px; color:var(--muted); font:400 12px/1.5 var(--sans); }
 .admin-page-menu__arrow { inline-size:12px; block-size:12px; color:var(--faint); }
 .admin-page-menu:hover:not(:disabled):not([aria-disabled="true"]) { background:var(--tint-blue); }
@@ -59,6 +61,36 @@
 ```
 
 结构为菜单入口下的`.admin-page-menu__icon`、`.admin-page-menu__copy`（含b与small）与`.admin-page-menu__arrow`。每个入口设置data-item-tone，图标与纯装饰箭头aria-hidden；链接禁用时仅aria-disabled不够，还须在目标项目阻止导航或呈现说明文字。小屏目录可变为上方可展开导航或可滚动列表，保留分类色、完整名称与当前项，不能挤压右侧表单。
+
+<a id="clean-admin-page-menu-layout"></a>
+
+## 页内导航防挤压：外层列宽与内部文字列同时验收
+
+配置分类／资料子导航采用正常横向文字阅读，**禁止菜单名或“参数”等短说明被挤成每行一个汉字的竖长条**。这与用户主动收起的主侧栏不是同一种状态；不能因为页内空间不足，擅自把分类菜单变成窄图标栏。仅凭截图不推定具体原因，接入时检查实际Grid轨道、Flex收缩、按钮内部wrapper及全局样式。
+
+- 桌面页内目录通常216–256px宽（本节片段216–248px），正文为minmax(0,1fr)，组间gap18px；这是新组合的默认值，已有文档目录256px、用户中心228px等明确专用值优先。Flex实现时目录不参与压缩；不能让正文的长ID、表格或控件反向挤瘪导航。正文及其必要嵌套容器min-inline-size:0，长表格／代码只在自身区域滚动。
+- 导航入口占满可用列宽，不能让button的shrink-to-fit、固定窄宽、max-width或库内wrapper把文字列挤成十几像素。正常菜单为图标固定列＋可伸缩文字列＋可选箭头列；“参数”等辅助说明位于文字列下方，不另建一条逐字换行的窄列。没有箭头时移除对应元素及空轨道，不留下虚假留白。
+- 2–8字普通名称默认一行完整显示；标题不继承word-break:break-all、overflow-wrap:anywhere、竖向writing-mode或固定字符宽度。超长名称先检查并修正布局，确实超过合理列宽才尾省略并提供本套自定义Tooltip／键盘与触屏完整查看入口；不能用省略号掩盖普通短名称也放不下的问题。较长说明按完整词句自然换行，允许行高增长，不强制单行或裁掉关键业务含义。
+- 按当前组件的实际可用宽度切换布局；当目录＋间距＋可读正文放不下（默认容器约880px以下）时，将目录放到正文上方，保留完整名称、分类色和真实选中态，可采用现有的可展开导航。无需依靠浏览器整体变窄才触发；嵌套面板、侧栏展开和200%缩放也要适配。不能靠缩小字号、整页缩放或body横向裁切维持两列。
+- 导航滚动条只在内容确实溢出时出现，位于容器内且不侵占文字列；恢复宽度后，菜单不保留错误的单字列宽或多行高度。选中与hover不能改变列宽、padding或字重而制造跳动。
+
+以下是目标项目可映射的最小外层结构：`.admin-page-layout-container`包住`.admin-page-layout`，后者依次包含`.admin-page-directory`和`.admin-page-content`；菜单放入目录，业务表单放入正文。断点按实际内容调整，菜单本身继续复用上方片段，不能只有外框宽而内部wrapper仍窄。
+
+```css
+.admin-page-layout-container { min-inline-size:0; container:admin-page-layout / inline-size; }
+.admin-page-layout { display:grid; grid-template-columns:minmax(216px,248px) minmax(0,1fr);
+  align-items:start; gap:18px; min-inline-size:0; }
+.admin-page-directory, .admin-page-content { min-inline-size:0; }
+.admin-page-directory .admin-page-menu { writing-mode:horizontal-tb; }
+@container admin-page-layout (max-width:880px) {
+  .admin-page-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+}
+@media(max-width:960px) {
+  .admin-page-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+}
+```
+
+验收1920／1280／768／390视口与桌面内嵌700px容器、长中文／英文名称、200%缩放、侧栏展开／收起、浅深主题及有无滚动条。普通短名称和“参数”必须横排，图标／标题／说明不互相挤压；正文不过界，窄容器确实转上下布局且导航可操作。截图中的单字竖列属于阻断交付的布局错误，不能以数据功能正常、外框宽度正确或全局未溢出判定通过。顶部“更多工具”一类入口同时按[工具按钮防挤压合同](admin-components.md#clean-admin-toolbar-layout)核对。
 
 <a id="clean-admin-segmented"></a>
 
