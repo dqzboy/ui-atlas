@@ -27,6 +27,8 @@
 | 普通主／次按钮 | hover改表面／边界，按下scale(.975)，松开恢复 | transform120ms ease；背景／阴影160ms ease | 禁用不执行也不按压，焦点环保留；标题操作38px高 |
 | 箭头蓝底展开按钮 | hover或focus-visible：左蓝块铺满、三点出现、白字；离开收回 | width300ms spring；文字／三点180ms ease；按压150ms | 下方有完整片段，外层宽度不变化 |
 | 图标／表格操作按钮 | hover显背景与边界，按下轻移或缩放 | 160–200ms ease；表格按下translateY(1px) | 不能改变整行布局，保留操作名称 |
+| 勾选与切换项 | 仅真实checked变化更新小框／拇指；点击无关空白不播放动画、不闪标签选区 | 沿用已有库的局部状态过渡，不给整行active／ripple／transition:all | 按[点击稳定合同](admin-components.md#clean-admin-checkbox-click-stability)检查快速连击／双击、label一次切换、键盘focus-visible；不重挂载、不强制blur、不反复清空选区 |
+| 高风险删除 | 确认对象→真实二级认证→服务端删除成功后移除记录及补位 | 沿用Dialog与忙碌按钮时序，减弱动态直接更新结果 | 按[删除合同](admin-components.md#clean-admin-delete-step-up)执行；不在认证完成前播放删除动画或乐观移除，不以动画／第二次确认／滑动验证替代再认证；失败保留记录，晚到响应不越过取消 |
 | 侧栏项 | hover浅蓝，选中蓝色渐变，标签／图标／计数与背景同步换色 | hover背景120ms ease、阴影160ms；选中前景不补间 | active由当前路由驱动；按组件规范防闪动，不给菜单文字叠加淡入淡出或重挂载 |
 | 侧栏折叠／手机导航 | 桌面64px窄栏与完整栏互换；手机从左进入 | width／transform260ms spring | 桌面由侧栏内部按钮控制88px／256px壳层；窄屏由顶栏入口打开模态导航，背景不可交互、焦点返回 |
 | 打开的页面页签 | 标记移动到当前页签的位置并匹配宽度 | transform／width300ms spring，文字160ms | ResizeObserver与rAF测量；不滚动整个文档、不夺焦点 |

@@ -505,6 +505,46 @@ disabled可让**整框**使用panel-muted，不能只让两端变灰；同时禁
 | Segmented | 高38、padding4、外11内7圆角，共享蓝渐变indicator，单项字11–12 | 同组等分短文案，默认值有效；选中标签／图标／计数在hover、按下和focus-visible时仍为白色，蓝底不能被白色hover面覆盖，按钮保持透明；未选蓝字；键盘可达；280ms移动；完整状态CSS见admin-navigation |
 | Toggle／Chip | 28–32高紧凑标签、左右8–10、圆角7，未选浅面／选中浅蓝蓝字 | 多选和单选通过实际语义表达；删除chip有独立按钮名称，不因hover才让触屏用户看到删除 |
 
+<a id="clean-admin-checkbox-click-stability"></a>
+
+### 勾选项点击边界与防闪烁
+
+后台表单／弹窗中的Checkbox、Radio和Switch在点击周围空白、其他字段、按钮或非关联说明文字时，**控件及其短标签不得因这些点击闪选中蓝底、短暂显示标签选区、抖动、重播勾选动画或改变值**。尤其检查快速重复点击与双击：不能像录屏那样让勾选框旁的短标签文字被反复选中／取消选中，制造蓝色块闪烁。必须区分文字选区、:active／焦点涟漪和真实checked变化；仅凭视频不推定具体DOM或事件原因，修改目标项目时检查实际节点与事件。
+
+- 命中范围是控件及其明确关联的label／选项卡；点击可见label切换一次是正常行为，不能将“框外不切换”误写成禁止label操作。普通短选项用inline-flex／fit-content标签和合理命中padding，不把label透明铺满整行／整张弹窗。明确整卡可选的选择卡按其卡片合同保留整卡命中，不能因此取消合法入口。标签里有帮助链接／按钮时独立放在label外，不冒泡切换选项。
+- 使用原生input＋关联label或已有可靠库，并由同一个checked状态驱动；不同时在父行onClick、label点击和input change里分别取反，不在pointerdown预切换、blur回滚或用定时器复原。点击无关空白不focus／blur来回切换选项，不重挂载整行、不重置key、不重播入场／勾选动画；正常Tab离开只移除焦点反馈，不改变值。
+- 仅短交互标签及其装饰在自身组件作用域设user-select:none（需要时含-webkit-user-select），避免双击／连击误出蓝色文字选区；可复制的字段值、长说明、帮助文字、错误消息、表格和正文仍保持可选择。不能全局user-select:none、透明::selection、每次点击removeAllRanges、阻止整个弹窗pointerdown默认行为或强制blur来掩盖闪烁。input保留原生键盘、触屏、屏幕阅读器与正常焦点。
+- 不给整个label／父行套:active蓝色背景、focus-within大光晕、ripple或transition:all；普通选项文字不随checked／focus变粗、变宽或闪透明。选中反馈只在实际勾选变化时作用于小框／拇指和设计明确的选择面。自定义外观使用:focus-visible显示局部键盘焦点，不用:focus让鼠标点击每次闪一圈；保留原生焦点或库的可靠键盘焦点，不全局outline:none。
+
+下例只展示普通短标签的命中与选择范围，无库时可直接映射；已有库将class映射到真实label／caption，不另套一层会重复切换的click处理。
+
+```html
+<label class="admin-check" for="show-in-directory">
+  <input id="show-in-directory" type="checkbox" name="showInDirectory" />
+  <span class="admin-check__caption">在列表中显示此项目</span>
+</label>
+<p class="admin-check-help">说明文字可正常选择和复制。</p>
+```
+
+```css
+.admin-check {
+  display:inline-flex; align-items:center; gap:8px;
+  inline-size:fit-content; max-inline-size:100%; min-block-size:44px;
+  margin:0; padding:0 4px; background:transparent; cursor:pointer;
+  -webkit-user-select:none; user-select:none;
+}
+.admin-check > input {
+  flex:0 0 16px; inline-size:16px; block-size:16px; margin:0;
+  accent-color:var(--accent-link); cursor:inherit;
+} /* 保留原生focus-visible，不另加父行涟漪或强制blur */
+.admin-check__caption { color:var(--text); font:400 13px/1.5 var(--sans); }
+.admin-check:has(input:disabled) { color:var(--muted); cursor:not-allowed; }
+.admin-check:has(input:disabled) .admin-check__caption { color:inherit; }
+.admin-check-help { -webkit-user-select:text; user-select:text; }
+```
+
+验收checked／unchecked／indeterminate／disabled、浅深主题：先勾选，再在label外右侧空白、上下说明、其他输入及弹窗空白处单击／双击／快速连击，逐帧检查pointerdown至稳定约300ms。非命中区域的操作前后checked与业务值不变、change事件为0、标签无选区蓝块、框／文字不闪色／位移；点击控件或关联label各只触发一次预期切换，Space可切换、Tab焦点仍清楚。长说明拖选／复制、独立帮助链接、表单提交仍正常；未操作实际业务页面时注明只验证了示例。
+
 长说明选项使用纵向Radio或选择卡，每项边框面与标题说明成组，间距10–12、padding12，不强塞窄分段控件。选择卡属于同风格扩展，不使用四色统计卡表达选项状态。
 
 ## 面板、摘要卡、资源卡与图表
@@ -514,6 +554,8 @@ disabled可让**整框**使用panel-muted，不能只让两端变灰；同时禁
 主面panel、line-soft 1px边、圆角16、workspace-card-shadow；header左右20、上下18–20，标题16／600，右侧小计或次动作。body通常20，header/body分隔只在需要独立工具区时出现。嵌套信息用圆角12浅蓝／淡紫子面，不再包一张同样阴影的主卡；最多让业务层级清楚，避免“卡片套卡片套卡片”。
 
 同排同类卡片的操作区按[信息排版合同](#clean-admin-information-layout)对齐；内部说明用间距和必要细线分组，保留资源卡已有蓝／紫子面的业务层级，不为扁平化删除有效内容。
+
+并排的“最近用户／发布／活动”等列表卡按[等高与内容密度合同](admin-workbench.md#clean-admin-equal-list-density)实现：外框等高，内部列表紧凑连续排布，先收紧较高侧再协调真实条数与共同高度。不能将资源卡底部CTA的弹性留白直接用于概览列表，造成大块空洞；单列后恢复各自自然高度。
 
 ### 独立面板之间保留区块间距
 
@@ -727,7 +769,7 @@ overflow仅裁切有意越界的装饰，不用于掩盖文本；长标题允许
 | 组件 | 几何／材质 | 内容与状态 |
 |---|---|---|
 | 普通表单Dialog | 默认520宽、最大calc(100vw−32px)、16圆角、panel面；头20 24、体20 24、脚16 24 | 标题18、说明13，关闭32；字段38；页脚取消在左、主操作在右、gap8；长内容体滚动，头脚不被裁掉 |
-| 危险确认 | 默认440宽、20圆角；小图标底座36、标题16、正文13 | 说清对象／数量／后果；取消次按钮+red确认；点遮罩不可执行确认；不要输入不存在的恢复承诺 |
+| 危险确认 | 默认440宽、20圆角；小图标底座36、标题16、正文13 | 删除必须按下方合同先确认对象／数量／后果，再通过真实二级身份认证；取消次按钮+red主动作，不能点一次直接删除；点遮罩不可执行确认，不承诺不存在的恢复能力 |
 | 详情Drawer | 默认520、最大100vw、左侧圆角16；body浅底padding20、子面14圆角 | header标题20，独立关闭；内容分组小蓝条，ID／状态／事实项有层级；手机全宽可用 |
 | Dropdown Menu | panel面、细边、10圆角、padding6、item32高、左右10、图标16／文字12–13 | hover浅蓝，危险red，disabled muted；键盘上下／Esc，触发器保持名字；主题／账户入口菜单优先按[顶部栏紧凑菜单](admin-topbar.md)的4px外壳padding、8px行padding及max-content收宽，不继承入口宽度；大段输入不放菜单 |
 | Tooltip | panel混2%蓝、20%蓝边、圆角8、padding6 10、12字、max360宽 | 使用下方自定义气泡合同，禁止title触发浏览器默认提示；show180／hide100／offset8，hover及focus；无交互简短解释，箭头同色；触屏入口不能依赖hover |
@@ -738,6 +780,20 @@ overflow仅裁切有意越界的装饰，不用于掩盖文本；长标题允许
 | Skeleton | 与最终卡／表格同列数、同外框、低对比块 | 未到数据不显示全0；默认静态、无shimmer，刷新失败可保留旧数据 |
 
 弹层、Switch、Select、Checkbox等优先使用目标项目已有库的语义和焦点实现，再统一视觉。上表宽度／密度是本风格默认约定，不是要求重写库或新增依赖。库portal也读取主题，浮层方向箭头颜色一致；Dialog和Drawer只有一个层负责进出动画，遮罩不要变成夸张深黑或多重毛玻璃。
+
+<a id="clean-admin-delete-step-up"></a>
+
+### 删除：确认弹窗与二级身份认证必须同时具备
+
+**后台中的真实删除统一视为高风险操作：展示删除确认弹窗 → 二级身份认证 → 服务端核验并执行 → 展示真实结果。**单条、批量、详情、行内菜单、快捷键及其他删除入口共用此流程；软删除也不默认豁免。移除筛选Chip、清空未提交输入等没有删除持久业务对象的界面动作不套此流程，避免误伤普通编辑。
+
+1. **确认对象与影响。**弹窗明确对象名称／可辨识标识、准确数量、关联影响及实际可恢复性；批量删除说明选中记录还是筛选范围，不把当前页数量当作全部数量。默认440px、最大calc(100vw − 32px)、20px圆角，沿用panel／red／轻阴影与字段38px档；头体左右24px、区块gap16px、页脚gap8px，长名单正文局部滚动，标题和动作可达。左侧“取消”，右侧“继续验证”，不能把尚未认证的动作写成已执行删除。取消为初始焦点；不使用window.confirm、浏览器默认弹框或整页大红警告。
+2. **二级认证是敏感操作再认证。**确认后在同一Dialog中进入“验证身份”步骤，保留删除对象摘要，聚焦认证入口；不层叠两个模态框。复用项目已有的当前密码复验、已绑定MFA／Passkey或身份提供方step-up流程；已有MFA要求不得降级为仅密码，SSO账号不凭空要求不存在的本地密码。按实际策略显示方法与字段，不能用再次点击确认、输入DELETE／对象名、普通勾选、滑动拼图、人机验证或登录态布尔值替代身份认证；密码复验本身也不称为双因素认证。验证成功后才可提交删除，可用明确的“验证并删除N项”动作发起同次流程；不得在输入完整或普通回车时跳过确认自动删除。
+3. **服务端强制校验。**沿用真实再认证接口，凭证须短时有效、一次使用，并绑定当前用户／会话、删除动作及准确对象集合；最终删除接口重新校验权限、对象范围、凭证有效性并防止重放，不能只在前端拦截。改变对象／批量范围、会话变化或凭证过期即重新确认认证，不能复用为全站“已验证”开关。使用项目既有认证／CSRF防护与服务端限流；凭据与凭证不写日志、截图、示例、URL或localStorage，不为此样式新建认证供应商。
+4. **取消、异常与执行状态。**取消／Esc／关闭在提交前结束流程，不发删除请求；清除临时认证输入和授权上下文，旧认证响应晚到不能继续删除。认证失败／过期／次数受限就地说明并提供合法重试，不能走失败兜底放行。验证／删除中锁定重复提交，按钮宽度和布局稳定；删除已发出后关闭界面不代表服务端撤销，不能承诺取消已生效。网络结果未知先查真实状态再决定重试，服务端保证同一操作不重复执行。批量部分成功逐项报告成功／失败并更新真实剩余选择；仅服务端成功才移除记录、更新计数与显示成功，无真实恢复能力不提供“撤销”。
+5. **可访问与接入边界。**沿用已有可靠Dialog；无现成组件时使用原生dialog.showModal()，提供可访问标题、明确字段label和读屏可感知的错误／忙碌状态。原生模态的焦点约束与返回不重复接管；删除后触发节点已消失时，把焦点送到下一条合理记录或列表标题。回到确认步骤不挪动取消按钮位置；浅深主题、390px、键盘和触屏可用。缺少真实认证／删除服务时明确标注尚未接入并阻止实际删除，不能用假成功动画宣称保护已完成。
+
+验收单条与批量成功、取消、身份验证错误／过期／限流、对象集合变化、无删除权限、重复点击、旧响应晚到、网络结果未知及批量部分失败；接口层另验证直接调用、缺失／伪造／过期／重放凭证、替换对象ID均不能绕过。**前端弹窗通过不等于服务端删除保护通过**，分别记录视觉、交互和真实接口验证结果。删除动画仅在服务端已确认成功后播放，不替代确认或认证。
 
 <a id="clean-admin-custom-tooltips"></a>
 
