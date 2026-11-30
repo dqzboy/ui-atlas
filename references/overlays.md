@@ -19,6 +19,7 @@
 - [带安全三角区的级联菜单](#safe-cascade-menu)
 - [提示、跟随气泡与浮层决策](#overlay-decision)
 - [悬停延时与切换意图](#hover-intent)
+- [浮层边界与自适应定位](#overlay-boundaries)
 
 <a id="modal"></a>
 ## 弹窗 / Modal
@@ -247,3 +248,12 @@
 
 ![悬停延时与切换意图：原尺寸独立参考](../assets/details/overlays/hover-card.webp)
 <!-- /ui-atlas:details -->
+
+<a id="overlay-boundaries"></a>
+## 浮层边界与自适应定位 / Overlay Boundaries
+
+- 标识：`overlays/overlay-boundaries`；类型：设计规则／组件审查。
+- 效果要点：修复临边溢出、长内容裁切、固定栏遮挡与重定位过期，落在共享组件；普通浮层四边16px起，菜单8px起，先翻转再平移限高，模态层独立处理。
+- 指令例句：先列各组件现状、失败场景、根因、修复与参数表，再按我选定的行修复；回到长列表末行、滚动面板与窗口四角验证。
+- [026 完整配方与实现提示词](recipes/overlay-boundaries.md)。保留已有键盘语义，不擅自替换Dialog或新增依赖。
+- 媒体取舍：复用[原尺寸菜单参考](../assets/details/overlays/dropdown-menu-hd-01.webp)，不新增重复图片；静态图仅表示结构，不能证明定位及连续交互通过。
