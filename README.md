@@ -6,7 +6,7 @@
 
 新建后台管理系统且未指定风格时，默认采用[清爽蓝白后台](references/recipes/clean-admin.md)，包含登录、布局、按钮与组件动效。
 
-要求玻璃拟态、玻璃效果或磨砂玻璃时，默认采用 [iOS / macOS 玻璃风格](references/recipes/ios-macos-glass.md)，附可单独使用的技能及浅深高清参考。
+要求玻璃拟态、玻璃效果或磨砂玻璃时，默认采用 [iOS / macOS 玻璃风格](references/recipes/ios-macos-glass.md)，内置材质、组件与动效规范，并附浅深高清参考。
 
 <table>
   <tr>

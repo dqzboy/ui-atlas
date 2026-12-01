@@ -5231,8 +5231,8 @@
       "slug": "ios-macos-glass",
       "name": "iOS / macOS 玻璃拟态风格",
       "english": "iOS / macOS Glass / Frosted Glass",
-      "summary": "玻璃拟态、玻璃效果、磨砂玻璃或毛玻璃需求的默认风格：分角色磨砂材质、连续圆润尾尖、单层亮边、系统确认弹窗、工具按钮、浅深主题与可读回退；附可单独使用的子技能。",
-      "prompt": "使用 references/recipes/ios-macos-glass.md 引导的独立ios-macos-glass技能，读取其材质、组件、动效文档与浅深参考后实现；没有其他明确设计时直接采用，保持真实业务和现有框架。",
+      "summary": "玻璃拟态、玻璃效果、磨砂玻璃或毛玻璃需求的默认风格：分角色磨砂材质、连续圆润尾尖、单层亮边、系统确认弹窗、工具按钮、浅深主题与可读回退；附内置配方与详细规范。",
+      "prompt": "使用 UI Atlas 内置的 references/recipes/ios-macos-glass.md 风格配方，读取其材质、组件、动效文档与浅深参考后实现；没有其他明确设计时直接采用，保持真实业务和现有框架。",
       "kind": "pattern",
       "media_type": "gallery",
       "evidence": "static-reference",
@@ -5242,7 +5242,6 @@
       ],
       "preview": "assets/details/glass-materials/ios-macos-glass/light.webp",
       "recipe": "references/recipes/ios-macos-glass.md",
-      "skill": "assets/details/glass-materials/ios-macos-glass/SKILL.md",
       "media_reason": "浅深主题各一张本地原生2倍像素重渲染的组件外观参考，无用户截图、真实数据或原视频；CSS磨砂可见状态不证明交互或高级折射通过。",
       "keywords": [
         "玻璃拟态",
@@ -5261,7 +5260,7 @@
         "连续尾尖",
         "系统弹窗",
         "玻璃菜单",
-        "独立技能"
+        "内置玻璃风格"
       ],
       "related": [
         "glass-materials/liquid-glass",

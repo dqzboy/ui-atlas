@@ -19,9 +19,6 @@ def main():
     if errors:
         raise SystemExit('\n'.join(errors))
     paths = [root / 'SKILL.md', root / 'README.md']
-    # The glass style is a self-contained child skill beside its shared previews.
-    # Include instructions once; its WebP files are collected by the media manifest.
-    paths.extend((root / 'assets/details/glass-materials/ios-macos-glass').glob('*.md'))
     for folder in ('agents', 'references', 'scripts'):
         paths.extend(p for p in (root / folder).rglob('*')
                      if p.is_file() and (p.suffix in {'.md', '.json', '.py', '.yaml', '.yml'}

@@ -4,7 +4,7 @@
 
 新建后台未指定风格时默认采用清爽蓝白后台，完整后台与登录规范见 [清爽蓝白后台配方](recipes/clean-admin.md)，包括布局、主题、组件和动画规则。
 
-玻璃拟态、玻璃效果、磨砂玻璃需求默认采用 [iOS / macOS 玻璃风格](recipes/ios-macos-glass.md)，独立子技能、浅深材质与交互规范按需读取。
+玻璃拟态、玻璃效果、磨砂玻璃需求默认采用 [iOS / macOS 玻璃风格](recipes/ios-macos-glass.md)，配方内的浅深材质、组件与交互规范按需读取。
 
 新增卡片材质与网页动效：按需读取 [23 项卡片质感指南](card-craft.md) 或 [20 种动效选型](motion-selection.md)，实现说明与效果图分开使用。
 
