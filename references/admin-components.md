@@ -122,7 +122,8 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 @media(min-width:961px) {
   .app-shell[data-sidebar-collapsed="true"] .sidebar { padding-inline:3px; }
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav {
-    padding-inline:4px; scrollbar-width:thin; scrollbar-gutter:stable both-edges;
+    display:flex; flex-direction:column; justify-content:flex-start; gap:16px;
+    padding-block:8px; padding-inline:4px; scrollbar-width:thin; scrollbar-gutter:stable both-edges;
     scrollbar-color:var(--admin-scroll-thumb,#d8d8d8) transparent; }
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__mark,
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__label,
@@ -133,7 +134,9 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__mark::before,
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__mark::after { content:none; display:none; }
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav { min-inline-size:0; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__group { padding-inline:0; min-inline-size:0; }
+  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__group {
+    flex:none; display:grid; align-content:start; gap:10px;
+    margin-block:0; padding-inline:0; min-inline-size:0; }
   .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__item {
     display:flex; align-items:center; justify-content:center; box-sizing:border-box;
     inline-size:min(36px,100%); block-size:auto; aspect-ratio:1 / 1;
@@ -166,6 +169,8 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 **收起时图标按钮保持圆角正方形。**菜单选中蓝色背景、未选／悬停背景和点击容器共用同一个1:1外框；默认以36px为目标，窄滚动视口放不下时宽高等比缩小且保留24px图标座。必须重置展开态min-height42、上下padding8、width:100%、flex/grid拉伸及库的active-only高度，不能只设宽度或只给内部图标座加aspect-ratio。测量的是整个蓝色背景外框，不是SVG或内部24px浅色底座；禁止窄高胶囊、横向长条及选中才变高。底部账户、帮助、展开／退出等图标入口也默认36×36、圆角10、水平居中；收起后隐藏名称／角色／箭头及空列，取消账户卡的整行铺底，头像可保留原尺寸。不同业务明确指定其他尺寸时仍须宽高相等，不能继承展开态整行卡片尺寸。触屏命中面积可按既有规范扩展但不互相重叠，不能为扩大命中区把可见背景拉成长条。
 
+**收起后的纵向间距单独定义。**以下间距测量完整36px按钮外框，而不是内部24px图标底座：同组相邻按钮默认留10px，组内中心距46px；相邻业务组末项与首项之间留16px，导航滚动内容首尾各留8px。标题、竖线和空标题行隐藏后，通过容器gap保留分组节奏，不沿用展开态5px间距，也不让所有图标挤成无间隔的一列。示例用导航纵向flex的gap16与组内grid的gap10，并清除组margin19，避免双重叠加；只有有可见菜单的分组参与布局。已有库的ul／li／submenu包装层同步清除默认行margin和padding，按完整按钮边界核对，不靠扩大图标、拉高选中背景或插入空白菜单制造距离。导航按内容从顶部排列，禁止space-between／space-evenly或1fr行高把少量菜单撑满整根侧栏；菜单多或短屏时保留按钮与间距，由中部导航滚动，不压缩按钮和gap硬塞首屏。底部帮助、账户与展开控制保留独立固定区域，与中部导航至少隔12px；底部多个图标按钮之间留8px。以上仅作用于桌面收起态，展开态与移动抽屉继续使用各自规则。
+
 **折叠菜单左右等距。**每个按钮的可见外框在侧栏可用宽度内水平居中，左右留白相等；24px图标底座在按钮内部居中，SVG再在底座内居中。所有入口共用同一条垂直中心线，default／hover／active／focus都不移动、不改变按钮宽度，不能只有选中蓝色块偏左或图标继续沿用展开态的左起点。隐藏文字、计数、分组标题及无用子菜单箭头后，同时清掉它们的grid列、gap、padding、margin、text-indent、子层级缩进和伪元素占位；不能只隐藏文字却保留空白列，也不能用逐项translateX或不对称padding补偿。
 
 复用组件库时检查实际menu-item、submenu-title、icon wrapper与SVG上的展开态间距，并映射上面的折叠规则。Logo、搜索、菜单及底部控制按同一侧栏中心轴核对；职责不同的按钮尺寸可不同，但各自左右留白须对称。滚动viewport、右侧滚动条槽与库内边距也要计入：下例仅在折叠导航viewport使用thin滚动条与stable both-edges对称留槽，侧栏折叠时左右padding3px，让滚动条靠近内侧边缘；导航viewport内再左右padding4px，给按钮焦点留出空间；不要让一侧常驻空槽把整列推偏。已有库使用自定义滚动viewport时，把对称处理映射到真实层，不在外壳重复留槽；核对有／无溢出，不靠隐藏滚动能力或裁掉焦点修复。自定义图标素材若viewBox自带不对称空白，修正可见图形在图标框内的位置，不移动整列。
@@ -174,7 +179,7 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 窄轨道与菜单居中需一起落实：原生对称留槽只放在实际viewport；自定义组件的absolute轨道靠右内缘，内容仍以完整侧栏中心轴对齐，不能重复套用原生gutter。不得靠负margin把条推到侧栏外、隐藏唯一滚动条、去掉滚动能力或让滑块压住图标。触屏／高对比度交回系统可操作尺寸，不强制2px。验收长菜单滚到首尾、展开收起、hover／拖动、浅深主题、常驻与覆盖式滚动条，检查实际绘制宽度、右侧间距和菜单中心轴；只检查scrollbar-width的computed值不算通过。
 
-验收展开→折叠→切换不同菜单→hover／键盘聚焦→再展开，在浅深主题、长菜单滚动、各层级和浏览器缩放下测量：按钮外框距侧栏内侧两边的留白差≤1 CSS px，图标底座中心与按钮中心、所有菜单入口中心轴偏差≤1 CSS px。同时逐项测量菜单与底部入口的完整可见背景，宽高差≤1 CSS px，各状态不拉伸；所有组标题／独立竖线及伪元素无绘制、无空标题行。展开态文字间距不被折叠样式污染，标题与短竖线恢复；收起后仍有完整可访问名称与自定义Tooltip。
+验收展开→折叠→切换不同菜单→hover／键盘聚焦→再展开，在浅深主题、长菜单滚动、各层级和浏览器缩放下测量：按钮外框距侧栏内侧两边的留白差≤1 CSS px，图标底座中心与按钮中心、所有菜单入口中心轴偏差≤1 CSS px。同时逐项测量菜单与底部入口的完整可见背景，宽高差≤1 CSS px，各状态不拉伸；实际测量组内10px、跨组16px及首尾8px间距（允许1 CSS px测量误差），覆盖单项组、多项组、空组不占位和短屏滚动，底部固定区不与菜单重叠；所有组标题／独立竖线及伪元素无绘制、无空标题行。展开态文字间距不被折叠样式污染，标题与短竖线恢复；收起后仍有完整可访问名称与自定义Tooltip。
 
 桌面折叠为64px实际侧栏时，保留24px彩色底座和当前蓝色菜单；隐藏标签／计数前给每个入口设置完整aria-label，并提供聚焦可见的名称提示。手机抽屉显示完整标题、竖线、菜单文字与计数，不沿用折叠隐藏规则。深色底座引用相应tint主题；展开态的彩色竖线与两态菜单彩色图标都须保留，折叠态不显示标题竖线；按实际对比度需要适配色值时保留组间区别并注明调整。
 
