@@ -18,7 +18,7 @@ def main():
     catalog, errors = validate(root)
     if errors:
         raise SystemExit('\n'.join(errors))
-    paths = [root / 'SKILL.md', root / 'README.md']
+    paths = [root / 'SKILL.md', *sorted(root.glob('README*.md'))]
     for folder in ('agents', 'references', 'scripts'):
         paths.extend(p for p in (root / folder).rglob('*')
                      if p.is_file() and (p.suffix in {'.md', '.json', '.py', '.yaml', '.yml'}

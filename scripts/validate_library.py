@@ -189,7 +189,7 @@ def validate(root, check_media=False):
         errors.append(f'Unreferenced media record: {value}')
     errors.extend(validate_quality(root))
     # Validate Markdown file links and explicit catalog anchors, outside code fences.
-    for path in [root / 'SKILL.md', root / 'README.md', *(root / 'references').rglob('*.md')]:
+    for path in [root / 'SKILL.md', *sorted(root.glob('README*.md')), *(root / 'references').rglob('*.md')]:
         text = re.sub(r'```.*?```', '', path.read_text(), flags=re.S)
         for target in re.findall(r'\]\(([^)]+)\)', text):
             if '://' in target or target.startswith('#'):
