@@ -1803,6 +1803,16 @@
         "assets/details/enterprise-workbenches/clean-admin-arrow-default.webp",
         "assets/details/enterprise-workbenches/clean-admin-arrow-expanded.webp"
       ]
+    },
+    "glass-materials/ios-macos-glass": {
+      "source": "local-css-native-render",
+      "limitation": "本地通用内容与实际CSS材质重新设计并渲染，1160×760 CSS视口、DPR2，2320×1520无损WebP，逐像素核对PNG一致；菜单入口与尾尖、弹窗图标中心、等宽操作和气泡锚点经Chrome／WebKit几何检查。非用户截图／线上截图，不放大、不锐化、不涂抹。静态组合不证明实际业务、连续时序或高级折射通过。",
+      "images": [
+        "assets/details/glass-materials/ios-macos-glass/light.webp",
+        "assets/details/glass-materials/ios-macos-glass/dark.webp"
+      ],
+      "poster": "assets/details/glass-materials/ios-macos-glass/light.webp",
+      "image_reason": "浅色与深色各一张，覆盖不同角色材质、连续尾尖、菜单、工具按钮与确认弹窗，不重复逐组件截图。"
     }
   },
   "files": {
@@ -3559,6 +3569,20 @@
       "width": 290,
       "height": 78,
       "bundled": true
+    },
+    "assets/details/glass-materials/ios-macos-glass/light.webp": {
+      "bytes": 433936,
+      "sha256": "8bc1641ef790a5c1318f3ed8f0f4e6a2b74f19c332d53d5d2ee7c5c5fdd82a4f",
+      "bundled": true,
+      "width": 2320,
+      "height": 1520
+    },
+    "assets/details/glass-materials/ios-macos-glass/dark.webp": {
+      "bytes": 463600,
+      "sha256": "faa43874a5532db5e6fc32eec2d159985c1b720d519dbba51ae952c030e42948",
+      "bundled": true,
+      "width": 2320,
+      "height": 1520
     }
   },
   "revision": "4d61e1224c50685c02acae3ae67ebe9c217fa3b9",

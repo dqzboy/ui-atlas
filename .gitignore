@@ -70,3 +70,8 @@ graft/
 /assets/details/*/*
 !/assets/details/**/*.webp
 /tests/
+
+# Self-contained glass style instructions share their two bundled previews.
+!/assets/details/glass-materials/ios-macos-glass/
+!/assets/details/glass-materials/ios-macos-glass/*.md
+!/assets/details/glass-materials/ios-macos-glass/*.webp

@@ -4,8 +4,11 @@
 
 卡片的毛玻璃、全息与金属选型及组合提示词见 [卡片质感指南](card-craft.md)。
 
+用户只说玻璃拟态、玻璃效果、磨砂玻璃或毛玻璃且没有其他参考时，默认选择下方iOS / macOS玻璃风格；液态玻璃光学细节或消息材质明确选型仍按相应配方。
+
 ## 目录
 
+- [iOS / macOS 玻璃拟态风格](#ios-macos-glass)
 - [自适应液态玻璃材质](#liquid-glass)
 - [消息气泡的材质与动效（探索版）](#message-bubble-materials)
 - [拉丝金属卡片](#brushed-metal)
@@ -57,4 +60,23 @@
 - 清晰度边界：1440×2560 视频在播放器接近原尺寸呈现后，仅裁出 UI 效果区域；WebP 质量 98，未放大、未锐化、未涂抹。原画中的材质模糊和光晕属于效果；静态图只核对可见状态，连续运动在项目中验证。
 
 ![拉丝金属卡片：原尺寸独立参考](../assets/details/glass-materials/brushed-metal-effect.webp)
+<!-- /ui-atlas:details -->
+
+<a id="ios-macos-glass"></a>
+## iOS / macOS 玻璃拟态风格
+
+- 标识：`glass-materials/ios-macos-glass`；类型：完整风格／独立子技能。
+- 默认场景：玻璃拟态、玻璃效果、磨砂玻璃、毛玻璃、iOS／Mac玻璃；无其他明确设计时直接采用。
+- 效果要点：短银白／灰色胶囊、透色磨砂菜单与更通透的系统弹窗分别配材质；尾尖与圆角连续无根部穿线，浅深主题单独调色，清晰前景、单层亮边与克制系统蓝按钮。
+- 指令例句：按本套独立技能实现玻璃菜单、提示、确认弹窗和工具按钮，保留真实业务与框架，验证首帧、浅深、边缘、键盘触摸与CSS／实心回退。
+- [完整配方](recipes/ios-macos-glass.md) · [独立技能入口](../assets/details/glass-materials/ios-macos-glass/SKILL.md)。
+- 媒体取舍：浅深主题各一张本地通用内容原生渲染，不使用用户截图，无新增GIF；静态组合不证明高级折射或连续交互通过。
+
+<!-- ui-atlas:details glass-materials/ios-macos-glass -->
+- 原尺寸图片：[浅色 · 2320×1520](../assets/details/glass-materials/ios-macos-glass/light.webp) · [深色 · 2320×1520](../assets/details/glass-materials/ios-macos-glass/dark.webp)。
+- 清晰度边界：1160×760 CSS视口、DPR2，本地CSS材质与虚构内容重新设计并渲染，菜单锚点与弹窗共轴居中经Chrome／WebKit测量，WebP无损并核对PNG像素一致；不放大、不锐化、不涂抹。背景磨砂为效果，文字保持清晰；参考不代表实际业务和连续行为已验证。
+
+![iOS / macOS玻璃风格：浅色高清参考](../assets/details/glass-materials/ios-macos-glass/light.webp)
+
+![iOS / macOS玻璃风格：深色高清参考](../assets/details/glass-materials/ios-macos-glass/dark.webp)
 <!-- /ui-atlas:details -->

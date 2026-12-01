@@ -1809,6 +1809,20 @@
       "bytes": 2746,
       "sha256": "e059b31f5d7d9875501ed9a9fb7f5cef4185ed69db06599decf677148de23e16",
       "bundled": true
+    },
+    "assets/details/glass-materials/ios-macos-glass/light.webp": {
+      "bytes": 433936,
+      "sha256": "8bc1641ef790a5c1318f3ed8f0f4e6a2b74f19c332d53d5d2ee7c5c5fdd82a4f",
+      "bundled": true,
+      "width": 2320,
+      "height": 1520
+    },
+    "assets/details/glass-materials/ios-macos-glass/dark.webp": {
+      "bytes": 463600,
+      "sha256": "faa43874a5532db5e6fc32eec2d159985c1b720d519dbba51ae952c030e42948",
+      "bundled": true,
+      "width": 2320,
+      "height": 1520
     }
   }
 }
