@@ -158,6 +158,9 @@ Primary/Secondary/危险/文字/图标/箭头展开按钮有不同外观和职�
 每个可操作组件都检查default、hover、active、focus-visible、disabled；
 异步再加loading/success/error。图标16与文字居中，padding和边框不变粗，
 状态变化不改变控件宽度；标签、帮助、校验、长值、清空与单位逐项处理。
+刷新/主题/关闭/更多等纯图标按钮按双向居中合同执行：外框与icon wrapper
+清除文字按钮padding/gap/空列，SVG固定尺寸且水平垂直居中，x/y中心误差均≤1 CSS px。
+旋转和loading沿用同一中心与图标框，不能偏右/偏下/被裁切；不全局偏移SVG凑齐。
 同一行的输入/选项框/数字步进器/Select/日期/单位框及操作按钮统一一个高度档，
 共享高度token、border-box，真实边框同高且顶底对齐；内部min-height/padding与
 step按钮不得撑高单个框，标签/help单独排布。按admin-components同行合同实测。

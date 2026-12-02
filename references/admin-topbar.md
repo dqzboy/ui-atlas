@@ -24,6 +24,8 @@
 
 图标统一使用下方基准SVG，按指定尺寸显示，fill=currentColor、stroke=none；不引入新的图标依赖，也不混用实心彩色图、emoji和不同笔画粗细。头像与账号文字可替换，按钮底座不随品牌变成黑色线框按钮。
 
+主题、刷新和窄屏导航等纯图标入口统一遵循[双向居中合同](admin-components.md#clean-admin-icon-button-alignment)：按钮与实际icon wrapper一起清除文字按钮的padding／gap／空列，SVG盒在36px外框内水平和垂直居中，x／y中心偏差均≤1 CSS px。刷新旋转与busy替换保持同一中心及图标尺寸，检查hover和loading期间无偏右、偏下或裁切；不能只对齐整组按钮而忽略按钮内部图标。
+
 ## 紧凑主题菜单：尺寸、留白与对齐
 
 主题选择是按钮旁的小型非模态菜单，不是居中Dialog；不加遮罩、标题、说明段、分组标题或底部按钮。宽度由最长选项的图标＋间距＋文字＋左右内边距自然撑开，使用inline-size:max-content并清除库默认min-width；当前四字中文在13px字体下约102px（含边框），不固定成152px或库默认160／180px。外壳padding4px、圆角10px、1px line-soft边、panel面和轻阴影；只有“浅色模式／深色模式／跟随系统”三行，每行高32px、圆角6px，左右padding同为8px。每行统一为16px图标列＋8px间距＋文字列，13px文字、20px行高，图标与文字垂直居中。不得用space-between、每行居中或不同缩进使短文字行漂移；不能保留组件库默认的左勾选槽、右勾选槽或空白快捷键列。菜单padding不是零，禁止的是不对称和过大的空列。以最长文字的实际末端核对：菜单左边到图标左边、最长文字右边到菜单右边应各约13px（1px边＋4px外壳padding＋8px行padding），两者差值不超过2px；不能只看声明了相同padding却忽略文字列剩余宽度。
@@ -160,9 +162,11 @@
 .admin-topbar button { font-family:var(--sans); cursor:pointer; }
 .admin-topbar svg { display:block; flex-shrink:0; fill:currentColor; stroke:none; }
 .admin-topbar__icon { display:grid; place-items:center; flex:0 0 auto; inline-size:36px; block-size:36px;
-  padding:0; border:1px solid var(--line-soft); border-radius:10px; background:var(--tint-blue);
+  box-sizing:border-box; padding:0; gap:0; line-height:1; text-indent:0;
+  border:1px solid var(--line-soft); border-radius:10px; background:var(--tint-blue);
   color:var(--accent-link); box-shadow:none; transition:background-color 160ms ease,border-color 160ms ease,transform 120ms ease; }
-.admin-topbar__icon > svg { inline-size:14px; block-size:14px; }
+.admin-topbar__icon > svg { inline-size:14px; block-size:14px; margin:0; padding:0;
+  place-self:center; transform-origin:center; }
 .admin-topbar__theme > svg { inline-size:15px; block-size:15px; }
 .admin-topbar__toggle { display:none; }
 .admin-topbar__breadcrumb { display:flex; align-items:center; gap:9px; min-inline-size:0;

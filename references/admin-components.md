@@ -336,6 +336,16 @@ hover浅蓝整行且保留分组图标色；当前路由才是蓝色渐变整行
 | IconButton | 图标16–18，顶栏浅蓝36面或行内透明32面 | hover面／边／颜色反馈，行内press下移1或统一缩放 | aria-label来自动作名；未禁用时Tooltip解释动作，禁用原因可放可聚焦wrapper |
 | More／Split | More是32图标按钮，Split共38高，主动作与箭头区有细分界 | 每区独立hover、focus；菜单保持触发按钮名称 | 菜单为动作，Select为值；关闭菜单后焦点返回触发器 |
 
+<a id="clean-admin-icon-button-alignment"></a>
+
+### 纯图标按钮：水平、垂直双向居中
+
+刷新、主题、关闭、更多、复制、侧栏控制及行内操作等纯IconButton，**图标必须在按钮可见外框内水平和垂直居中**。沿用各自32／36px等尺寸档，不因修复对齐放大按钮或图标。按钮使用border-box、对称边框、padding:0和gap:0，采用grid的place-items:center，或inline-flex同时设置align-items:center与justify-content:center；不继承普通文字按钮的左右padding、图文gap、text-indent、space-between或基线排版。可访问名称用aria-label或不参与布局的视觉隐藏文字，不能留下空标签列、箭头槽或文字宽度。
+
+复用组件库时检查实际button／链接、content、icon wrapper与SVG每一层：包装层按图标尺寸收宽并居中、不拉伸，清除图标前后的默认margin、重复padding和定位偏移；SVG使用明确且一致的宽高、display:block、不收缩，不能保留默认300×150尺寸或仅靠line-height碰巧居中。装饰徽标、未读点和波纹放在独立定位层，不参与主图标的居中布局；不得把图标放到按钮右侧或裁掉路径。图标盒居中后若可见图形仍偏移，检查viewBox及素材内部留白，仅修正对应素材，禁止全局给SVG加translate或逐按钮硬推margin。
+
+刷新旋转、loading替换与按压缩放围绕原中心发生：旋转元素明确transform-origin:center，沿用同一图标框，不能在busy时插入有额外margin的Spinner把图标挤偏。图标盒中心对按钮外框中心的x／y偏差均≤1 CSS px；另看可见图形的光学居中及四周是否有裁切。核对浅深、default／hover／active／focus-visible／disabled／loading、100%／125%／200%缩放及窄工具栏，旋转过程中心不漂移、图标不被挤压，键盘焦点仍清晰。只检查父容器写了center或只看默认静态帧不算通过。
+
 <a id="clean-admin-toolbar-layout"></a>
 
 ### 工具栏与普通按钮保持横排，不被挤成竖卡

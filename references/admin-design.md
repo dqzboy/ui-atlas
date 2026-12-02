@@ -231,7 +231,7 @@ fixed侧栏不占Grid轨道，所以工作区必须显式放第二列；窄屏�
 
 - 主按钮：180deg，`#3589ff → #1669f3`；边框 `#2478f8`，白字；高光 `inset 0 1px 0 rgba(255,255,255,.25)` 与轻微外阴影。hover 改 `#237bfa → #0f5ce6`。普通按钮高34px、左右13px、圆角8px、12px／500；页标题主次操作高38px、圆角10px，专用箭头按钮圆角11px。
 - 次按钮：panel 或透明表面、text-soft、细边；弹窗页脚改为7%蓝色混入panel与22%蓝色边框，hover增到12%／42%，避免白面板上消失。危险操作用red，不能只用红色无动作文字。
-- 图标与文字：inline-flex居中，紧凑按钮间距7px、页头按钮8px；按钮图标16px、顶栏独立图标按钮36px；SVG display:block、flex-shrink:0，不用字体基线硬推 margin-top。触屏可扩大实际命中区到44px。
+- 图标与文字：inline-flex居中，紧凑按钮间距7px、页头按钮8px；按钮图标16px、顶栏独立图标按钮36px；SVG display:block、flex-shrink:0，不用字体基线硬推 margin-top。纯IconButton的按钮、包装层与SVG按[双向居中合同](admin-components.md#clean-admin-icon-button-alignment)检查，水平／垂直中心偏差均≤1 CSS px；旋转、loading不偏移或裁切。触屏可扩大实际命中区到44px。
 - 纯箭头按钮是特殊组件，不能用普通主按钮替换；蓝块、三点和文字覆盖关系见动效说明。
 - 表单：可见标签、普通输入高38px、登录输入42px、圆角10px；白色输入面、line边框、focus只改变原有1px边框颜色，不向内加粗、不增加ring或第二圈线框；输入前后图标对齐。数量+单位并排分配，禁用时仍可读。
 - 普通输入与搜索保持一体式表面：背景、边框、圆角由外壳统一绘制，图标前后缀与文字区无灰色端盖、双圆角或异色拼接；禁用统一整框换色，详见[输入面合同](admin-components.md#clean-admin-input-surface)。
