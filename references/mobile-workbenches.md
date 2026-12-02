@@ -24,6 +24,9 @@
 - 实现补充：先区分查询、缴费、执行任务和立项四种主目标，再决定首页主操作与工具入口层级。
 - 验证重点：在目标手机尺寸及大字号下检查入口名称、内容顺序和触达区域；实际执行主任务，并检查权限、空结果及失败恢复。
 
+- **实现步骤**　按本业务选一个原型，品牌头部只放名称和最重要入口；余额／待办放首个信息面，同类服务放规则网格，底部避开系统安全区。
+- **验收**　小屏、大字和无数据仍可到达主服务，未知余额／数量不当成0。
+
 <!-- ui-atlas:details mobile-workbenches/public-service-task-homes -->
 - 原尺寸图片：[01 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/public-service-task-homes-01.png) · [02 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/public-service-task-homes-02.png)。
 - 多图用途：不同页面或布局方案各自保留，不按连续抽帧处理。
@@ -43,6 +46,9 @@
 - 证据范围：图片保留页面组合，未见明确点击完成的业务流程，不能推断已实现的导航或数据联动。
 - 媒体取舍：不同服务页面分别保留静态参考，不将镜头转场作为交互证据。
 
+- **实现步骤**　按目标从CRM、寄件、转写或校园等独立页面选型；CRM先KPI和进度，任务型先当前操作和订单，网格按文字长度和可触尺寸折列。
+- **验收**　手机一手可达，入口不混用其他图集业务；权限关闭、长名称和弱网有真实反馈。
+
 <!-- ui-atlas:details mobile-workbenches/sales-crm-parcel-homes -->
 - 原尺寸图片：[01 · 720×800](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/sales-crm-parcel-homes-01.png) · [02 · 720×800](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/sales-crm-parcel-homes-02.png) · [03 · 720×800](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/sales-crm-parcel-homes-03.png) · [04 · 720×800](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/sales-crm-parcel-homes-04.png)。
 - 多图用途：四张图片展示不同服务页面；移除重复的页面总览和镜头转场帧。
@@ -59,6 +65,9 @@
 - 指令例句：参考 mobile-workbenches/parcel-orders-quick-services，快递端突出寄件和订单状态，校园端突出缴费与充值信息，各自保留易辨认的主操作和结果反馈。
 - 实现补充：快递端突出寄件和订单状态，校园端突出缴费与充值信息，各自保留易辨认的主操作和结果反馈。
 - 验证重点：在目标手机尺寸及大字号下检查入口名称、内容顺序和触达区域；实际执行主任务，并检查权限、空结果及失败恢复。
+
+- **实现步骤**　快递页按待办、订单、寄件／扫码和工具分组；校园页按缴费、充值和服务卡排布。统一行高、图标和安全区间距，扫码有正常权限处理。
+- **验收**　未登录、无订单和相机不可用时仍能到达替代入口，底部动作不遮最后一张卡。
 
 <!-- ui-atlas:details mobile-workbenches/parcel-orders-quick-services -->
 - 原尺寸图片：[01 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/parcel-orders-quick-services-01.png) · [02 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/mobile-workbenches/parcel-orders-quick-services-02.png)。

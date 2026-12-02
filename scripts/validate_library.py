@@ -35,10 +35,13 @@ def validate(root, check_media=False):
                   for category in data['categories']}
     known_ids = set(ids)
     docs = {}
+    sections = {}
     for category in categories:
         path = root / 'references' / f'{category}.md'
         if path.is_file():
             docs[category] = path.read_text()
+            parts = re.split(r'^<a id="([^"]+)"></a>\s*$', docs[category], flags=re.M)
+            sections[category] = dict(zip(parts[1::2], parts[2::2]))
         else:
             errors.append(f'Missing category document: {path}')
     def check_asset(label, key, value, expected, signatures, doc):
@@ -91,9 +94,10 @@ def validate(root, check_media=False):
         if entry['kind'] not in {'pattern', 'rule'}:
             errors.append(f'{label}: unknown kind {entry["kind"]}')
         doc = docs.get(category, '')
-        if f'<a id="{slug}"></a>' not in doc:
+        section = sections.get(category, {}).get(slug, '')
+        if not section:
             errors.append(f'{label}: missing document anchor')
-        if f'`{label}`' not in doc:
+        if f'`{label}`' not in section:
             errors.append(f'{label}: missing document entry')
         media_type = entry.get('media_type')
         if not entry.get('media_reason'):
@@ -102,12 +106,16 @@ def validate(root, check_media=False):
             expected = f'references/recipes/{slug}.md'
             if entry.get('recipe') != expected or not (root / expected).is_file():
                 errors.append(f'{label}: missing or unexpected recipe')
-            elif f'recipes/{slug}.md' not in doc:
+            elif f'recipes/{slug}.md' not in section:
                 errors.append(f'{label}: missing recipe document link')
             else:
                 recipe = (root / expected).read_text()
                 if re.search(r'https?://|Kubai087|枯白|关注我', recipe, re.I):
                     errors.append(f'{label}: source identity or external link in recipe')
+        else:
+            for heading in ('实现步骤', '验收'):
+                if not re.search(rf'^- \*\*{heading}\*\*[^\S\n]+\S', section, re.M):
+                    errors.append(f'{label}: missing {heading} in document entry')
         if entry.get('template'):
             expected = f'references/templates/{slug}/index.html'
             if entry['template'] != expected or not (root / expected).is_file():

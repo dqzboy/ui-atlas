@@ -23,6 +23,9 @@
 - 验证重点：点击、刷新、深链接和浏览器前进后退后，菜单与正文一致。
 - 媒体取舍：图标、文字、分区与选中态由图片表达，普通路由切换无需连续演示。
 
+- **实现步骤**　用语义导航，以当前路由驱动选中外观；固定图标列与间距、并排居中，长名称按容器处理，移动端按已有抽屉。
+- **验收**　加载、返回和深链选中准确，图标与文字同轴，收起后有名称。
+
 <!-- ui-atlas:details dashboard-navigation/icon-text-sidebar -->
 - 原尺寸图片：[01 · 720×524](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/icon-text-sidebar-01.png) · [02 · 720×524](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/icon-text-sidebar-02.png)。
 - 多图用途：分别展示工作台首页与项目列表，保留导航和内容的对应关系。
@@ -40,6 +43,9 @@
 - 实现关注：分组标题、页面入口与子项有明确层级；保留当前分组展开状态，不只用颜色表达当前页。
 - 验证重点：跨组切换、折叠、深层页面和窄屏展开后都能定位当前所在位置。
 - 媒体取舍：分组结构、侧栏层级与选中样式由状态图表达。
+
+- **实现步骤**　按真实产品域建立分组，标题与导航项用不同层级；路由驱动选中，必要时展开所在组，保持组内顺序。
+- **验收**　刷新、折叠、长名字和窄布局均能找到当前项，分组标题不误触路由。
 
 <!-- ui-atlas:details dashboard-navigation/grouped-content-sidebar -->
 - 原尺寸图片：[01 · 720×524](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/grouped-content-sidebar-01.png) · [02 · 720×524](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/grouped-content-sidebar-02.png)。
@@ -59,6 +65,9 @@
 - 验证重点：长标签、缩窄窗口、当前入口切换及键盘操作都完整可见。
 - 媒体取舍：顶部容器、入口密度与选中样式由图片表达。
 
+- **实现步骤**　把主导航集中在低对比胶囊轨，选中项有可辨面和语义；子项用真实链接，空间不足按设计启用横向滚动或更多入口。
+- **验收**　长标签不逐字换行，键盘能滚到当前项，激活地址和视觉同步。
+
 <!-- ui-atlas:details dashboard-navigation/top-pill-navigation -->
 - 原尺寸图片：[01 · 720×524](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/top-pill-navigation.png)。
 - 清晰度边界：保留总览合成前的独立 PNG 帧；这些帧已在旧导出时缩到 300–720 像素宽，缺少更高分辨率原片。
@@ -75,6 +84,9 @@
 - 实现关注：每项有可访问名称、聚焦说明及触摸可见名称入口；统一图标尺寸和命中区域。
 - 验证重点：仅看图标不明确时能获得名称；底部入口在短窗口和滚动中仍可触达。
 - 媒体取舍：窄轨尺寸、图标分区及底部账户区属于静态布局。
+
+- **实现步骤**　把主路由放上部，通知与账号放下部，等尺寸槽居中；导航组可局部滚动，缩进和状态底座不破坏列轴。
+- **验收**　短屏上下入口均可到达，图标名、当前页和键盘焦点清楚。
 
 <!-- ui-atlas:details dashboard-navigation/compact-icon-rail -->
 - 原尺寸图片：[01 · 720×524](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/compact-icon-rail.png)。

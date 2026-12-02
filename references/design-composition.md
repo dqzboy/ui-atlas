@@ -22,6 +22,9 @@
 - 核对要点：不能无条件删除全部图例；比较数据保持统一口径，强调色仅用于重点，排序和表格仍可操作。
 - 关联条目：`cards-tables/stat-card`、`interface-details/cjk-latin-typesetting`。
 
+- **实现步骤**　先定首要决策与对应真实指标，将主值、单位、周期放第一阅读序；余下图表直接标注，排序列和数字列一致对齐。
+- **验收**　用户能从首屏找到目标数字及口径，数据稀缺、负值和涨跌不只靠颜色。
+
 <!-- ui-atlas:details design-composition/dashboard-focus -->
 - 原尺寸图片：[01 · 1336×836](../assets/details/design-composition/dashboard-focus-effect.webp)。
 - 清晰度边界：从已有原片参考图裁出 1336×836 的完整 UI 区域，未缩放、未锐化、未涂抹，重新编码为 WebP 质量 98；沿用原素材已有细节，不能恢复其本身没有的信息。静态图只核对可见界面。
@@ -37,6 +40,9 @@
 - 画面要点：长段内容拆为每页一个观点，放大关键数字和图像，用网格统一标题、页码和版式。
 - 实现提示词：将演示内容按每页一个明确观点拆分，用短标题表达结论，减少正文并放大关键数字／图表；统一对齐网格、标题位置、页码、字体和颜色，保留必要说明。
 - 核对要点：一页内容不能因精简而丢失结论依据；在实际播放尺寸核对小字、图例、页边距和跨页一致性。
+
+- **实现步骤**　每页保留一句可以独立读懂的结论，由一项数字或图像支持；版心、标题基线、页脚和图注复用网格。
+- **验收**　逐页检查远距离可读性、图文对齐及前后叙事顺序，长段落拆页后保留论点。
 
 <!-- ui-atlas:details design-composition/slide-story -->
 - 原尺寸图片：[01 · 668×1245](../assets/details/design-composition/slide-story-effect.webp)。
@@ -55,6 +61,9 @@
 - 核对要点：示例中的约 16 px 圆角、80–120 px 区块间距是起点；优先服从既有设计系统，在手机端重排网格并核对主操作。
 - 关联条目：`interface-details/continuous-corners`、`buttons-controls/button-hierarchy`。
 
+- **实现步骤**　首屏按价值标题、辅助说明、一个主CTA和必要次动作排布；后续功能按主题形成统一网格和材质，窄屏按阅读顺序折列。
+- **验收**　首屏能完成核心跳转，断点不遮CTA，所有区块有明确用途和实际入口。
+
 <!-- ui-atlas:details design-composition/landing-hierarchy -->
 - 原尺寸图片：[01 · 1334×735](../assets/details/design-composition/landing-hierarchy-effect.webp)。
 - 清晰度边界：从 1440×2160 原片按原像素裁出已实现的界面，WebP 质量 98；未缩放、未锐化、未涂抹。仅展示完成后的版式与层级，交互在项目中验证。
@@ -71,6 +80,9 @@
 - 实现提示词：整理当前项目已确认的设计规则到一份设计规范：颜色 token、字号层级、间距、圆角、阴影、组件状态和允许的动效；后续界面引用这份规范，按实际需求更新。
 - 核对要点：只记录项目真实采用的规则，不把示例数值设为全局命令；规范与实际组件保持一致，新增样式需解释差异。
 - 参考用途：复用官网完成界面，观察统一颜色、排版、间距与圆角的落地结果；该图不证明规范文件已生成。
+
+- **实现步骤**　从当前品牌和页面提取语义token及组件variant，记录值、使用条件、状态、断点和例外，用实际代表组件演示。
+- **验收**　在第二页复用同一token，逐项比对字体、边距、焦点、禁用与两主题的实际值。
 
 <!-- ui-atlas:details design-composition/design-spec -->
 - 原尺寸图片：[01 · 1334×735](../assets/details/design-composition/landing-hierarchy-effect.webp)。

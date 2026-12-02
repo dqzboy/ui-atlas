@@ -28,6 +28,9 @@
 - 实现补充：把货位、负载和清单保持在同一业务上下文；空货位、已装载和不可用应有可区分状态。
 - 验证重点：摘要与列表的业务口径一致；筛选、排序、分页和空／错／加载状态在项目中实际验证。
 
+- **实现步骤**　以当前车辆ID关联车厢示意、容量和货物表；模型保持主视觉侧栏组织对象／容量／日志，长表局部滚动，窄屏按车辆、容量、装载清单顺序排列。
+- **验收**　切换车辆不串货物或容量单位，模型失败仍可查表，空车与未知容量可区分。
+
 <!-- ui-atlas:details enterprise-workbenches/logistics-loading-workbench -->
 - 原尺寸图片：[01 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/logistics-loading-workbench-01.png) · [02 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/logistics-loading-workbench-02.png)。
 - 多图用途：不同页面或布局方案各自保留，不按连续抽帧处理。
@@ -44,6 +47,9 @@
 - 指令例句：参考 enterprise-workbenches/ai-assistant-productivity-hub，区分新建文档、调用工具和开始对话，输入区的示例问题应能帮助用户发起具体任务。
 - 实现补充：区分新建文档、调用工具和开始对话，输入区的示例问题应能帮助用户发起具体任务。
 - 验证重点：摘要与列表的业务口径一致；筛选、排序、分页和空／错／加载状态在项目中实际验证。
+
+- **实现步骤**　页面按任务入口、快捷创建和对话分层，工具卡以一致图标槽、标题、说明、实际动作呈现，编辑器沿用选中任务；窄屏减少列数，保留继续任务入口。
+- **验收**　加载、生成中、失败重试和跳转均保持当前内容，示例建议不替代真实工具结果。
 
 <!-- ui-atlas:details enterprise-workbenches/ai-assistant-productivity-hub -->
 - 原尺寸图片：[01 · 1672×942](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/ai-assistant-productivity-hub-01.png) · [02 · 1920×1080](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/ai-assistant-productivity-hub-02.png) · [03 · 1920×1080](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/ai-assistant-productivity-hub-03.png)。
@@ -62,6 +68,9 @@
 - 实现补充：暖色集中在欢迎与重点数据，表格保持稳定对比和可扫描的行列节奏。
 - 验证重点：摘要与列表的业务口径一致；筛选、排序、分页和空／错／加载状态在项目中实际验证。
 
+- **实现步骤**　暖橙集中在欢迎区及强调，摘要、管理表和任务用共享中性色面与统一内距；统计／列表操作均接业务数据，按内容调整栅格。
+- **验收**　浅深与小屏下欢迎区不抢危险或关键状态，列表控件可见，长数据不破坏对齐。
+
 <!-- ui-atlas:details enterprise-workbenches/warm-orange-management-home -->
 - 原尺寸图片：[01 · 1780×974](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/warm-orange-management-home-01.png) · [02 · 1984×1182](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/warm-orange-management-home-02.png)。
 - 多图用途：保留不同页面的独立稿，移除重复包含这些页面的组合图。
@@ -78,6 +87,9 @@
 - 指令例句：参考 enterprise-workbenches/mes-production-task-management，生产任务进度要有清楚完成标准，异常和通知区分优先级，并能定位具体记录。
 - 实现补充：生产任务进度要有清楚完成标准，异常和通知区分优先级，并能定位具体记录。
 - 验证重点：摘要与列表的业务口径一致；筛选、排序、分页和空／错／加载状态在项目中实际验证。
+
+- **实现步骤**　按状态摘要、任务进度、业务表、通知形成固定阅读顺序；同一任务ID关联详情，进度注明口径和阶段，表头与筛选有独立操作。
+- **验收**　任务暂停、失败、完成、空表与刷新状态可区分，业务状态和数值在各区一致。
 
 <!-- ui-atlas:details enterprise-workbenches/mes-production-task-management -->
 - 原尺寸图片：[01 · 1920×2110](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/enterprise-workbenches/mes-production-task-management.png)。
