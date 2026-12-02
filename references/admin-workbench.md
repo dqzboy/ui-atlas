@@ -27,15 +27,23 @@
 
 ### 图表数值提示框：悬停、聚焦与触摸都能读到
 
-趋势图、柱图、环图和有明确数据点的面积图都必须提供对应的数值提示。鼠标移到数据点、柱体或同一日期的绘图区时，以最近的有效数据点／共享横轴索引为准，同时显示该日期或分类、所有可见系列的名称、颜色标记、数值和单位；不能只显示鼠标最近的一条线，也不能只靠图例和纵轴让用户自己估算。趋势图可显示一条与x索引对齐的细竖向引导线，并对当前点加小圆点或轻微高亮，不能改变数据本身。
+按图表的任务选择命中范围。**分组柱图默认逐柱，环图默认逐扇区，折线／面积趋势默认按日期比较。**每种提示都给出日期／分类、命中系列名称、颜色标记、数值和单位；环图补充真实占比。趋势图的同日提示列出当日可见系列，可用细竖向引导线。分组柱图只有用户明确需要整组比较时才用共享分类提示。
 
-提示框沿用页面面板主题：白色主题使用panel面、line-soft边、12px圆角和轻阴影；深色使用同一组件token映射到深色panel、line和text。标题日期14px／650，行高26左右；每行是7–8px系列色标、系列名12px和右对齐13px／650数值，单位跟在数值后且不依赖颜色。小三角指向当前真实数据锚点，提示框优先放在点的上方或侧上方；按下方尖端间距合同定位，不能按图表外壳或额外顶留白定位。靠近边缘时翻转或在可见边界内平移，箭头同步回指锚点；不能被panel的padding、圆角或页面边界裁切。提示框不参与图表布局，不造成页面跳动，不遮住当前点；interactive tooltip若包含链接才允许pointer-events:auto，否则保持none并由图表事件控制。
+<a id="clean-admin-bar-item-tooltip"></a>
+
+#### 分组柱图逐柱命中
+
+- 鼠标进入实际绘制的柱体才激活，用 `categoryId + seriesId` 唯一标记，标题显示分类，下方只有该柱的系列色标、系列名、数值和单位；仅高亮当前柱。两柱数值相同也各自命中，不按数值去重。移到同组另一柱时立即替换内容和锚点，柱间空隙、绘图空白与轴标签不触发整组提示。鼠标从当前柱移到提示框阅读时允许短距离越过间隙，进入另一根真实柱仍以新命中为准。
+- ECharts 逐柱图使用 `tooltip.trigger: 'item'`，关闭用来激活整组的轴指示器。Chart.js 逐柱图使用 `mode: 'nearest', intersect: true`，同时检查 `hover` 和 `plugins.tooltip` 的实际设置。自绘SVG用柱元素或实际绘制形状命中，自绘Canvas按当前柱几何检查指针x和y。自定义formatter只读取命中的数据项，避免再按分类遍历全部系列。自定义气泡替换默认气泡时同时关闭库内置绘制，保留一层。
+- 键盘按可见分类与系列的稳定顺序逐根浏览；触摸点到某根柱只选择该柱。0值没有可见柱高时由数据表或键盘基线位置读取，缺失值不伪装成0。验收同组等高、异高、跨组矮柱、柱间空白、图例隐藏及触摸／键盘。以“站点”为例，蓝柱只读“全部监控 9 个”，青柱只读“已启用 9 个”。
+
+提示框沿用页面面板主题：白色主题使用panel面、line-soft边、12px圆角和轻阴影；深色使用同一组件token映射到深色panel、line和text。标题日期14px／650，行高26左右；每行是7–8px系列色标、系列名12px和右对齐13px／650数值，单位跟在数值后且不依赖颜色。小三角指向当前真实数据锚点，提示框优先放在点的上方或侧上方；按下方尖端间距合同定位，不能按图表外壳或额外顶留白定位。靠近边缘时翻转或在可见边界内平移，箭头同步回指锚点；不能被panel的padding、圆角或页面边界裁切。提示框独立于图表布局，给当前数据点留出可见空间。只有读数与说明的气泡不接管键盘焦点；可交互的链接或操作按Popover处理。
 
 #### 箭头根部与正文无接缝
 
 小三角与提示框必须是一整块气泡：同一panel底色连续相接，**根部不允许有提示框横向／纵向边框线穿过**，不出现三角形底边、白缝、双描边或独立贴上的小菱形。提示框外框与箭头两条外斜边可保留同色1px细轮廓；禁止的是箭头与正文之间的内部隔线，不是要求去掉整圈外轮廓。
 
-下方示例用外层三角延续轮廓，内层填充向正文内重叠2px，**与箭头根部等宽，先以平直段跨过完整的1px正文边框，再向尖端收窄**；不能只盖住中心而在根部两肩留下横线。内层明确绘制在正文边框、正文阴影和外层三角之上，两层共用不透明panel与line-soft，不给内层另加border、outline、inset-shadow、filter或半透明opacity。四个方向翻转时遮盖段与层叠同步转向，箭头不被overflow裁切。不能只把三角放到框外相邻位置，不能靠移除整条底边／顶边掩盖，也不要用固定白色补丁盖深色气泡。已有组件库优先调整其arrow内层／伪元素和背景变量，排查库生成的独立三角底边／SVG闭合描边，不叠加第二个箭头。
+下方示例用同一枚SVG绘制四向箭头：面板色填充等宽跨过1px正文边框并内叠2px，外轮廓只描两条斜边，沿根部不描线。最终placement驱动整枚箭头旋转和换边。**当提示框翻到环图下方，顶边必须出现清楚的朝上尖角，两条斜边连续接回顶边。顶边中间只有缺口、尖角在浅底上消失，即为验收失败。**复用组件库时检查其实际箭头层、边框色、overflow及翻转后的朝向；如果更换为这枚SVG，同时关闭库的原箭头。箭头填充跟随面板主题，外斜边跟随真实气泡边框token。
 
 浅深主题、上下左右方向、非整数位置、DPR1／2和浏览器缩放时实际放大核对整个根部宽度，包含中心与两肩：内部底色连续，不得残留横线／竖线、深色短划、白缝或阴影接缝；不能只采样中心一点或以“border颜色很淡”为通过。可临时加深外框色辅助暴露穿线，验收后恢复主题色。外斜边自然接上正文边框，仍保持7px突出高度和到图形默认6px的间距。箭头无接缝与动态锚点、近图定位须同时满足。
 
@@ -44,7 +52,7 @@
 分布环图、细进度环、折线点和柱体提示均适用：**箭头尖端到实际可见图形边缘默认6px，正常允许4–8px**，单位为CSS px。不是提示框正文底边到图形6px，也不是箭头到整个SVG／canvas／卡片边缘6px；阴影不计入间距。不能让箭头与圆环之间出现数十像素空档，不能把面板padding、库内置offset和额外translateY重复相加。
 
 - 环图／进度环的整体汇总放在上方时，锚点取可见圆环最上缘，即中心cy减实际外半径（SVG描边圆为r加stroke-width/2）；不取圆心、容器顶部或中心数字。扇区专属提示指向该扇区真实外弧锚点，随扇区方向选择侧边或上／下方，不为了统一居中而指向另一段弧；hover偏移和放大需计入实际外缘。
-- 折线以当前点的可见标记边缘为准；柱图以当前柱顶／柱边为准。共享横轴提示保留同日期完整系列，其锚点与引导线及当前点一致，不锚到面板标题或图例。
+- 折线以当前点的可见标记边缘为准；柱图以当前命中柱远离零基线的端面为准。若环图提示放在下方且指向6点方向，锚点是`cy + 实际外半径`，尖端朝上，正文顶边在其下约13px。侧边放置使用相应真实外弧点；局部扇区只锚定该段外弧。
 - 提示内容更新后先测量实际宽高，再定位。上置正文top = 锚点y − 6 − 箭头突出高度 − 提示框实测高度；下置正文top = 锚点y + 6 + 箭头突出高度。本节三角突出高度为7px，不能又在CSS margin或库offset里再扣一次；库offset若从正文边界计算则传入13px，若从箭头尖端计算则传入6px，按该库实际定义核对。
 - 统一坐标系：SVG数据点经getScreenCTM转为视口CSS坐标，canvas坐标按绘制区域与client rect比例转换；portal到body按视口／页面定位策略转换，局部absolute再减实际定位父级原点。DPR、页面滚动和缩放只换算一次，不把设备像素直接当CSS px。
 - 上方放不下就翻到下方或侧边，不能把框留在原处、只移动箭头。左右平移避边时重新计算箭头位置，避开12px圆角并指向原锚点；四向placement与箭头方向同一状态驱动。沿用可靠图表／浮层库的offset、flip、shift、arrow能力，不叠第二套定位；CSS anchor的方向查询只在支持时使用，不支持时由宿主最终placement同步箭头，无法可靠回指时隐藏装饰箭头而保留可读提示。不得回退成居中悬空提示框。
@@ -56,15 +64,15 @@
 | 图表／模式 | 动态锚点的计算口径 |
 |---|---|
 | 单系列竖柱 | 当前柱远离零基线的可见端点，x取柱中心；正值通常上置、负值通常下置。不要把负柱上方零基线误当数据末端 |
-| 分组柱共享分类提示 | 内容列该分类所有可见系列；正值上置时取该组可见柱体中实际y最小的柱顶，x取产生该端点的柱中心。柱高相同则优先当前命中柱，键盘按稳定系列顺序；正文可向分类中心对齐，但箭头仍回指真实柱顶。不是取全图最大值，也不是取首个分类的高度 |
-| 隐藏系列／混合正负 | 只用仍可见且有有效数据的图形计算锚点；改变图例可见性后重新定位。混合正负共享提示以实际激活柱端为准，其余系列只补充内容；没有明确激活柱时选最近的有效端点并高亮，不套全图最高处 |
+| 分组柱默认逐柱 | 取实际命中柱的中心x与远离零基线的端点y。同组切换也重算x和y；即使另一根柱更高，也以本柱为准。明确启用整组比较时才聚合显示 |
+| 隐藏系列／混合正负 | 只用仍可见且有有效数据的图形计算锚点；隐藏当前系列时立即清除该柱提示。混合正负按当前柱的真实端点选择上／下方 |
 | 堆叠／横向柱 | 堆叠单项取当前段暴露端，共享合计取当前分类的可见堆叠外缘；横柱按实际条末端和左右方向定位。取最终绘制几何，不用单段原始数值当堆叠总高度 |
 | 折线／面积共享日期 | 锚到当前高亮点的实际像素位置，内容仍保留该日期所有可见系列；索引变化时x、y同时更新。切换到低点时随之下移，不能钉在整张图的顶部 |
 | 0值／缺失值 | 真实0值可以锚到该分类的零基线并清楚显示0；缺失值不转换成0。当前分类完全无有效数据时呈现无数据反馈或隐藏数值提示，不复用上一个分类的锚点 |
 
 优先使用现有图表库的激活元素、最终bar rect／point、scale映射和tooltip position回调；不要按截图比例、固定图表高度减常数或缓存上一次分类的y。独立实现时，先取当前索引对应的可见几何与坐标变换，更新文案并测量提示框，再按“锚点 − 间距 − 箭头高度 − 提示框高度”计算位置。每次hover分类／键盘索引／触摸选点、数据或过滤条件变化、图例隐藏／显示、坐标轴范围变化、resize及滚动后均重算；图形仍有入场动画时读取当帧几何，或等稳定后显示，不在动画起点冻结提示。快速移动取消旧定位任务，不能让迟到的回调把新分类提示拉回旧高度。
 
-验收至少连续操作“高柱→中柱→接近零的矮柱→高柱”，确认内容、激活高亮、箭头和正文在同一更新中对应当前分类；切换后逐项实测尖端间距。再检查同组柱高不等、隐藏最高系列、0值、负值／堆叠（产品存在时）、调整图表高度与坐标轴范围；适用场景中不得保留固定top、首项高度或全图最大值高度。上述动态验收与下方通用间距验收同时执行。
+验收先在同组蓝柱与青柱之间往返，再依次操作高柱、中柱、矮柱和高柱。确认内容、高亮、箭头和正文更新到当前单柱，切换后实测尖端距离。再检查隐藏系列、0值、负值／堆叠（产品存在时）、调整图表高度和轴范围。
 
 实际渲染验收时测量**三角尖端到圆环／柱体／点标记可见边缘**，不能只检查offset配置。分布环和细环分别检查粗细、尺寸变化、非100%扇区、上／下／侧向避让、长内容、浅深主题、滚动、resize、390宽和200%缩放；定位后不遮挡当前数据和键盘焦点、不裁切，提示框不改变图表布局。只有截图和操作验证过的场景才标为已验证。
 
@@ -74,7 +82,13 @@
     aria-label="内容保存与发布趋势，2026年11月27日草稿保存1次、内容发布1次">
     <!-- 图表库或SVG/canvas绘图区 -->
   </div>
-  <div class="admin-chart-tooltip" role="status" aria-live="polite" hidden>
+  <div class="admin-chart-tooltip" data-placement="top" hidden>
+    <span class="admin-chart-tooltip__arrow" aria-hidden="true">
+      <svg width="14" height="9" viewBox="0 0 14 9">
+        <path class="admin-chart-tooltip__arrow-fill" d="M1 0H13V2L7 8.5L1 2Z" />
+        <path class="admin-chart-tooltip__arrow-edge" d="M1 2L7 8.5L13 2" />
+      </svg>
+    </span>
     <strong class="admin-chart-tooltip__title">2026-11-27</strong>
     <div class="admin-chart-tooltip__row"><i data-tone="blue"></i><span>草稿保存</span><b>1 <small>次</small></b></div>
     <div class="admin-chart-tooltip__row"><i data-tone="cyan"></i><span>内容发布</span><b>1 <small>次</small></b></div>
@@ -86,40 +100,24 @@
 .admin-chart { position:relative; min-inline-size:0; }
 .admin-chart__plot { position:relative; min-block-size:232px; }
 .admin-chart-tooltip { position:absolute; z-index:3; inline-size:max-content; max-inline-size:min(240px,calc(100% - 16px));
-  padding:10px 12px; border:1px solid var(--line-soft); border-radius:12px; background:var(--panel);
+  --tooltip-surface:var(--panel); --tooltip-edge:var(--line-soft);
+  padding:10px 12px; border:1px solid var(--tooltip-edge); border-radius:12px; background:var(--tooltip-surface);
   color:var(--text); box-shadow:0 8px 24px rgb(38 73 126 / .14); pointer-events:none; isolation:isolate; overflow:visible; }
-.admin-chart-tooltip { --tooltip-gap:6px; --tooltip-arrow-height:7px; --tooltip-arrow-base:12px; }
-.admin-chart-tooltip::before,.admin-chart-tooltip::after { content:""; position:absolute; pointer-events:none;
-  box-sizing:border-box; z-index:1; margin:0; padding:0; border:0; outline:0; box-shadow:none; filter:none; opacity:1;
-  inset-block-start:calc(100% + 1px); inset-inline-start:var(--tooltip-arrow,50%);
-  inline-size:var(--tooltip-arrow-base); block-size:var(--tooltip-arrow-height);
-  clip-path:polygon(0 0,100% 0,50% 100%); transform:translateX(-50%); background:var(--line-soft); }
-.admin-chart-tooltip::after { z-index:2; inset-block-start:calc(100% - 1px);
-  inline-size:var(--tooltip-arrow-base); block-size:calc(var(--tooltip-arrow-height) + 1px);
-  clip-path:polygon(0 0,100% 0,100% 2px,50% 100%,0 2px); background:var(--panel); } /* 等宽平直段跨完整根部，随后才收尖 */
-.admin-chart-tooltip[data-placement="bottom"]::before,
-.admin-chart-tooltip[data-placement="bottom"]::after { inset-block-start:auto; inset-block-end:calc(100% + 1px);
-  clip-path:polygon(50% 0,100% 100%,0 100%); }
-.admin-chart-tooltip[data-placement="bottom"]::after { inset-block-end:calc(100% - 1px);
-  clip-path:polygon(50% 0,100% calc(100% - 2px),100% 100%,0 100%,0 calc(100% - 2px)); }
-.admin-chart-tooltip:is([data-placement="left"],[data-placement="right"])::before,
-.admin-chart-tooltip:is([data-placement="left"],[data-placement="right"])::after {
-  inset-block-start:var(--tooltip-arrow-y,50%); inset-block-end:auto;
-  inline-size:var(--tooltip-arrow-height); block-size:var(--tooltip-arrow-base); transform:translateY(-50%); }
-.admin-chart-tooltip[data-placement="left"]::before,
-.admin-chart-tooltip[data-placement="left"]::after { inset-inline-start:calc(100% + 1px); inset-inline-end:auto;
-  clip-path:polygon(0 0,100% 50%,0 100%); }
-.admin-chart-tooltip[data-placement="left"]::after { inset-inline-start:calc(100% - 1px);
-  inline-size:calc(var(--tooltip-arrow-height) + 1px); block-size:var(--tooltip-arrow-base);
-  clip-path:polygon(0 0,2px 0,100% 50%,2px 100%,0 100%); }
-.admin-chart-tooltip[data-placement="right"]::before,
-.admin-chart-tooltip[data-placement="right"]::after { inset-inline-start:auto; inset-inline-end:calc(100% + 1px);
-  clip-path:polygon(100% 0,100% 100%,0 50%); }
-.admin-chart-tooltip[data-placement="right"]::after { inset-inline-end:calc(100% - 1px);
-  inline-size:calc(var(--tooltip-arrow-height) + 1px); block-size:var(--tooltip-arrow-base);
-  clip-path:polygon(0 50%,calc(100% - 2px) 0,100% 0,100% 100%,calc(100% - 2px) 100%); }
-.admin-chart-tooltip[data-arrow="hidden"]::before,
-.admin-chart-tooltip[data-arrow="hidden"]::after { content:none; }
+.admin-chart-tooltip__arrow { position:absolute; z-index:1; width:0; height:0; pointer-events:none; }
+.admin-chart-tooltip__arrow svg {
+  position:absolute; display:block; width:14px; height:9px; left:-7px; top:-2px;
+  overflow:visible; transform-origin:7px 2px; transform:rotate(var(--arrow-turn,0deg)); }
+.admin-chart-tooltip__arrow-fill { fill:var(--tooltip-surface); stroke:none; }
+.admin-chart-tooltip__arrow-edge {
+  fill:none; stroke:var(--tooltip-edge); stroke-width:1; stroke-linejoin:round; }
+.admin-chart-tooltip[data-placement="top"] .admin-chart-tooltip__arrow { left:var(--tooltip-arrow,50%); bottom:-1px; }
+.admin-chart-tooltip[data-placement="bottom"] .admin-chart-tooltip__arrow {
+  left:var(--tooltip-arrow,50%); top:-1px; --arrow-turn:180deg; }
+.admin-chart-tooltip[data-placement="left"] .admin-chart-tooltip__arrow {
+  top:var(--tooltip-arrow-y,50%); right:-1px; --arrow-turn:-90deg; }
+.admin-chart-tooltip[data-placement="right"] .admin-chart-tooltip__arrow {
+  top:var(--tooltip-arrow-y,50%); left:-1px; --arrow-turn:90deg; }
+.admin-chart-tooltip[data-arrow="hidden"] .admin-chart-tooltip__arrow { display:none; }
 .admin-chart-tooltip__title { display:block; margin-block-end:4px; font:650 14px/1.35 var(--sans); font-variant-numeric:tabular-nums; }
 .admin-chart-tooltip__row { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:7px; min-block-size:26px;
   font:400 12px/1.4 var(--sans); }
@@ -131,9 +129,9 @@
 @media(prefers-reduced-motion:reduce) { .admin-chart-tooltip { transition:none; } }
 ```
 
-提示框由真实图表状态驱动：进入数据点后立即更新内容，离开绘图区隐藏，快速移动时取消上一点的延迟／定位任务；不使用定时器伪造数值，不在数据尚未到达时显示0。图表库若提供axis／index tooltip，优先使用它并映射上述token，同时将位置绑定当前激活几何，不能沿用固定顶部position；自绘SVG或canvas需要维护x索引到日期和系列的稳定映射。提示框内容必须与图下摘要、图例和无障碍文本使用同一数据源，格式化后保留真实精度和单位。
+提示框由真实图表状态驱动：命中后立即更新内容，快速移动取消上一项的延迟／定位任务。按角色选库的item／axis模式并绑定当前绘制几何。提示内容和图下摘要、图例、无障碍文本共用数据源，格式化后保留真实精度与单位。允许从触发项移到气泡阅读：使用示例的`pointer-events:none`时，由图表指针事件结合气泡边界和两者间的短过渡区域保活；也可对气泡启用`pointer-events:auto`，用触发项和气泡的进入／离开事件维持联合热区。离开联合热区关闭，进入新柱时立即更新。
 
-键盘不能依赖鼠标：给图表提供可聚焦的数据点／日期列表、等价文本表格或图表库已有键盘导航；左右键切换日期并更新同一提示框，Home／End跳到首尾，Escape关闭。触摸设备第一次点按数据区域显示并锁定提示框，第二次点按其他点更新，点击空白处或关闭按钮收起；没有可操作点时至少提供“查看数据表”入口。提示框的`aria-live`不要在指针移动每一帧重复播报，键盘或锁定后的数据变化才礼貌更新；`role=img`的静态摘要仍需包含图表结论。
+键盘和触屏使用实际项：方向键按数据项或日期切换，Home／End跳到首尾，Escape关闭并保留当前焦点。触摸点按某柱／扇区显示并锁定对应提示，再点其他项更新，点空白处收起。用等价数据表提供全部读数。需要播报时使用单独的状态区域，仅在键盘选择或触摸锁定后礼貌更新；`role=img`的静态摘要包含图表结论。
 
 面板右上独立小图例：第一系列8px空心圆、第二系列8px空心圆角方块、文字10–12。绘图区桌面高246、左右18内边距，手机高232、左右6；日期文字10、最多约4档整数纵轴，避免密集交叉标签。趋势图可采用浅竖网格；柱图采用浅水平虚线网格，不把所有图强行设成同一网格。
 
@@ -199,6 +197,8 @@
 
 用于项目、产品、团队等同一分类下两个可比的计数系列，蓝＋薄荷并列，不堆叠，不用平滑面积替代。右上保留真实“管理对象”入口；图例是7×7小色块、10px文字、gap14，注明系列单位，显示TOP N时说明排序口径。类别名称可截断但需提供完整名称；横轴类别不能与趋势日期混用。纵轴从0、约4档、浅水平虚线；柱体清楚分组且保留组间空隙，局部圆角而非胶囊，不能放满整格。
 
+默认按[逐柱命中](#clean-admin-bar-item-tooltip)提示。图下仍可显示两个系列汇总，柱上气泡只呈现当前柱的值。
+
 图下10px汇总展示对象数及两系列总量，gap12、分隔小点；筛选、时间范围、单位和汇总口径一致。两个系列不同单位且量级不可直接比较时分图或明确双轴，不能为了复刻外观悄悄共用一个误导纵轴。复用目标项目已有图表库；本规范不要求安装特定库。
 
 ## 快捷卡、空态和活动里的小图标
@@ -233,7 +233,7 @@
 
 图表挂载前容器必须有非零宽高；主题、容器尺寸、筛选及数据更新后同步更新图表，路由离开销毁实例和观察器。首次运营数据优先直接展示，不补长时间绘制／轮播；刷新保留旧图而非闪空。提示框随主题，触屏和键盘能获得数值，另提供文本摘要或等价数据表。不要只保留canvas图形而丢掉统计值。
 
-交付前核对：两排图表及最近活动是否因只看首屏被漏掉；趋势／状态分布／三个比例／分类对比是否各自使用正确数据；汇总能否核对；0与未知是否区分；鼠标悬停／键盘左右键／触摸点按是否显示同一日期或分类的完整数值提示，提示框是否避让边缘、随主题、无裁切、无布局跳动，分布环与细进度环箭头尖端到实际外缘是否为4–8px且默认6px、翻转后是否仍回指锚点，柱图／折线高低值切换时是否同步更新x与y而非固定top；图例形状、系列颜色、快捷入口图标和有效动作是否齐全；390宽度、深色、空／错／刷新及reduced-motion是否可用。没有运行图表时注明未验证，不用静态SVG预览冒充真实数据联动验证。
+交付前核对两排图表及最近活动、汇总口径、0与未知、图例和快捷入口。实际操作鼠标、键盘与触摸，分别检查逐柱、逐扇区与同日趋势读数。测尖端到实际外缘默认6px、正常4–8px，检查环图下翻的尖角及整个根部、柱图与折线的高低值锚点。覆盖390宽度、深色、空／错／刷新及减弱动态，报告实际运行过的场景。
 
 ## 可直接执行的工作台提示词
 
@@ -259,8 +259,9 @@
 翻转并同步箭头，不能通过拉远提示框避让。箭头根部覆盖正文边框，内部无穿过的
 横线/竖线、白缝或独立底边，外轮廓细边可保留；浅深主题都与正文同色连成一体。
 实际测量尖端距离，核对滚动/resize/缩放。
-柱图/折线提示同时跟随当前索引的x和y，正值分组柱按当前分类可见柱顶定位，
-不按全图最高柱或固定top；高柱→矮柱切换时框与箭头同步下移。数据、图例、
-轴范围、resize变化重新映射锚点，实际操作验证而非仅截图某一分类。
+分组柱图按命中柱的分类和系列双键取值，只显示并高亮该柱，柱间空白不触发；
+同组两柱等高也分别读数。柱图跟随当前柱端，折线按日期比较并随当前点定位。
+环图翻到下方时顶边必须有清楚的朝上尖角，两外斜边接回外框，根部无内线或
+单独缺口。数据、图例、轴范围、resize变化重新映射锚点，并实际操作检查。
 实际截图与操作检查完整页面、图表值、空错态和手机布局，报告未验证部分。
 ```

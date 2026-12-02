@@ -87,13 +87,14 @@
 
 **页头几何固定。**外框含边框高38px、圆角11px、边框1px，上下padding为0，与相邻主按钮同高且顶底对齐，操作间距8px。按文字实宽收窄，外宽＝56px左留白＋标签实宽＋15px右留白＋2px边框。12px字的五至六个汉字约133–145px，“查看公开页面”以约145px为基准，实际宽度随项目字体测量。这个量级只针对示例短标签，不给所有文案写同一宽度。清除库的min-width、全宽、flex-grow、大尺寸padding及内部标签额外留白；页头容器可换行，按钮和标签完整移动。极窄时先采用同义短标签，并保留可理解的完整操作名称。
 
-外层按业务语义选择：导航（如“查看公开页面”）用真实的`<a href>`，原地操作用明确type的`<button>`并保留原有事件。两者共用以下结构和状态样式。箭头使用14px带横杆完整右箭头（ArrowRight），图标需匹配基准SVG轮廓。禁止用无横杆折角、KPI圆入口图标或↗代替。将variant落实在实际可点击外框上，检查库的content／label包装层，避免双层外框或额外图标槽。
+外层按业务语义选择：导航用真实的`<a href>`，原地操作用明确type的`<button>`并保留原有事件。**以本节两张图为准：14px SVG盒内只有两段细白线组成的右折角，1.4px描边，无横杆、无实心填充。**静止与展开沿用同一图形和坐标，不使用带横杆的ArrowRight或带旋转的KPI圆入口。内蓝块和展开外描边共用纯色`#2478ff`，蓝块外保留一圈面板底色；默认外边框为line，hover／focus-visible直接将原1px边框变蓝。将样式落实在实际可点击外框上，检查组件库包装层和边框覆盖。
 
 ```html
 <button type="button" class="console-arrow-button">
   <span class="arrow-expansion" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path d="M5 12h14m-6-6 6 6-6 6" />
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 2.5 9.5 7 5 11.5" />
     </svg>
     <i></i><i></i><i></i>
   </span>
@@ -103,7 +104,7 @@
 
 ```css
 .console-arrow-button {
-  --arrow-reveal-fill:linear-gradient(180deg,#3589ff,#1669f3); --arrow-reveal-ink:#fff;
+  --arrow-reveal-fill:#2478ff; --arrow-reveal-ink:#fff;
   position:relative; isolation:isolate; display:inline-flex; align-items:center; box-sizing:border-box;
   flex:none; inline-size:fit-content; min-inline-size:0; max-inline-size:none;
   block-size:38px; min-block-size:0; max-block-size:none;
@@ -116,7 +117,7 @@
 .arrow-expansion {
   position:absolute; z-index:0; box-sizing:border-box; pointer-events:none;
   top:4px; bottom:4px; left:4px; width:28px;
-  display:flex; align-items:center; gap:5px; padding:0 7px; border-radius:7px;
+  display:flex; align-items:center; gap:5px; padding:0 7px; border-radius:7px; overflow:hidden;
   background:var(--arrow-reveal-fill); color:var(--arrow-reveal-ink);
   transition:width 300ms cubic-bezier(.2,.75,.25,1);
 }
@@ -126,7 +127,7 @@
   background:currentColor; opacity:0; transition:opacity 180ms ease;
 }
 .arrow-button-label { position:relative; z-index:1; color:var(--text); white-space:nowrap; transition:color 180ms ease; }
-.console-arrow-button:is(:hover,:focus-visible):not(:disabled) { border-color:var(--accent); }
+.console-arrow-button:is(:hover,:focus-visible):not(:disabled) { border-color:var(--arrow-reveal-fill); }
 .console-arrow-button:is(:hover,:focus-visible):not(:disabled) .arrow-expansion { width:calc(100% - 8px); }
 .console-arrow-button:is(:hover,:focus-visible):not(:disabled) .arrow-button-label { color:var(--arrow-reveal-ink); }
 .console-arrow-button:is(:hover,:focus-visible):not(:disabled) .arrow-expansion i { opacity:.7; }
@@ -139,11 +140,11 @@
 }
 ```
 
-**按完整状态验收。**默认是左侧紧凑蓝块＋白色完整右箭头，文字在固定起点显示正文色、三点opacity0；hover／focus-visible后，同一个蓝块沿左边固定起点以300ms向右铺到两侧各4px内边距，箭头坐标和尺寸保持不变，三个2px小点以180ms同时淡入至.7，标签180ms转为白色并位于蓝块上层。离开且无键盘焦点时从当前位置连续收回28px，三点淡出、文字恢复；快速反向不重置起点或闪回默认帧。三点不能漏掉、跳动、跑马或被窄蓝块的overflow裁掉；箭头／点／标签都不被width动画拉伸，按钮外框和相邻操作不位移。按下只做150ms的.975倍视觉缩放，释放恢复；布局占位保持38px。
+**按完整状态验收。**默认是左侧紧凑蓝块＋白色细右折角，文字显示正文色、三点opacity0。hover／focus-visible后，蓝块以300ms向右铺至边框内侧4px处，外框180ms描蓝，箭头坐标与尺寸固定，三个2px小点180ms淡入至.7，标签180ms转白。离开且无键盘焦点时从当前位置连续收回28px，边框、三点与文字恢复。快速反向从当前帧接管，箭头／点／标签不拉伸、不位移。按下只做150ms的.975倍视觉缩放，释放恢复，布局占位保持38px。
 
-蓝底前景使用独立--arrow-reveal-ink:#fff，蓝底使用上述共享variant渐变，两种主题保持白箭头／白点／展开白字；不要直接引用深色主题会变为深色的accent-ink，也不要让库的button span、hover文字规则覆盖标签。背景扩展层与前景明确分层；不能让蓝色层盖住标签，不能让文字在展开终态仍为深灰／蓝色。KPI右上角的无箭杆chevron规范只适用于KPI，不得套到这个带横杆箭头上。
+背景扩展层在文字下方，裁住其内的三个小点，使点只在蓝面覆盖到的位置显示。展开和收回期间，箭头和文字仍各自停在原位，右侧主按钮保持对齐。浅深主题沿用独立的白色前景与纯蓝色面。展开时要同时看到细蓝外框、四边面板色间隔、纯蓝内面、细白折角、白色三点和白字。悬停时外框沿用原有1px边框，键盘另有可辨认的focus-visible轮廓。
 
-先在实际页面测量默认态外框、文字实宽与左右padding，同排主次按钮外框高度与顶底偏差均≤1 CSS px；再测窄屏、长文案和200%缩放下的换行。实际录屏核对“默认→移入约80／160／300ms→持续停留→离开→尚未收完再次进入”，以及Tab进入／移出、Enter导航、禁用按钮与减弱动态。完整展开时白字、三个白点和完整右箭头必须同时可见，蓝底距左右内边缘均4px；除按压视觉缩放外，外框／文字／箭头和相邻按钮的包围盒保持稳定。禁用按钮不展开、不触发动作，reduced-motion直接呈现对应状态并保留反馈。默认／终态截图不能证明过渡，需看真实事件触发和中间帧；失效时检查variant、状态选择器、层级、组件库覆盖和系统减弱动态设置，再修共享组件。
+先测默认态外框、文字实宽与左右padding，同排主次按钮外框高度与顶底偏差均≤1 CSS px。再检查窄屏、长文案和200%缩放。实际操作核对默认→移入约80／160／300ms→持续停留→离开→尚未收完再次进入，并测Tab、Enter、禁用与减弱动态。放大终态，确认折角无横杆、外框为1px蓝描边、内面是纯蓝、四边各留4px面板色。除按压视觉缩放外，外框、前景和邻按钮位置稳定。禁用按钮不展开或执行，减弱动态直接切换反馈。
 
 蓝块是局部绝对层，动画width不参与周围布局。若目标项目统一要求仅transform，可将蓝色装饰面分离并对它scaleX；箭头与小点必须另放不缩放层，并复测视觉，不能直接把上面整个蓝块scaleX导致图标变形。较长按钮文案先留足箭头和三个点的固定区域；禁用组件不因hover误展开。
 
