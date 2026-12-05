@@ -123,7 +123,12 @@ def validate(root, check_media=False):
             recipe_path = root / entry.get('recipe', '')
             if not recipe_path.is_file() or f'templates/{slug}/index.html' not in recipe_path.read_text():
                 errors.append(f'{label}: missing template link in recipe')
-        if media_type == 'recipe':
+        if media_type == 'text':
+            if entry['kind'] != 'rule' or entry.get('evidence') != 'implementation-recipe' or not entry.get('recipe'):
+                errors.append(f'{label}: text entry needs a rule and implementation recipe')
+            if any(key in entry for key in ('preview', 'images', 'gif', 'filmstrip', 'visual_evidence')):
+                errors.append(f'{label}: text entry cannot declare visual media')
+        elif media_type == 'recipe':
             expected = f'references/recipes/{slug}.md'
             if entry.get('evidence') != 'implementation-recipe':
                 errors.append(f'{label}: recipe evidence type missing')
@@ -231,7 +236,7 @@ def main():
     kinds = Counter(e.get('media_type') for e in data['items'])
     print(f"Validated {len(data['items'])} entries / {len(data['categories'])} categories: "
           f"{kinds['image']} image references, {kinds['animation']} animations, "
-          f"{kinds['gallery']} galleries, {kinds['recipe']} recipes; "
+          f"{kinds['gallery']} galleries, {kinds['recipe']} recipes, {kinds['text']} text rules; "
           + ('offline cache verified.' if args.check_media else 'manifest and links valid (no download).'))
 
 

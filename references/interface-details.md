@@ -10,6 +10,7 @@
 
 - [递进圆角与连续曲率](#continuous-corners)
 - [中英文排版与稳定数字](#cjk-latin-typesetting)
+- [消除布局偏移](#layout-stability)
 - [发光分割线](#glowing-divider)
 - [卡片内高光](#inner-highlight)
 - [卡片质感与结构选型](#card-craft)
@@ -35,6 +36,17 @@
 - 指令例句：参考 interface-details/cjk-latin-typesetting，标题 balance、正文 pretty、动态数字 tabular-nums、flex 文本 min-width:0；中文按 lang 处理自动间距、标点避头尾及分词断行。
 - [完整配方与效果参考](recipes/cjk-latin-typesetting.md) · [效果图](../assets/recipes/cjk-latin-typesetting.jpg)。
 - 媒体取舍：重点是换行、字距、标点与文本边界，清晰的中英文排版状态图足够。
+
+<a id="layout-stability"></a>
+## 消除布局偏移 / Layout Stability
+
+- 标识：`interface-details/layout-stability`；类型：实现规则／稳定性审查。
+- 效果要点：在媒体、数据、字体、数字、表单与控件状态变化时保留合理占位，消除推走在读内容或待点击目标的跳动；有意尺寸变化连续重排。
+- 指令例句：读取027配方，先列出触发条件、受影响节点与位移、共享或局部根因及修复表，再按已选范围修复占位、字体、控件状态和锁滚动。
+- [027 完整配方与实现提示词](recipes/layout-stability.md)。已知状态合理占位，按钮忙碌锁按下尺寸、换文案按实宽过渡；未知内容允许增长，不制造过量留白。
+- **实现步骤**　先从真实入口记录加载与主流程，定位媒体／字体／插入内容等根因，优先修共享组件和token；复用现有依赖，保留稳定外观、焦点与业务语义。
+- **验收**　节流加载、跨位数、最长翻译、表单错误、按钮换文案和弹窗开关分别测量，CLS与点击后的几何记录共同判断，区分意外跳动和有意重排。
+- 媒体取舍：文字配方，不新增图片或GIF；静态图无法证明布局稳定，使用实际运行记录与位移测量。
 
 <a id="glowing-divider"></a>
 ## 发光分割线 / Glowing Divider

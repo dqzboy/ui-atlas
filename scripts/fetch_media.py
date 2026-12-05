@@ -39,6 +39,10 @@ def main():
     try:
         quality = load_quality()
         for entry in entries:
+            if entry.get('media_type') == 'text':
+                if not args.all:
+                    print(f"该条目为文字配方，无需下载媒体：{ROOT / entry['recipe']}")
+                continue
             selection = 'all' if args.all else args.media
             for source, value in selected_media(entry, selection, manifest, quality):
                 if args.urls and not source['files'][value].get('bundled'):

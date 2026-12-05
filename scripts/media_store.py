@@ -89,6 +89,10 @@ def fetch(manifest, value, root=ROOT):
 
 def entry_media(entry, selection='preview'):
     kind = entry.get('media_type')
+    if kind == 'text':
+        if selection not in {'preview', 'images', 'gif', 'all'}:
+            raise ValueError('Reference media accepts preview, images, gif or all')
+        return []
     if kind == 'recipe':
         if selection in {'preview', 'images'}:
             return [entry['preview']]

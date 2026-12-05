@@ -48,7 +48,9 @@ def main():
         print(f"  说明: {root}/references/{entry['category']}.md#{entry['slug']}")
         if entry.get('recipe'):
             print(f"  配方: {root / entry['recipe']}")
-        if entry.get('media_type') == 'recipe':
+        if entry.get('media_type') == 'text':
+            print('  证据: 文字实现规则；运行过程与布局稳定性需在实际项目中测量。')
+        elif entry.get('media_type') == 'recipe':
             print(f"  效果图: {local_media(manifest, entry['preview'], root) or root / entry['preview']}")
             if entry.get('gif'):
                 print(f"  动图: {local_media(manifest, entry['gif'], root) or root / entry['gif']}")
@@ -85,7 +87,7 @@ def main():
                         print(f"  {label}: {media_url(quality, value)}")
             if detail.get('images'):
                 print(f"  读取独立图: python3 scripts/fetch_media.py {entry['id']} --media images")
-        if entry.get('media_type') != 'recipe':
+        if entry.get('media_type') not in {'recipe', 'text'}:
             print(f"  按需获取预览: python3 scripts/fetch_media.py {entry['id']}")
         if entry.get('related'):
             print('  相关: ' + ', '.join(entry['related']))
