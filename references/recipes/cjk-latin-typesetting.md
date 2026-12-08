@@ -16,6 +16,8 @@
 
 做 i18n 时同时检查译文长度、词边界与当前布局的匹配程度；仅在用户允许调整文案时改写译文，不用强行断词或大量空隙掩盖布局问题。
 
+溢出时先按[028文本溢出配方](text-overflow.md)判断布局让位、保留区别位、中间／尾省略或完整展开；下方提示词的尾省略仅用于末尾确实可省的内容。完整值查看覆盖鼠标、键盘和触摸，不把同前缀ID、文件版本或数值统一剪尾。
+
 ## 核对
 
 检查长短标题、窄屏、长英文、混合数字单位、字体加载前后、价格计时器位数变化、截断文本的键盘与触摸入口；不支持的新 CSS 自然回退。
@@ -49,9 +51,10 @@ Polish the typography in my product with a set of CSS switches. Change only how 
 - A crowded row must not squeeze a label onto two lines.
 
 5. Long text truncates instead of spilling out
+- First follow the text-overflow recipe: let the layout give way and preserve identifying parts; use the following end-ellipsis only when the start is enough to identify the item. Never clip numbers, dates or status labels.
 - A flex item won't shrink below its content, so text inside it can't truncate. On the flex item: min-width: 0;
 - On the text itself: overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-- When the text really is cut (scrollWidth > clientWidth), show the full text in a tooltip on hover.
+- When the text really is cut (scrollWidth > clientWidth), use the existing full-text tooltip on hover or focus and provide an equivalent touch/detail route; keep the full value for accessible reading, copying and search.
 
 6. Chinese body text: justified, on a whole number of characters
 - On Chinese paragraphs only: text-align: justify;

@@ -49,7 +49,7 @@ def main():
         if entry.get('recipe'):
             print(f"  配方: {root / entry['recipe']}")
         if entry.get('media_type') == 'text':
-            print('  证据: 文字实现规则；运行过程与布局稳定性需在实际项目中测量。')
+            print('  证据: 文字实现规则；需在实际项目中按配方验证行为与边界。')
         elif entry.get('media_type') == 'recipe':
             print(f"  效果图: {local_media(manifest, entry['preview'], root) or root / entry['preview']}")
             if entry.get('gif'):
