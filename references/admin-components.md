@@ -436,6 +436,8 @@ Select／Combobox同时检查实际value、placeholder、selection-item、select
 
 下方为无组件库时的最小表面实现；已有可靠库时映射到其结构，保留输入、搜索和清除行为。不额外创建前端工程。
 
+移动登录另执行[聚焦尺寸稳定合同](admin-pages.md#clean-admin-login-focus-stability)：窄屏／粗指针的16px及44px规则从初始态就生效，focus只变原边界颜色，不改字号、框高或卡片scale；检查库内实际input与password显隐态，不能只改外壳字体。键盘避让与主动缩放保留。
+
 ```css
 .admin-input { display:flex; align-items:center; gap:8px; min-inline-size:0;
   --input-focus:var(--accent-link); --input-surface:var(--panel); --field-height:var(--row-control-height,38px);
@@ -477,9 +479,9 @@ Select／Combobox同时检查实际value、placeholder、selection-item、select
 .admin-input:has(input[aria-invalid="true"]) { --input-focus:var(--red); border-color:var(--red); }
 .admin-input:has(input:disabled) { --input-surface:var(--panel-muted); color:var(--muted); cursor:not-allowed; }
 .admin-input > input:disabled { color:inherit; opacity:1; cursor:not-allowed; }
-@media(pointer:coarse) {
+@media(any-pointer:coarse), (max-width:600px) {
   .admin-input,.admin-input[data-size="login"] { --field-height:max(44px,var(--row-control-height,44px)); min-block-size:var(--field-height); }
-  .admin-input > input { block-size:calc(var(--field-height) - 2px); font-size:16px; }
+  .admin-input > input { block-size:calc(var(--field-height) - 2px); font-size:max(16px,1rem); }
   .admin-input .admin-input__action { inline-size:44px; block-size:calc(var(--field-height) - 2px); }
 }
 @media(forced-colors:active) {
