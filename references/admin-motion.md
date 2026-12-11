@@ -57,7 +57,7 @@
 | 重认证提示 | 从下7px、scale .985、透明进入 | 200ms cubic-bezier(.2,.8,.2,1) | 倒计时由真实会话策略确定，不把动画当注销条件 |
 | 登录品牌标记 | hover轻上移1px、rotate(-2deg)、scale(1.03) | 220ms cubic-bezier(.2,.8,.2,1) | 只是标记微反馈，不让整页长期漂浮 |
 | 登录／通用输入与提交 | focus只强化原字段边界、密码显隐、错误行、忙碌箭头／文案 | 字段仅border-color约160ms；背景／内部填色阴影无补间，禁止transition:all；按钮复用上方 | 已有值再次点击、候选回填／取消与失焦聚焦不得瞬间闪蓝底；内填充常驻；显隐保留输入值／焦点，用户名／密码autocomplete、输入400字重及正常选区高亮保留 |
-| 拼图验证 | 指针拖动块与轨道1:1；验证中转圈，错误可重试 | 拖动无easing；验证spinner800ms linear | 轨道50px、thumb48px；用range支持键盘，ready后聚焦滑块 |
+| 拼图验证 | 指针／触摸move中实时跟随，拼图按同一进度映射；验证中转圈，错误可重试 | 拖动无easing或位置transition；验证spinner800ms linear | 轨道50px、thumb48px；range由input驱动，自定义按[移动端输入合同](admin-pages.md#clean-admin-login-slider-touch)处理手势／捕获／取消，ready后聚焦滑块 |
 | 保存设置 | dirty→保存中→成功绿面→恢复，spinner | 表面180ms ease；spinner720ms linear；成功反馈1600ms | 原视觉有约450ms最短反馈窗口；新产品不以它阻挡已完成结果或导航 |
 | 备份／任务运行 | 运行状态珠呼吸，动作图标转圈，完成切状态 | 珠1250ms ease-in-out；通用spin800ms；测试720ms、目标运行780ms linear | 珠50% scale1.06与7px柔环；任务结束停止，不展示真实日志作素材 |
 | 发布校验与图表加载 | 对应busy图标旋转，图表局部降透明与轻模糊 | 校验850ms linear；图表spinner720ms linear | 已加载数据优先保留；不让加载遮罩成为状态唯一说明 |
@@ -196,7 +196,7 @@
 ## 登录、浮层与任务反馈
 
 - 登录页品牌标记可响应hover，输入仅原有边框变色、密码显隐不丢值。登录统一按[滑动拼图合同](admin-pages.md#clean-admin-login-slider)实现，提交只有真实状态`idle → validating → challenge / error → authenticating → success / error`，忙碌时重复提交被抑制；失败保留用户名，密码处理服从目标安全逻辑，不将凭据写入日志、截图、localStorage或示例文档。
-- 拼图的piece与thumb跟随输入，不加拖尾easing；滑块用range保留左右键和aria-valuetext。挑战图加载完成才可操作；轨道与图像行程按同一进度映射，释放后向真实接口提交；键盘确认不因每次input重复验证。验证中禁拖动并转圈，拒绝时显示原因与重试，成功勾选／文案后继续同次认证；刷新／关闭取消旧挑战，晚到响应不得放行。图内拼图、透明块和背景必须来自同一次挑战；本配方图片只展示虚构拼图，不提供认证算法。
+- 拼图的piece与thumb跟随输入，不加拖尾easing；滑块用range保留左右键和aria-valuetext。移动端必须执行[输入合同](admin-pages.md#clean-admin-login-slider-touch)：range的input持续更新，自定义统一Pointer Events、局部touch-action、pointer capture及cancel清理，不能只写mouse／change或等松手才更新。挑战图加载完成才可操作；轨道与图像行程按同一进度映射，释放后向真实接口提交；键盘确认不因每次input重复验证。验证中禁拖动并转圈，拒绝时显示原因与重试，成功勾选／文案后继续同次认证；刷新／关闭取消旧挑战，晚到响应不得放行。图内拼图、透明块和背景必须来自同一次挑战；本配方图片只展示虚构拼图，不提供认证算法。
 - 文字提示复用库的hover/focus和180/100ms时序。菜单点击展开；Dialog、Drawer按其职责处理focus trap、关闭、Esc和return-focus。手机导航要可关闭、背景inert，桌面常驻侧栏不误标为模态对话框。
 - 账号提醒和重认证弹窗的入场是面板级200ms动画；只保留一个负责scale／translate的层，库遮罩可淡入。对于库已自带相同面板动画的目标，合并替换相应过渡，不能嵌套双重缩放。
 - 刷新与任务反馈的spinner仅在busy时出现。成功切绿面、错误保留能重试的说明。备份、校验和签名相关内容只取视觉状态，不复制原服务行为、安全策略或实际运行日志。

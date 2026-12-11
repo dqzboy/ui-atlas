@@ -80,6 +80,9 @@ admin-topbar的完整HTML/CSS：桌面紧凑面包屑、窄屏导航入口、搜
 大型插画或玻璃卡片。登录统一滑动拼图验证：必填/格式通过后提交打开352px圆角
 模态，320:180图像、50px胶囊轨道和48px滑块；按下节状态与真实挑战接口接入，
 不生成手输图形字符码，不用滑到底/固定偏移直接放行。手机先确保表单可操作，再重排品牌说明。
+移动端按下滑块并左右拖动时，thumb与拼图必须在移动过程中同步更新；落实下节
+“移动端输入合同”的原生range input驱动或Pointer Events、局部touch-action与捕获清理，
+不能只监听鼠标事件或只在change/松手后刷新画面。
 ```
 
 <a id="clean-admin-login-slider"></a>
@@ -91,6 +94,18 @@ admin-topbar的完整HTML/CSS：桌面紧凑面包屑、窄屏导航入口、搜
 **弹窗与布局：**使用已有可靠Dialog或原生模态dialog，标题“请完成安全验证”、右上关闭按钮，标题区与正文一条轻分隔。面板宽min(352px,100vw−32px)、20px圆角、panel面与共享轻阴影；header左右16、标题15／650、关闭入口30px，body上14、左右16、下16。图像320:180等比缩放、11px圆角、原尺寸清晰呈现，不放大低清缩略图；底图、缺口、透明拼图块和刷新入口来自同一次挑战。右上图内刷新按钮30px、半透明深色面配白色刷新图标，保留可访问名称。图像下间距12px，轨道与图像同宽、高50px、圆角999、轻中性底；滑块48×48居中于轨道内，白面与轻阴影，默认右chevron；提示“向右滑动填充拼图”在轨道内垂直居中。轨道只保留一条原有边界，不能把截图中的外扩蓝环再叠上；键盘聚焦以同一边界变色体现。遮罩沿用页面Dialog主题并可轻模糊，背景不可交互／滚动；窄屏保持左右16px安全空间，短屏内容可滚、关闭按钮可达。
 
 **拖动与状态：**thumb随指针／手指位移实时跟随，不加easing、拖尾或spring；拼图位移按同一进度映射到图像实际可用行程，不能直接把轨道CSS px当作原图坐标。resize／缩放后重算图像与轨道行程；转换到挑战接口要求的坐标系后提交。起拖后可靠接收释放与pointercancel，取消时回到可重试态，不误判成功。滑块原生range或沿用已有可访问挑战组件；range有明确label、min/max/step和aria-valuetext，左右键可微调并用明确确认动作提交，不因每个键盘input事件连续发验证。图像说明不把挑战答案写入aria标签；若服务提供键盘／非视觉替代验证，保留等价入口。
+
+<a id="clean-admin-login-slider-touch"></a>
+
+**移动端输入合同：手指移动，滑块和拼图同步移动。**不能以鼠标拖动或手机窄视口截图代替触摸验证。排查顺序为真实命中节点→输入事件→共享进度→thumb／piece实际样式，区分没收到move、被浏览器滚动取消、受控值被重置和渲染层不更新。
+
+- **先复用原生或已有组件。**使用原生`input[type=range]`时由`input`事件实时读取当前value并更新拼图／填充，不能只绑定`change`。原生thumb保留自己的拖动处理，不在外层pointerdown中无条件preventDefault、接管其捕获或叠第二套拖动算法；原生range要保留真实尺寸和可命中的输入层。已有挑战组件检查其移动端输入配置与实际渲染层，优先修适配，不仅给装饰块绑mouse事件。
+- **自定义拖动使用同一套Pointer Events。**`pointerdown/move/up/cancel`同时处理mouse／touch／pen，保存唯一activePointerId、起点clientX与起始进度；只接受一个主指针，鼠标限主键，多指不接管当前拖动。pointerdown在稳定的实际handle上调用`setPointerCapture(pointerId)`，move／up只处理同一ID，手指移出48px滑块甚至轨道边缘仍可跟随／释放。不要在move时改变key或重挂载handle；装饰图标、提示和填充层不拦命中。鼠标button过滤不要错误写成touch也必须`buttons===1`。
+- **手势规则在按下之前生效。**实际输入命中层及相关祖先须允许自定义横向拖动：默认局部`touch-action:pan-y pinch-zoom`，横拖交给滑块，纵向滚动与双指缩放保留；不要用`pan-x`把横向交给浏览器，也不要等dragging时才设置。若既有验证服务必须独占手柄二维手势，可仅在handle采用`none`，不能扩展至Dialog／body或禁用整页缩放。短屏正文依然可从非拖动区域滚动，浏览器接管纵向手势后按cancel恢复，不提交验证。pointer capture不能替代touch-action。
+- **位置与状态共用一个进度。**有效行程取当前轨道内宽减滑块宽及实际内缩；自定义位移`x=clamp(startOffset + clientX - startX,0,travel)`，`progress=x/travel`，travel≤0时禁拖并待布局就绪后重测。thumb、填充和piece同步使用该进度，piece按图像实际行程映射；用clientX与client rect的同一CSS坐标系，遇到缩放父层只换算一次，不使用offsetX、movementX或DPR直接算行程。React／Vue等受控值在move更新且不被默认值／watch重置；拖动中transition为none，必要RAF仅合并到下一帧，不节流成等待松手。最后一次up先采纳当前坐标，再提交一次；若RAF尚未绘制，提交读取最新进度而非旧闭包。
+- **结束与取消分开。**正常up且本次确有有效拖动时先结束当前drag状态再释放捕获并进入verifying，单击／轻点未拖不发校验，避免随后的lostpointercapture把已提交进度归零。pointercancel、意外lostpointercapture、关闭／刷新／卸载或拖动中尺寸／方向变化，统一停止本次拖动、清理监听与待绘帧、恢复可重试状态，不触发验证；采用取消重测时重新起拖。遗留Touch Events仅在确实不支持Pointer Events时作为单一回退，按identifier取触点，只在局部需要阻止默认且cancelable时使用非passive监听；支持Pointer Events时不并绑touch与mouse以免重复提交。
+
+**移动端验收：**在真实触摸设备或浏览器可信触摸注入下，按住手柄缓慢横拖、向右再向左、快速拖、略带斜向、越过轨道边缘后松手；move期间同时记录实际事件的pointerType、进度及thumb／piece的位置，至少检查中途两处位置，不能只看松手终态。纵滑取消、多指干扰、取消后再次拖、横竖屏、320／390／430宽和短屏分别检查；真实up每次至多发一条校验，cancel／点击未拖动不发校验，不发生卡死或意外登录。iOS Safari与Android Chrome分别记录实际设备结果；桌面移动模拟、合成dispatchEvent及单独示例只能报告其对应范围，不能宣称真机已通过。鼠标、键盘与真实服务联调另行保留原验收。
 
 状态至少覆盖loading→ready→dragging→verifying→success／error／expired：loading禁拖并显示加载反馈；释放后verifying锁当前进度、spinner替换thumb图标、防重复请求；失败就地红色说明和重试，不清空账号密码、不无限抖动；过期／刷新取得新challenge并将旧请求作废、进度归零。成功改为勾选与“验证通过”，短暂显示后关闭并继续同一次登录，动画不阻挡已完成的认证或重复提交。关闭／Esc取消本次挑战、释放监听与请求并返回登录入口，保留字段值；关闭或刷新后旧响应不能重新打开弹窗、改成通过或跳转。成功后认证失败仍在登录表单显示真实错误，验证凭证是否可重用遵从服务端契约，不无条件复用。
 
