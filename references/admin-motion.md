@@ -85,7 +85,7 @@
 
 关键是外层按钮宽度稳定，左蓝块绝对定位且在文字下方展开；箭头与三点属于蓝块内部。不是让一个普通蓝色按钮增长，也不是“hover时把文字往右推”。三点只是静态小圆点淡入，没有跳动循环。
 
-**页头几何固定。**外框含边框高38px、圆角11px、边框1px，上下padding为0，与相邻主按钮同高且顶底对齐，操作间距8px。按文字实宽收窄，外宽＝56px左留白＋标签实宽＋15px右留白＋2px边框。12px字的五至六个汉字约133–145px，“查看公开页面”以约145px为基准，实际宽度随项目字体测量。这个量级只针对示例短标签，不给所有文案写同一宽度。清除库的min-width、全宽、flex-grow、大尺寸padding及内部标签额外留白；页头容器可换行，按钮和标签完整移动。极窄时先采用同义短标签，并保留可理解的完整操作名称。
+**页头几何。**移动端按[控件规范](admin-mobile.md#clean-admin-mobile-controls)最小高44px，蓝块与箭头垂直居中。桌面外框含边框高38px、圆角11px、边框1px，上下padding为0，与相邻主按钮同高且顶底对齐，操作间距8px。按文字实宽收窄，外宽＝56px左留白＋标签实宽＋15px右留白＋2px边框。12px字的五至六个汉字约133–145px，“查看公开页面”以约145px为基准，实际宽度随项目字体测量。这个量级只针对示例短标签，不给所有文案写同一宽度。清除库的min-width、全宽、flex-grow、大尺寸padding及内部标签额外留白；页头容器可换行，按钮和标签完整移动。极窄时先采用同义短标签，并保留可理解的完整操作名称。
 
 外层按业务语义选择：导航用真实的`<a href>`，原地操作用明确type的`<button>`并保留原有事件。**以本节两张图为准：14px SVG盒内只有两段细白线组成的右折角，1.4px描边，无横杆、无实心填充。**静止与展开沿用同一图形和坐标，不使用带横杆的ArrowRight或带旋转的KPI圆入口。内蓝块和展开外描边共用纯色`#2478ff`，蓝块外保留一圈面板底色；默认外边框为line，hover／focus-visible直接将原1px边框变蓝。将样式落实在实际可点击外框上，检查组件库包装层和边框覆盖。
 
@@ -127,10 +127,20 @@
   background:currentColor; opacity:0; transition:opacity 180ms ease;
 }
 .arrow-button-label { position:relative; z-index:1; color:var(--text); white-space:nowrap; transition:color 180ms ease; }
-.console-arrow-button:is(:hover,:focus-visible):not(:disabled) { border-color:var(--arrow-reveal-fill); }
-.console-arrow-button:is(:hover,:focus-visible):not(:disabled) .arrow-expansion { width:calc(100% - 8px); }
-.console-arrow-button:is(:hover,:focus-visible):not(:disabled) .arrow-button-label { color:var(--arrow-reveal-ink); }
-.console-arrow-button:is(:hover,:focus-visible):not(:disabled) .arrow-expansion i { opacity:.7; }
+.console-arrow-button:focus-visible:not(:disabled) { border-color:var(--arrow-reveal-fill); }
+.console-arrow-button:focus-visible:not(:disabled) .arrow-expansion { width:calc(100% - 8px); }
+.console-arrow-button:focus-visible:not(:disabled) .arrow-button-label { color:var(--arrow-reveal-ink); }
+.console-arrow-button:focus-visible:not(:disabled) .arrow-expansion i { opacity:.7; }
+@media(hover:hover) and (pointer:fine) {
+  .console-arrow-button:hover:not(:disabled) { border-color:var(--arrow-reveal-fill); }
+  .console-arrow-button:hover:not(:disabled) .arrow-expansion { width:calc(100% - 8px); }
+  .console-arrow-button:hover:not(:disabled) .arrow-button-label { color:var(--arrow-reveal-ink); }
+  .console-arrow-button:hover:not(:disabled) .arrow-expansion i { opacity:.7; }
+}
+@media(max-width:960px), (any-pointer:coarse) {
+  .console-arrow-button { block-size:auto; min-block-size:44px; max-inline-size:100%; padding-block:8px; font-size:14px; }
+  .arrow-button-label { white-space:normal; overflow-wrap:anywhere; }
+}
 .console-arrow-button:active:not(:disabled) { transform:scale(.975); }
 .console-arrow-button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .console-arrow-button:disabled { opacity:.5; cursor:not-allowed; }
@@ -140,7 +150,7 @@
 }
 ```
 
-**按完整状态验收。**默认是左侧紧凑蓝块＋白色细右折角，文字显示正文色、三点opacity0。hover／focus-visible后，蓝块以300ms向右铺至边框内侧4px处，外框180ms描蓝，箭头坐标与尺寸固定，三个2px小点180ms淡入至.7，标签180ms转白。离开且无键盘焦点时从当前位置连续收回28px，边框、三点与文字恢复。快速反向从当前帧接管，箭头／点／标签不拉伸、不位移。按下只做150ms的.975倍视觉缩放，释放恢复，布局占位保持38px。
+**按完整状态验收。**默认是左侧紧凑蓝块＋白色细右折角，文字显示正文色、三点opacity0。hover／focus-visible后，蓝块以300ms向右铺至边框内侧4px处，外框180ms描蓝，箭头坐标与尺寸固定，三个2px小点180ms淡入至.7，标签180ms转白。离开且无键盘焦点时从当前位置连续收回28px，边框、三点与文字恢复。快速反向从当前帧接管，箭头／点／标签不拉伸、不位移。按下只做150ms的.975倍视觉缩放，释放恢复，布局占位保持原高度。
 
 背景扩展层在文字下方，裁住其内的三个小点，使点只在蓝面覆盖到的位置显示。展开和收回期间，箭头和文字仍各自停在原位，右侧主按钮保持对齐。浅深主题沿用独立的白色前景与纯蓝色面。展开时要同时看到细蓝外框、四边面板色间隔、纯蓝内面、细白折角、白色三点和白字。悬停时外框沿用原有1px边框，键盘另有可辨认的focus-visible轮廓。
 
@@ -152,7 +162,7 @@
 
 分段筛选的完整结构、默认／选中／hover／focus／disabled、计数、窄屏与键盘实现见 [菜单与筛选规范](admin-navigation.md#clean-admin-segmented)。不能仅执行下面的动画摘要而沿用另一套按钮外观。
 
-分段选择用一个共享indicator，不在各项分别淡入蓝底。容器padding4px、圆角11px、高38px起；内部indicator从left4px、top/bottom4px开始，宽`(100%−8px)/N`，圆角7px，蓝色渐变`#3484ff → #1764e7`。以自身宽度为基准`translateX(index×100%)`，280ms spring移动；indicator不接收指针。
+分段选择用一个共享indicator，不在各项分别淡入蓝底。容器padding4px、圆角11px、桌面高38px起、移动高54px起；内部indicator从left4px、top/bottom4px开始，宽`(100%−8px)/N`，圆角7px，蓝色渐变`#3484ff → #1764e7`。以自身宽度为基准`translateX(index×100%)`，280ms spring移动；indicator不接收指针。
 
 数据只有一个modelValue；左右键循环，Home/End首尾；只有当前选项tabindex0，其他−1。如果初始值不在options中，使用第一个有效值或显式空选项，同时保证视觉与aria-checked一致；不要让画出的第一段选中但全组都不可Tab进入。`role=radio`必须在radiogroup中，selected值与chip计数同步。
 

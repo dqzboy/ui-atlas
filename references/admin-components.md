@@ -25,10 +25,10 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 |---|---|---|---|
 | 紧凑文字按钮 | 高34，左右13，gap7 | 圆角8；12px／500；图标16 | 表格工具、普通卡片次操作 |
 | 页头／表单操作 | 高38，左右14，gap8 | 圆角10；12px／500；图标16 | 页面右上、设置保存、表单动作 |
-| 登录提交 | 高44、容器100%宽、左右17 | 圆角10；13px／600；图标16 | 登录卡，不能给所有后台按钮套44高 |
+| 登录提交 | 高44、容器100%宽、左右17 | 圆角10；13px／600；图标16 | 登录卡，不给所有桌面按钮套44高 |
 | 专用箭头按钮 | 最低38，左padding56、右15 | 圆角11；12px／500；箭头14 | 页面上下文入口，详细CSS见动效规范 |
-| 顶栏图标按钮 | 36×36，无文字padding | 圆角10；图标16–18 | 菜单、主题、刷新；触摸命中区可扩到44 |
-| 表格行图标动作 | 32×32基线，目标已有36则全表统一36 | 圆角8；图标16 | 详情、复制、更多；≤600可用44命中区 |
+| 顶栏图标按钮 | 36×36，无文字padding | 圆角10；图标16–18 | 菜单、主题、刷新；移动触区至少44×44 |
+| 表格行图标动作 | 32×32基线，目标已有36则全表统一36 | 圆角8；图标16 | 详情、复制、更多；移动触区至少44×44 |
 | 普通输入／Select | 高38，左右12；多行字段自适应 | 圆角10；正文13；前后图标16 | 表单、搜索、筛选；标签13、帮助12 |
 | 登录大输入 | 高42，左右12 | 圆角10；14px；图标16 | 登录用户名与密码 |
 | 分段选择 | 容器高38起，padding4 | 外圆角11、内7；11–12px／500 | 2–5个短选项；长标签不硬套等分 |
@@ -43,7 +43,7 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 ## 信息排版：键值、数字、长内容与卡片操作
 
-所有组件移动变体遵从[移动适配规范](admin-mobile.md)，侧栏手机外壳按[抽屉头体脚合同](admin-mobile.md#clean-admin-mobile-drawer)：品牌与关闭分列、中部滚动、底部完整可达，隐藏桌面专用控件；hover仅对支持悬停的精细指针启用，触摸后不能残留非当前项高亮。
+上表为桌面基线。≤960px或粗指针设备先套用[移动按钮、选择与字段](admin-mobile.md#clean-admin-mobile-controls)，常用独立触区至少44×44，常规按钮和字段同行等高。侧栏手机外壳按[抽屉头体脚合同](admin-mobile.md#clean-admin-mobile-drawer)：品牌与关闭分列、中部滚动、底部完整可达，隐藏桌面专用控件；hover仅对支持悬停的精细指针启用，触摸后不能残留非当前项高亮。
 
 文字超出可用空间时按[028文本溢出配方](recipes/text-overflow.md)落实让位顺序、区别位与完整入口；本后台的尺寸、状态胶囊与焦点外观继续沿用专项合同。仅对实际截断文本启用完整值Tooltip，首次停稳300–500ms、聚焦立即、同组热切换，其他帮助提示仍使用各自延时。
 
@@ -117,7 +117,7 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 .admin-nav__copy { min-inline-size:0; color:inherit; font:550 12px/1.5 var(--sans); transition:none; }
 .admin-nav__count { margin-inline-start:auto; padding:1px 5px; border-radius:4px;
   color:var(--accent-link); background:var(--tint-blue); font:400 10px/1.5 var(--sans); transition:none; }
-.admin-nav__item:hover:not([aria-current="page"]) { background:var(--tint-blue); }
+@media(hover:hover) and (pointer:fine) { .admin-nav__item:hover:not([aria-current="page"]) { background:var(--tint-blue); } }
 .admin-nav__item[aria-current="page"] { background:linear-gradient(180deg,#3589ff,#1669f3);
   color:#fff; border-color:#267aff; box-shadow:inset 0 1px 0 rgb(255 255 255 / .25),0 1px 2px rgb(15 70 170 / .2); }
 .admin-nav__item[aria-current="page"] .admin-nav__icon { color:#fff; background:rgb(255 255 255 / .18); }
@@ -231,7 +231,7 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
   min-block-size:36px; padding:6px; border:1px solid var(--line-soft); border-radius:10px;
   background:var(--tint-blue); color:var(--accent-link); font:500 12px/1.5 var(--sans); cursor:pointer; }
 .admin-sidebar-toggle svg { display:block; flex:0 0 16px; inline-size:16px; block-size:16px; }
-.admin-sidebar-toggle:hover { background:var(--panel-strong); }
+@media(hover:hover) and (pointer:fine) { .admin-sidebar-toggle:hover { background:var(--panel-strong); } }
 .admin-sidebar-brand:focus-visible,.admin-sidebar-toggle:focus-visible { outline:2px solid var(--accent-link); outline-offset:2px; }
 @media(min-width:961px) {
   .app-shell[data-sidebar-collapsed="true"] .admin-sidebar-brand__copy,
@@ -322,7 +322,7 @@ hover浅蓝整行且保留分组图标色；当前路由才是蓝色渐变整行
 **提示词：**
 
 ```text
-所有保存、新建、确认主操作使用共享Primary Button：38px页头档或34px紧凑档、
+所有保存、新建、确认主操作使用共享Primary Button：桌面38px页头档或34px紧凑档，移动端至少44px、
 指定蓝色渐变、白字、细高光和轻阴影，图标16px。逐个实现hover、scale(.975)
 按压、2px键盘焦点、.5禁用与稳定宽度loading。不要用纯蓝平面矩形或第三方
 默认大按钮替代。分区主动作之间有层级，不把导出、刷新和取消也涂成主蓝。
@@ -364,7 +364,7 @@ hover浅蓝整行且保留分组图标色；当前路由才是蓝色渐变整行
 
 ### Arrow Reveal 箭头展开按钮
 
-使用[尺寸与动效完整片段](admin-motion.md#clean-admin-arrow-reveal)。页头外框38px含边框、11px圆角，和同排主按钮顶底对齐、间隔8px；水平按`56px + 文案实宽 + 15px + 2px边框`收宽。禁止套用库的大号padding、固定宽度下限和全宽拉伸。窄屏移动完整按钮到下一行，导航用真实链接，原位动作沿用按钮语义。
+使用[尺寸与动效完整片段](admin-motion.md#clean-admin-arrow-reveal)。页头外框桌面38px、移动至少44px含边框、11px圆角，和同排主按钮顶底对齐、间隔8px；水平按`56px + 文案实宽 + 15px + 2px边框`收宽。禁止套用库的大号padding、固定宽度下限和全宽拉伸。窄屏移动完整按钮到下一行，导航用真实链接，原位动作沿用按钮语义。
 
 外框内的28px宽纯蓝块以4px内距固定左端，14px图标盒内是无横杆的细白右折角。hover／focus-visible时蓝块300ms铺至右内边缘前4px，原1px边框描同色蓝，三个2px白点180ms淡至.7，文字180ms转白。离开且失焦后连续恢复。外框、文字、箭头与相邻按钮位置保持稳定，浅深主题沿用纯蓝内面和独立白色前景；禁用不动，减弱动态直接切换状态。
 
@@ -459,8 +459,8 @@ Select／Combobox同时检查实际value、placeholder、selection-item、select
 .admin-input svg { display:block; inline-size:16px; block-size:16px; flex-shrink:0; }
 .admin-input .admin-input__action { display:grid; place-items:center; inline-size:24px; block-size:24px;
   padding:0; border:0; border-radius:5px; background:transparent; color:var(--muted); box-shadow:none; }
-.admin-input .admin-input__action:hover:not(:disabled) { background:transparent; color:var(--accent-link); }
-.admin-input:hover:not(:focus-within):not(:has(input:disabled)) { border-color:var(--text-soft); }
+@media(hover:hover) and (pointer:fine) { .admin-input .admin-input__action:hover:not(:disabled) { background:transparent; color:var(--accent-link); } }
+@media(hover:hover) and (pointer:fine) { .admin-input:hover:not(:focus-within):not(:has(input:disabled)) { border-color:var(--text-soft); } }
 .admin-input:focus-within { border-color:var(--input-focus); outline:none; box-shadow:none; }
 .admin-input > input:is(:hover,:active,:focus,:focus-visible) {
   background:transparent; background-image:none;
@@ -481,10 +481,12 @@ Select／Combobox同时检查实际value、placeholder、selection-item、select
 .admin-input:has(input[aria-invalid="true"]) { --input-focus:var(--red); border-color:var(--red); }
 .admin-input:has(input:disabled) { --input-surface:var(--panel-muted); color:var(--muted); cursor:not-allowed; }
 .admin-input > input:disabled { color:inherit; opacity:1; cursor:not-allowed; }
-@media(any-pointer:coarse), (max-width:600px) {
-  .admin-input,.admin-input[data-size="login"] { --field-height:max(44px,var(--row-control-height,44px)); min-block-size:var(--field-height); }
+@media(any-pointer:coarse), (max-width:960px) {
+  .admin-input,.admin-input[data-size="login"] {
+    --field-height:max(44px,var(--row-control-height,44px),calc(max(16px,1rem) * 1.5 + 12px));
+    min-block-size:var(--field-height); }
   .admin-input > input { block-size:calc(var(--field-height) - 2px); font-size:max(16px,1rem); }
-  .admin-input .admin-input__action { inline-size:44px; block-size:calc(var(--field-height) - 2px); }
+  .admin-input .admin-input__action { flex:none; inline-size:44px; block-size:var(--field-height); margin-block:-1px; }
 }
 @media(forced-colors:active) {
   .admin-input { border-color:CanvasText; }
@@ -647,7 +649,7 @@ CSS定义复用admin-design的token，表中端点用于核对，不能再选“
 
 每张可导航的大KPI都有**始终可见**的右上圆入口，标题与入口在同一header行，不能换成标题左侧的图标方块。圆按钮桌面32×32、1px白28%边、黑15%面；与顶部和右边均隔24px。内部15×15图标是**无箭杆的细右尖括号形chevron**，使用下方基准SVG路径：未旋转时只有构成右尖括号的两条细边，默认旋转−40deg后呈右上折角。不能用完整的ArrowUpRight／带箭杆Right、外链图标、字符↗或加粗箭头替代，不能给基准填充路径额外描边。
 
-四卡共用同一基准图标，不按业务更换右上入口形状；按业务变化的是右下背景图标。基准viewBox为0 0 1024 1024，fill=currentColor、stroke=none，不把1024坐标路径塞进24的viewBox，也不加stroke-width来模拟粗细。仅入口hover／focus-visible时旋回0deg，终态是细右尖括号，面变白24%；离开或失焦反向恢复。圆入口旋转200ms ease，卡片hover上移3px／180ms ease，二者独立，不移动数字与hint。≤600时圆入口40×40，内部图标仍为15×15，header内margin-block:-6px，为触屏保留入口。
+四卡共用同一基准图标，不按业务更换右上入口形状；按业务变化的是右下背景图标。基准viewBox为0 0 1024 1024，fill=currentColor、stroke=none，不把1024坐标路径塞进24的viewBox，也不加stroke-width来模拟粗细。仅入口hover／focus-visible时旋回0deg，终态是细右尖括号，面变白24%；离开或失焦反向恢复。圆入口旋转200ms ease，卡片hover上移3px／180ms ease，二者独立，不移动数字与hint。≤600时圆入口40×40，内部图标仍为15×15，header内margin-block:-6px，移动触区扩至44×44，保持圆面原尺寸。
 
 这是**导航链接**：接入目标页面的真实href或路由Link，保留键盘Enter、可访问名称与当前产品的导航机制；原项目使用视图切换时接同等动作。点击直接进入该指标对应的列表／详情，不弹提示、不打开菜单、不仅播放动画。各卡可以指向同页不同筛选；目标从业务对象与现有路由确定，不能照抄参考品牌或假造href="#"。只有箭头负责跳转，不把整卡包进链接或给外层添加与内部交互冲突的click。没有目标的纯统计采用明确的普通摘要variant，不生成看似可点却无行为的箭头。
 
@@ -695,7 +697,11 @@ CSS定义复用admin-design的token，表中端点用于核对，不能再选“
 .admin-kpi[data-tone="coral"] { --kpi-surface:var(--summary-coral); --kpi-shadow:rgba(219,106,88,.18); }
 .admin-kpi[data-tone="rose"] { --kpi-surface:var(--summary-rose); --kpi-shadow:rgba(216,79,129,.17); }
 .admin-kpi[data-tone="cyan"] { --kpi-surface:var(--summary-cyan); --kpi-shadow:rgba(20,157,204,.19); }
-.admin-kpi:is(:hover,:focus-within) { transform:translateY(-3px); box-shadow:0 10px 24px var(--kpi-shadow); }
+@media(hover:hover) and (pointer:fine) {
+  .admin-kpi:hover { transform:translateY(-3px); box-shadow:0 10px 24px var(--kpi-shadow); }
+  .admin-kpi__open:hover { background:rgb(255 255 255 / .24); }
+  .admin-kpi__open:hover svg { transform:rotate(0deg); }
+}
 .admin-kpi__header,.admin-kpi__value,.admin-kpi__hint { position:relative; z-index:1; }
 .admin-kpi__header { display:flex; align-items:center; justify-content:space-between; gap:6px; font:500 15px var(--sans); }
 .admin-kpi__open { display:grid; place-items:center; flex:0 0 32px; inline-size:32px; block-size:32px;
@@ -705,8 +711,8 @@ CSS定义复用admin-design的token，表中端点用于核对，不能再选“
   fill:currentColor; stroke:none; transform-origin:50% 50%;
   transform:rotate(-40deg); transition:transform 200ms ease; }
 .admin-kpi__open svg path { fill:currentColor; stroke:none; }
-.admin-kpi__open:is(:hover,:focus-visible) { background:rgb(255 255 255 / .24); }
-.admin-kpi__open:is(:hover,:focus-visible) svg { transform:rotate(0deg); }
+.admin-kpi__open:focus-visible { background:rgb(255 255 255 / .24); }
+.admin-kpi__open:focus-visible svg { transform:rotate(0deg); }
 .admin-kpi__open:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .admin-kpi__value { display:flex; align-items:baseline; gap:4px; min-block-size:75px; padding-block-start:31px; }
 .admin-kpi__value strong { margin:0; font:650 38px/1.2 var(--sans); font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
@@ -750,6 +756,13 @@ CSS定义复用admin-design的token，表中端点用于核对，不能再选“
   .admin-kpi[data-tone] .admin-kpi__star { right:30px; top:45px; font-size:17px; }
   .admin-kpi[data-tone="cyan"] .admin-kpi__star { right:35px; }
   .admin-kpi__dot { right:15px; top:26px; }
+}
+@media(max-width:960px), (any-pointer:coarse) {
+  /* 数值区与标题原来同层，后绘制的数值区会截走入口下缘点击。 */
+  .admin-kpi__header { z-index:2; }
+  .admin-kpi__open { position:relative; box-sizing:border-box; }
+  .admin-kpi__open::after { content:""; position:absolute; inset:50% auto auto 50%;
+    inline-size:44px; block-size:44px; transform:translate(-50%,-50%); }
 }
 @media(prefers-reduced-motion:reduce) {
   .admin-kpi,.admin-kpi__open svg { transition:none; }
@@ -816,7 +829,7 @@ overflow仅裁切有意越界的装饰，不用于掩盖文本；长标题允许
 
 ## Dialog、Drawer、Dropdown、Tooltip与反馈
 
-涉及边缘裁切、长内容、固定栏遮挡或滚动后定位失效时，读取[026 浮层边界配方](recipes/overlay-boundaries.md)，在共享组件修根因；普通浮层与模态层使用各自可用区域，保留本后台已有Tooltip／图表提示的专用间距与主题。按已有授权实施，不将审查表变成日常小修的重复审批。
+移动端先按[浮层用途与退出顺序](admin-mobile.md#clean-admin-mobile-overlays)确定尺寸、滚动和返回目标。下表为桌面基线，详情抽屉与导航抽屉分别布局。涉及边缘裁切、长内容、固定栏遮挡或滚动后定位失效时，读取[026 浮层边界配方](recipes/overlay-boundaries.md)，在共享组件修根因；普通浮层与模态层使用各自可用区域，保留本后台已有Tooltip／图表提示的专用间距与主题。按已有授权实施，不将审查表变成日常小修的重复审批。
 
 | 组件 | 几何／材质 | 内容与状态 |
 |---|---|---|

@@ -4,6 +4,8 @@
 
 ## 固定组合与可替换内容
 
+下表描述视觉面。≤960px或设备有粗指针时，按[移动控件](admin-mobile.md#clean-admin-mobile-controls)给36px底座分配44px实际按钮，底座居中，不能让透明区域互盖。≤600px使用五个紧凑入口，页名由正文标题提供。搜索、导航、编辑抽屉的打开与退出按[移动浮层](admin-mobile.md#clean-admin-mobile-overlays)分别处理。
+
 桌面从左到右依次为：**紧凑面包屑 → 弹性留白 → 搜索入口与快捷键胶囊 → 状态徽标 → 主题按钮 → 刷新按钮 → 头像与账户名**。控件顺序、浅蓝底座、密度与独立圆角面板是默认风格的一部分，不能只做一个左侧标题加右侧账号的白条。普通文档／帮助链接按业务放到已有帮助入口或明确的附加位置，不能拿它替代搜索、主题或刷新。桌面折叠按钮属于侧栏内部控制行，顶部栏不重复显示；≤960px顶部保留导航抽屉入口。参考图用于整体配色与密度，品牌居中与按钮位置按当前文字合同执行。
 
 “工作空间／工作台”、面包屑层级、用户名、头像首字与状态文案来自目标项目。图中的“演示数据”只代表演示环境，线上真实就绪可写“数据已连接”；不能因为用户已登录就把同步状态写成“身份已验证”，二者职责不同。没有接口时呈现中性“未接入数据／等待同步”，不能伪造已连接。确实不具备某能力时明确说明取舍，不能留一个可点却无响应的按钮。
@@ -32,7 +34,7 @@
 
 **不绘制对勾。**当前偏好通过整行轻tint-blue底、accent-link文字和600字重表达，保留role=menuitemradio及aria-checked的单选语义；不靠新增Check图标或伪元素。跟随系统选中时只标记“跟随系统”，顶栏按钮显示解析后的太阳／月亮，不同时把解析主题那一行也设为选中。所有行都占相同网格，改变选择不改变宽度和对齐。
 
-菜单与主题按钮相距6px，优先右边缘对齐，空间不足时翻转并离视口边至少8px；不以鼠标坐标漂移。顶栏主题、刷新与账户入口均高36px、margin-block:0，父操作组align-items:center；不依赖图标基线、额外padding-top或translateY补对齐。触屏行高至少44px并自然增高菜单，窄屏宽度不超过视口减16px，不能缩小文字。
+菜单与主题按钮相距6px，优先右边缘对齐，空间不足时翻转并离视口边至少8px；不以鼠标坐标漂移。顶栏主题、刷新与账户入口均高36px、margin-block:0，父操作组align-items:center；不依赖图标基线、额外padding-top或translateY补对齐。移动菜单项至少44px高并随文字增高，移动端距可用边界至少16px，宽度不超过可用宽减32px，不能缩小文字。
 
 优先复用目标项目可靠菜单的定位、单选语义与焦点逻辑，再映射下方样式，并通过库的indicator插槽移除视觉对勾及其占位。无库时使用原生Popover与command invoker；只在focusgroup不受支持时接入方向键回退，不能叠两套焦点管理。CSS anchor定位需功能检测，缺失时计算按钮附近的fixed位置并做翻转／视口夹取，不能回退成屏幕中央弹窗；缺少invoker／Popover时沿用已有可靠兼容实现，不为这三项引入新依赖。
 
@@ -65,15 +67,23 @@
   fill:currentColor; stroke:none; }
 :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"])::before,
 :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"])::after { content:none; } /* 这两个紧凑菜单不预留勾选列 */
-:is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]):hover { background:var(--panel-muted); }
+@media(hover:hover) and (pointer:fine) {
+  :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]):hover { background:var(--panel-muted); }
+}
 :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"])[aria-checked="true"] {
   background:var(--tint-blue); color:var(--accent-link); font-weight:600; }
 :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]):focus-visible {
   outline:2px solid var(--accent-link); outline-offset:-2px; }
-@media(pointer:coarse) { :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]) { block-size:44px; } }
+@media(max-width:960px), (any-pointer:coarse) {
+  :is(.admin-theme-menu,.admin-account-menu) { max-inline-size:calc(100% - 32px); }
+  :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]) {
+    block-size:auto; min-block-size:44px; padding-block:6px; overflow-wrap:anywhere; }
+}
 .admin-account-menu > [role="menuitem"][data-tone="danger"] { color:var(--red); }
-.admin-account-menu > [role="menuitem"][data-tone="danger"]:hover {
-  background:color-mix(in srgb,var(--red) 7%,var(--panel)); }
+@media(hover:hover) and (pointer:fine) {
+  .admin-account-menu > [role="menuitem"][data-tone="danger"]:hover {
+    background:color-mix(in srgb,var(--red) 7%,var(--panel)); }
+}
 .admin-account-menu > [role="menuitem"] > svg {
   fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 ```
@@ -198,13 +208,17 @@
   border-radius:8px; background:var(--tint-blue); color:var(--accent-link); font:650 12px var(--sans); }
 .admin-topbar__avatar img { display:block; inline-size:100%; block-size:100%; border-radius:inherit; object-fit:cover; }
 .admin-topbar__username { max-inline-size:100px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.admin-topbar__icon:hover:not(:disabled),.admin-topbar__profile:hover { border-color:var(--line); background:var(--panel-strong); }
-.admin-topbar__search:hover { border-color:var(--accent); }
+@media(hover:hover) and (pointer:fine) {
+  .admin-topbar__icon:hover:not(:disabled),.admin-topbar__profile:hover { border-color:var(--line); background:var(--panel-strong); }
+  .admin-topbar__search:hover { border-color:var(--accent); }
+}
 .admin-topbar button:focus-visible,.admin-topbar__breadcrumb a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .admin-topbar__icon:active:not(:disabled) { transform:scale(.975); }
 .admin-topbar button:disabled { cursor:not-allowed; opacity:.5; }
 .admin-topbar__refresh > svg { transition:transform 450ms cubic-bezier(.4,0,.2,1); }
-.admin-topbar__refresh:hover:not(:disabled) > svg { transform:rotate(35deg); }
+@media(hover:hover) and (pointer:fine) {
+  .admin-topbar__refresh:hover:not(:disabled) > svg { transform:rotate(35deg); }
+}
 .admin-topbar__refresh[aria-busy="true"] > svg { animation:admin-topbar-spin 720ms linear infinite; }
 @keyframes admin-topbar-spin { to { transform:rotate(360deg); } }
 @container ui-atlas-topbar (max-width:640px) {
@@ -228,8 +242,22 @@
   .console-masthead .admin-topbar { block-size:60px; padding-inline:10px; gap:8px; }
   .admin-topbar__search { inline-size:36px; padding:0; justify-content:center; background:var(--tint-blue); color:var(--accent-link); }
   .admin-topbar__search > span,.admin-topbar__search kbd,.admin-topbar__status,.admin-topbar__username { display:none; }
-  .admin-topbar__actions { gap:6px; }
+  .admin-topbar__actions { gap:4px; }
   .admin-topbar__profile { inline-size:36px; padding:4px; }
+}
+/* 44px真实按钮，透明边内保留36px视觉底座；使用壳层的border-box。 */
+@media(max-width:960px), (any-pointer:coarse) {
+  .admin-topbar :is(.admin-topbar__icon,.admin-topbar__search,.admin-topbar__profile) {
+    box-sizing:border-box; min-inline-size:44px; min-block-size:44px;
+    border:4px solid transparent; border-radius:14px; background-clip:padding-box;
+    box-shadow:inset 0 0 0 1px var(--workspace-blue-line); }
+  .admin-topbar .admin-topbar__icon { box-shadow:inset 0 0 0 1px var(--line-soft); }
+  .admin-topbar__profile { justify-content:center; }
+}
+@media(max-width:960px) { .admin-topbar__search kbd { display:none; } }
+@media(max-width:600px) {
+  .admin-topbar__search > svg { inline-size:16px; block-size:16px; }
+  .admin-topbar__profile { padding:0; }
 }
 @media(prefers-reduced-motion:reduce) {
   .admin-topbar__icon,.admin-topbar__refresh > svg { transition:none; animation:none; }
@@ -291,7 +319,9 @@
 .admin-search-dialog__header p { margin:3px 0 0; color:var(--muted); font:400 12px/1.4 var(--sans); }
 .admin-search-dialog__close { display:grid; place-items:center; inline-size:36px; block-size:36px; border:0; border-radius:10px;
   background:transparent; color:var(--text-soft); font-size:28px; line-height:1; cursor:pointer; }
-.admin-search-dialog__close:hover { background:var(--tint-blue); color:var(--accent-link); }
+@media(hover:hover) and (pointer:fine) {
+  .admin-search-dialog__close:hover { background:var(--tint-blue); color:var(--accent-link); }
+}
 .admin-search-dialog__field { display:block; margin:0 20px 14px; }
 .admin-search-dialog__field input { box-sizing:border-box; inline-size:100%; block-size:50px; margin:0; padding:0 14px; border:1px solid var(--accent);
   border-radius:12px; background:var(--panel); color:var(--text); font:400 14px/1.5 var(--sans); box-shadow:none; }
@@ -301,18 +331,43 @@
 .admin-search-dialog__hint { padding:10px 20px 14px; color:var(--muted); font:400 11px/1.4 var(--sans); }
 .admin-search-dialog__hint kbd { padding:2px 5px; border:1px solid var(--line-soft); border-radius:5px; background:var(--panel-muted); color:var(--accent-link); }
 @media(max-width:600px) {
-  .admin-search-dialog { inline-size:calc(100vw - 24px); max-block-size:calc(100dvh - 24px); }
+  .admin-search-dialog { inline-size:calc(100% - 32px); }
   .admin-search-dialog__panel { border-radius:16px; }
-  .admin-search-dialog__header { padding-inline:14px; }
-  .admin-search-dialog__field { margin-inline:14px; }
+  .admin-search-dialog__header { padding:8px 16px; min-block-size:60px; gap:8px; }
+  .admin-search-dialog__field { margin:8px 16px 12px; }
+  .admin-search-dialog__hint { display:none; }
+}
+@media(max-width:960px), (any-pointer:coarse) {
+  .admin-search-dialog { max-inline-size:calc(100% - 32px);
+    max-block-size:min(680px,calc(var(--available-height,100dvh) - 32px)); }
+  .admin-search-dialog__header { grid-template-columns:44px minmax(0,1fr) 44px; }
+  .admin-search-dialog__close { inline-size:44px; block-size:44px; padding:0; }
+  .admin-search-dialog__field { min-inline-size:0; }
+  .admin-search-dialog__field input { min-inline-size:0; min-block-size:max(50px,2em + 12px); font-size:max(16px,1rem); }
+  .admin-search-dialog__results { overscroll-behavior:contain; }
+}
+@media(max-width:360px), (max-height:480px) {
+  .admin-search-dialog__header { grid-template-columns:minmax(0,1fr) 44px; padding:6px 16px; min-block-size:56px; }
+  .admin-search-dialog__mark,.admin-search-dialog__header p,.admin-search-dialog__hint { display:none; }
+}
+/* 键盘只改变可见矩形时，按实测空间在弹窗上切换，不能只等媒体查询。 */
+.admin-search-dialog[data-short] .admin-search-dialog__panel {
+  display:block; overflow-y:auto; overscroll-behavior:contain; }
+.admin-search-dialog[data-short] .admin-search-dialog__results { overflow:visible; }
+.admin-search-dialog[data-short] .admin-search-dialog__header { position:sticky; top:0; z-index:1;
+  grid-template-columns:minmax(0,1fr) 44px; min-block-size:56px; padding:6px 16px; background:var(--panel); }
+.admin-search-dialog[data-short] :is(.admin-search-dialog__mark,.admin-search-dialog__header p,.admin-search-dialog__hint) {
+  display:none;
 }
 ```
+
+在已有弹层宿主内取扣除安全区后的可见矩形，按其位置居中并设置`--available-height`。键盘、旋转、标题换行或字体变化后，若扣掉头、字段、提示和内距不足一条结果行（默认64px），添加`data-short`，改为整面板单滚动。恢复空间时按正常布局所需高度判断并移除属性，避免来回跳变。示例依赖项目的`sr-only`隐藏工具类；保留可访问标签。
 
 打开时把焦点放到搜索输入，输入变化只更新真实结果列表，不重建弹窗外框或清空正在编辑的查询。上下方向键移动唯一的 `aria-selected` 结果，Enter 导航到真实页面，Esc、关闭按钮和允许的遮罩点击关闭；关闭后焦点回到原搜索入口。模态打开期间底层页面不可点击，背景不滚动；弹窗结果区可以独立滚动且滚动到首尾不会把页面带动。优先使用目标项目已有可靠 Dialog 组件或原生 `<dialog>` 的模态能力，不能额外叠加手写焦点陷阱和第二套遮罩。主题、滚动条、空态和错误态都必须从同一套后台 token 读取。
 
 搜索字段的占位提示、输入值与可选前后缀按[单行字段对齐合同](admin-components.md#clean-admin-field-alignment)垂直居中；50px字段不能保留38px版本的内部高度，也不能只偏移placeholder。验收浅色／深色、1920／1280／768／390宽、长页面名、长说明、无结果、结果很多、键盘快速切换和关闭后焦点返回。重点排除：标题与placeholder重复、弹窗过宽或过高、结果列表挤压、滚动条越界、浅色主题弹窗套深色默认样式、背景仍可滚动、选中结果没有明显对比度，以及搜索入口和快捷键打开了两套不同的搜索界面。
 
-容器≤640px时先隐藏辅助状态并收紧搜索与用户名；这是组件自身的空间规则，不改变全局侧栏断点。≤960视口的搜索宽在150–200px间适配，≤600仍固定36px图标入口。若面包屑或账户名称增长造成真实碰撞，应先将中间面包屑收为有名称的上级入口、缩短搜索提示、按本文件切换搜索图标形态；保留当前页的可访问名称和关键控件。不用整页缩放、隐藏body横向溢出或挤小按钮。验收不仅检查body横向滚动，也检查最右按钮是否仍在顶栏的内容边界内；不能只因按钮没重叠就忽略它挤出面板留白。
+容器≤640px时先隐藏辅助状态并收紧搜索与用户名；这是组件自身的空间规则，不改变全局侧栏断点。≤960视口的搜索宽在150–200px间适配，≤600仍为36px图标底座、44px实际按钮。若面包屑或账户名称增长造成真实碰撞，应先将中间面包屑收为有名称的上级入口、缩短搜索提示、按本文件切换搜索图标形态；保留当前页的可访问名称和关键控件。不用整页缩放、隐藏body横向溢出或挤小按钮。验收不仅检查body横向滚动，也检查最右按钮是否仍在顶栏的内容边界内；不能只因按钮没重叠就忽略它挤出面板留白。
 
 ## 必须绑定的交互与验收
 
@@ -321,7 +376,7 @@
 - 导航控制：桌面仅侧栏内部按钮切换侧栏实宽与Grid轨道，aria-expanded及Fold／Expand同步；顶部栏不放桌面折叠按钮。≤960px顶部入口打开独立模态导航，Escape、关闭和焦点返回由已有组件处理；跨断点关闭遗留抽屉与遮罩，保留桌面折叠偏好但不把它当作手机开关。
 - 搜索：按钮、侧栏搜索、⌘／Ctrl+K必须打开同一个居中的模态搜索弹窗，按本文件的标题栏、输入区、结果列表、空态和尺寸层级实现；不能改成下拉菜单、内嵌假输入或无层次的大白框。搜索真实可访问页面，空结果有说明；上下键选择、Enter真正导航，Esc／关闭按钮／允许的遮罩点击关闭，关闭后焦点回到触发入口。模态期间底层不可点击且不滚动，结果区可独立滚动；监听器只在应用挂载时注册并在卸载清理，不拦截普通输入与IME组合。
 - 状态：真实请求驱动等待／同步／就绪／失败，图标和文案一起更新；详细错误就地保留或有恢复入口。状态变化可礼貌播报，不在每次轮询反复打断读屏。
-- 主题：按本文件紧凑主题菜单合同实现；按最长内容自适应宽、清除库min-width、32px行、实际首尾留白对称、两列对齐，无可见对勾和占位。浅色／深色／跟随系统由目标项目的主题机制持久化，按钮图标反映解析后的主题；弹层、图表和所有body下浮层同步。沿用可靠菜单组件的焦点和关闭行为。
+- 主题：按本文件紧凑主题菜单合同实现；按最长内容自适应宽、清除库min-width、桌面32px行、移动至少44px行、实际首尾留白对称、两列对齐，无可见对勾和占位。浅色／深色／跟随系统由目标项目的主题机制持久化，按钮图标反映解析后的主题；弹层、图表和所有body下浮层同步。沿用可靠菜单组件的焦点和关闭行为。
 - 刷新：真实Promise驱动busy与禁重复，保留旧数据；结束或失败后停止旋转与波纹，显示实际反馈。波纹900ms等细节沿用动效规范，不叠加两套spinner。
 - 账户：头像与用户名来自同一用户模型；打开上方紧凑账户菜单，按最长选项max-content收宽并清除库min-width，不能匹配入口宽度；图标前与最长文字后留白各约13px。菜单只包含实际支持的账户／退出等动作，不用点击账户图标直接退出；完整用户名可通过可访问名称或提示读取。
 - 核对：1920／1280／768／390宽、长面包屑与长用户名、浅深主题、键盘Tab及菜单开关、刷新失败和减弱动态。各尺寸对应的控件职责、顺序、浅蓝图标底座、搜索快捷键与头像结构逐项齐全；桌面侧栏内控制／窄屏顶栏入口不重复、不缺失，在运行截图中发现缺项先修共享壳层，不逐页补丁。
@@ -332,13 +387,14 @@
 
 ```text
 按ui-atlas的admin-topbar规范修正所有登录后页面共用的顶部栏，以概览参考图为准。
-保留18圆角白色悬浮外框、细浅蓝边和轻影、68内容高/18横向padding/gap16。
+桌面保留18圆角白色悬浮外框、细浅蓝边和轻影、68内容高/18横向padding/gap16。
 桌面左侧直接显示12px紧凑面包屑与10px细chevron，折叠按钮在侧栏内部底部控制行。
 右侧依次是36高浅蓝渐变搜索入口及9px快捷键胶囊、带图标的语义色状态胶囊、
 36×36浅蓝太阳/月亮按钮、同尺寸顺时针刷新按钮、26头像+11px用户名的账户入口。
 按本文件基准SVG与CSS实现，不能简化成裸黑色折叠图标、接入文档链接、一个
 绿色裸点和盾牌账户名。状态文案映射真实数据，不把身份验证替代数据同步状态。
 手机按规范收起面包屑、搜索文案、状态与用户名，保留打开导航/搜索/主题/刷新/头像。
+手机顶栏14圆角、内容60高、图标底座36、实际按钮44。搜索输入至少16px字，键盘弹出后复测。
 绑定真实导航开合、统一命令搜索与快捷键、搜索模态弹窗、主题菜单、请求刷新和账户菜单，
 主题和账户菜单按最长选项max-content收宽，不继承触发器宽度或库默认min-width；
 图标前与最长文字后各约13px，实测差值≤2px，不能残留空的对勾/快捷键列。

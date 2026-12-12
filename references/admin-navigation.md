@@ -45,7 +45,7 @@
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .admin-page-menu__copy small { display:block; margin-block-start:4px; color:var(--muted); font:400 12px/1.5 var(--sans); }
 .admin-page-menu__arrow { inline-size:12px; block-size:12px; color:var(--faint); }
-.admin-page-menu:hover:not(:disabled):not([aria-disabled="true"]) { background:var(--tint-blue); }
+@media(hover:hover) and (pointer:fine) { .admin-page-menu:hover:not(:disabled):not([aria-disabled="true"]) { background:var(--tint-blue); } }
 .admin-page-menu:is([aria-current="page"],[aria-selected="true"]) { background:var(--tint-blue); color:var(--accent-link); }
 .admin-page-menu:is([aria-current="page"],[aria-selected="true"]) .admin-page-menu__icon { background:var(--panel); }
 .admin-page-menu:is([aria-current="page"],[aria-selected="true"]) .admin-page-menu__arrow { color:var(--accent-link); }
@@ -96,6 +96,8 @@
 
 ## 分段筛选：浅蓝轨道与蓝色共享滑块
 
+下表为桌面基线。[移动控件](admin-mobile.md#clean-admin-mobile-controls)每项至少44×44，轨道含边框与内距最少54高。空间不足只横滚轨道，当前项完整露出；不要把整组压回38高或随意改成下拉。
+
 “日常记录／已归档／全部记录”“全部／有效／已撤销／已解除”等是一组选值，使用本节样式；它们是同一个内容区域的范围或状态筛选。每组可使用radiogroup＋radio语义；切换到另一独立内容面板才用Tabs，执行导出／删除才是Menu。分段组选中使用同一套蓝色，不把每个选项都做成四色指标卡。
 
 | 部位 | 精确默认值与状态 |
@@ -109,7 +111,7 @@
 | 不可用 | 该选项disabled、禁选、跳过键盘循环、.5透明度；整组不可用时没有假选中且显示原因 |
 | 减弱动态 | 保留真实选中值，滑块和文字无过渡，点击不等待动画 |
 
-筛选组在工具栏内与38px搜索、主次操作垂直居中、gap12–16。不同组可独立占一行；窄屏先让工具栏换行，单组仍放不下时在自己的横向滚动容器中滚动，不让radio在两行间换位而滑块仍按单行计算。不改变相邻搜索框高度，不能给每个选项都加独立蓝边或把默认项做成白底Tab。
+桌面筛选组在工具栏内与38px搜索、主次操作垂直居中、gap12–16。不同组可独立占一行；窄屏先让工具栏换行，单组仍放不下时在自己的横向滚动容器中滚动，不让radio在两行间换位而滑块仍按单行计算。不改变相邻搜索框高度，不能给每个选项都加独立蓝边或把默认项做成白底Tab。
 
 选中样式以蓝色渐变底、白色标签为准，浅色与深色主题一致。指针移入当前项、按下和键盘聚焦都不能把文字变蓝；未选项才应用蓝色文字的hover规则。不要给整组直接套普通文字按钮的hover变蓝样式。接入组件库时同时检查内部label、图标与计数的实际computed color，移除冲突的子元素颜色或在该组件作用域中覆盖，让标签和图标继承当前项颜色；保留focus-visible焦点环。不能只把选中规则放在hover后面：还要检查选择器优先级、样式层和库的状态类，避免高优先级hover再次盖住白字。
 
@@ -143,7 +145,7 @@
   background:transparent; color:var(--accent-link); white-space:nowrap; font:500 11px var(--sans);
   transition:color 160ms ease; }
 .admin-segmented > button:is(:hover,:active,:focus-visible) { background:transparent; }
-.admin-segmented > button[aria-checked="false"]:hover:not(:disabled) { color:var(--accent-strong); }
+@media(hover:hover) and (pointer:fine) { .admin-segmented > button[aria-checked="false"]:hover:not(:disabled) { color:var(--accent-strong); } }
 .admin-segmented > button[aria-checked="true"],
 .admin-segmented > button[aria-checked="true"]:is(:hover,:active,:focus-visible) { color:#fff; }
 .admin-segmented > button :is(.admin-segmented__label,svg) { color:inherit; }
@@ -151,7 +153,9 @@
 .admin-segmented > button:disabled { opacity:.5; cursor:not-allowed; }
 .admin-segmented small { padding:1px 4px; border-radius:4px; background:color-mix(in srgb,var(--text) 6%,transparent); font-size:10px; }
 .admin-segmented [aria-checked="true"] small { color:#fff; background:rgb(255 255 255 / .18); }
-@media(max-width:600px) { .admin-segmented > button { padding-inline:8px; } }
+@media(max-width:960px), (any-pointer:coarse) {
+  .admin-segmented > button { min-inline-size:44px; min-block-size:44px; padding-inline:8px; font-size:13px; }
+}
 @media(prefers-reduced-motion:reduce) { .admin-segmented__indicator,.admin-segmented > button { transition:none; } }
 ```
 
