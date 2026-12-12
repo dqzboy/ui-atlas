@@ -218,7 +218,7 @@ fixed侧栏不占Grid轨道，所以工作区必须显式放第二列；窄屏�
 
 ### 统一响应式断点
 
-全部交付页执行[移动端专项](admin-mobile.md)，导航抽屉按其[头体脚合同](admin-mobile.md#clean-admin-mobile-drawer)；下表仅定义全局断点，不能代替逐页和触摸流程验收。
+仅修移动端时按[桌面保护与回归检查](admin-mobile.md#clean-admin-desktop-guard)保留原有桌面各档位。全部交付页执行[移动端专项](admin-mobile.md)，导航抽屉按其[头体脚合同](admin-mobile.md#clean-admin-mobile-drawer)；下表仅定义全局断点，不能代替逐页和触摸流程验收。
 
 以下是本风格的默认视口断点，与逐页规范共用，等于断点时进入较窄档。卡片和表单在实际容器放不下时可以提前换列，保持字号与控件档位，不缩放整页；页面里的局部重排不能另改全局侧栏阈值。
 
@@ -231,7 +231,7 @@ fixed侧栏不占Grid轨道，所以工作区必须显式放第二列；窄屏�
 
 ## 按钮、输入、浮层
 
-以下普通尺寸为桌面基线。≤960px或粗指针按[移动控件尺寸与状态](admin-mobile.md#clean-admin-mobile-controls)覆盖，移动端悬浮面板和贴边抽屉分别按[可见空间](admin-mobile.md#clean-admin-mobile-overlays)计算。
+以下普通尺寸为桌面基线。仅在≤960px的移动布局内按[移动控件尺寸与状态](admin-mobile.md#clean-admin-mobile-controls)覆盖，移动端悬浮面板和贴边抽屉分别按[可见空间](admin-mobile.md#clean-admin-mobile-overlays)计算。
 
 - 主按钮：180deg，`#3589ff → #1669f3`；边框 `#2478f8`，白字；高光 `inset 0 1px 0 rgba(255,255,255,.25)` 与轻微外阴影。hover 改 `#237bfa → #0f5ce6`。普通按钮高34px、左右13px、圆角8px、12px／500；页标题主次操作高38px、圆角10px，专用箭头按钮圆角11px。
 - 次按钮：panel 或透明表面、text-soft、细边；弹窗页脚改为7%蓝色混入panel与22%蓝色边框，hover增到12%／42%，避免白面板上消失。危险操作用red，不能只用红色无动作文字。

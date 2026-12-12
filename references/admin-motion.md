@@ -137,7 +137,7 @@
   .console-arrow-button:hover:not(:disabled) .arrow-button-label { color:var(--arrow-reveal-ink); }
   .console-arrow-button:hover:not(:disabled) .arrow-expansion i { opacity:.7; }
 }
-@media(max-width:960px), (any-pointer:coarse) {
+@media(max-width:960px) {
   .console-arrow-button { block-size:auto; min-block-size:44px; max-inline-size:100%; padding-block:8px; font-size:14px; }
   .arrow-button-label { white-space:normal; overflow-wrap:anywhere; }
 }

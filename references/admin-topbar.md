@@ -4,7 +4,7 @@
 
 ## 固定组合与可替换内容
 
-下表描述视觉面。≤960px或设备有粗指针时，按[移动控件](admin-mobile.md#clean-admin-mobile-controls)给36px底座分配44px实际按钮，底座居中，不能让透明区域互盖。≤600px使用五个紧凑入口，页名由正文标题提供。搜索、导航、编辑抽屉的打开与退出按[移动浮层](admin-mobile.md#clean-admin-mobile-overlays)分别处理。
+下表描述视觉面。仅在≤960px的移动布局中，按[移动控件](admin-mobile.md#clean-admin-mobile-controls)给36px底座分配44px实际按钮，底座居中，不能让透明区域互盖。≤600px使用五个紧凑入口，页名由正文标题提供。搜索、导航、编辑抽屉的打开与退出按[移动浮层](admin-mobile.md#clean-admin-mobile-overlays)分别处理。
 
 桌面从左到右依次为：**紧凑面包屑 → 弹性留白 → 搜索入口与快捷键胶囊 → 状态徽标 → 主题按钮 → 刷新按钮 → 头像与账户名**。控件顺序、浅蓝底座、密度与独立圆角面板是默认风格的一部分，不能只做一个左侧标题加右侧账号的白条。普通文档／帮助链接按业务放到已有帮助入口或明确的附加位置，不能拿它替代搜索、主题或刷新。桌面折叠按钮属于侧栏内部控制行，顶部栏不重复显示；≤960px顶部保留导航抽屉入口。参考图用于整体配色与密度，品牌居中与按钮位置按当前文字合同执行。
 
@@ -74,7 +74,7 @@
   background:var(--tint-blue); color:var(--accent-link); font-weight:600; }
 :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]):focus-visible {
   outline:2px solid var(--accent-link); outline-offset:-2px; }
-@media(max-width:960px), (any-pointer:coarse) {
+@media(max-width:960px) {
   :is(.admin-theme-menu,.admin-account-menu) { max-inline-size:calc(100% - 32px); }
   :is(.admin-theme-menu,.admin-account-menu) > :is([role="menuitemradio"],[role="menuitem"]) {
     block-size:auto; min-block-size:44px; padding-block:6px; overflow-wrap:anywhere; }
@@ -246,7 +246,7 @@
   .admin-topbar__profile { inline-size:36px; padding:4px; }
 }
 /* 44px真实按钮，透明边内保留36px视觉底座；使用壳层的border-box。 */
-@media(max-width:960px), (any-pointer:coarse) {
+@media(max-width:960px) {
   .admin-topbar :is(.admin-topbar__icon,.admin-topbar__search,.admin-topbar__profile) {
     box-sizing:border-box; min-inline-size:44px; min-block-size:44px;
     border:4px solid transparent; border-radius:14px; background-clip:padding-box;
@@ -337,7 +337,7 @@
   .admin-search-dialog__field { margin:8px 16px 12px; }
   .admin-search-dialog__hint { display:none; }
 }
-@media(max-width:960px), (any-pointer:coarse) {
+@media(max-width:960px) {
   .admin-search-dialog { max-inline-size:calc(100% - 32px);
     max-block-size:min(680px,calc(var(--available-height,100dvh) - 32px)); }
   .admin-search-dialog__header { grid-template-columns:44px minmax(0,1fr) 44px; }
@@ -346,22 +346,24 @@
   .admin-search-dialog__field input { min-inline-size:0; min-block-size:max(50px,2em + 12px); font-size:max(16px,1rem); }
   .admin-search-dialog__results { overscroll-behavior:contain; }
 }
-@media(max-width:360px), (max-height:480px) {
+@media(max-width:360px), (max-width:960px) and (max-height:480px) {
   .admin-search-dialog__header { grid-template-columns:minmax(0,1fr) 44px; padding:6px 16px; min-block-size:56px; }
   .admin-search-dialog__mark,.admin-search-dialog__header p,.admin-search-dialog__hint { display:none; }
 }
-/* 键盘只改变可见矩形时，按实测空间在弹窗上切换，不能只等媒体查询。 */
-.admin-search-dialog[data-short] .admin-search-dialog__panel {
-  display:block; overflow-y:auto; overscroll-behavior:contain; }
-.admin-search-dialog[data-short] .admin-search-dialog__results { overflow:visible; }
-.admin-search-dialog[data-short] .admin-search-dialog__header { position:sticky; top:0; z-index:1;
-  grid-template-columns:minmax(0,1fr) 44px; min-block-size:56px; padding:6px 16px; background:var(--panel); }
-.admin-search-dialog[data-short] :is(.admin-search-dialog__mark,.admin-search-dialog__header p,.admin-search-dialog__hint) {
-  display:none;
+@media(max-width:960px) {
+  /* 键盘只改变可见矩形时，按实测空间在弹窗上切换，不能只等媒体查询。 */
+  .admin-search-dialog[data-short] .admin-search-dialog__panel {
+    display:block; overflow-y:auto; overscroll-behavior:contain; }
+  .admin-search-dialog[data-short] .admin-search-dialog__results { overflow:visible; }
+  .admin-search-dialog[data-short] .admin-search-dialog__header { position:sticky; top:0; z-index:1;
+    grid-template-columns:minmax(0,1fr) 44px; min-block-size:56px; padding:6px 16px; background:var(--panel); }
+  .admin-search-dialog[data-short] :is(.admin-search-dialog__mark,.admin-search-dialog__header p,.admin-search-dialog__hint) {
+    display:none;
+  }
 }
 ```
 
-在已有弹层宿主内取扣除安全区后的可见矩形，按其位置居中并设置`--available-height`。键盘、旋转、标题换行或字体变化后，若扣掉头、字段、提示和内距不足一条结果行（默认64px），添加`data-short`，改为整面板单滚动。恢复空间时按正常布局所需高度判断并移除属性，避免来回跳变。示例依赖项目的`sr-only`隐藏工具类；保留可访问标签。
+仅在移动布局启用短屏处理，回到桌面清除移动端的`data-short`、`--available-height`和相关监听，保留当前查询与焦点。在已有弹层宿主内取扣除安全区后的可见矩形，按其位置居中并设置`--available-height`。键盘、旋转、标题换行或字体变化后，若扣掉头、字段、提示和内距不足一条结果行（默认64px），添加`data-short`，改为整面板单滚动。恢复空间时按正常布局所需高度判断并移除属性，避免来回跳变。示例依赖项目的`sr-only`隐藏工具类；保留可访问标签。
 
 打开时把焦点放到搜索输入，输入变化只更新真实结果列表，不重建弹窗外框或清空正在编辑的查询。上下方向键移动唯一的 `aria-selected` 结果，Enter 导航到真实页面，Esc、关闭按钮和允许的遮罩点击关闭；关闭后焦点回到原搜索入口。模态打开期间底层页面不可点击，背景不滚动；弹窗结果区可以独立滚动且滚动到首尾不会把页面带动。优先使用目标项目已有可靠 Dialog 组件或原生 `<dialog>` 的模态能力，不能额外叠加手写焦点陷阱和第二套遮罩。主题、滚动条、空态和错误态都必须从同一套后台 token 读取。
 

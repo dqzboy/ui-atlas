@@ -43,7 +43,7 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 ## 信息排版：键值、数字、长内容与卡片操作
 
-上表为桌面基线。≤960px或粗指针设备先套用[移动按钮、选择与字段](admin-mobile.md#clean-admin-mobile-controls)，常用独立触区至少44×44，常规按钮和字段同行等高。侧栏手机外壳按[抽屉头体脚合同](admin-mobile.md#clean-admin-mobile-drawer)：品牌与关闭分列、中部滚动、底部完整可达，隐藏桌面专用控件；hover仅对支持悬停的精细指针启用，触摸后不能残留非当前项高亮。
+上表为桌面基线。≤960px的移动布局套用[移动按钮、选择与字段](admin-mobile.md#clean-admin-mobile-controls)，常用独立触区至少44×44，常规按钮和字段同行等高。侧栏手机外壳按[抽屉头体脚合同](admin-mobile.md#clean-admin-mobile-drawer)：品牌与关闭分列、中部滚动、底部完整可达，隐藏桌面专用控件；hover仅对支持悬停的精细指针启用，触摸后不能残留非当前项高亮。
 
 文字超出可用空间时按[028文本溢出配方](recipes/text-overflow.md)落实让位顺序、区别位与完整入口；本后台的尺寸、状态胶囊与焦点外观继续沿用专项合同。仅对实际截断文本启用完整值Tooltip，首次停稳300–500ms、聚焦立即、同组热切换，其他帮助提示仍使用各自延时。
 
@@ -306,7 +306,7 @@ hover浅蓝整行且保留分组图标色；当前路由才是蓝色渐变整行
 
 ## 按钮：样式、位置与状态矩阵
 
-同一操作组通常只有一个主动作，取消／导出／刷新等按职责降为次操作；不同独立分区可以各有主动作，不把“一处主操作”误解成全页只能有一个按钮。loading保留原按钮占位及相邻控件位置，忙碌文案仍说明正在执行什么，不强制把所有按钮都变成无文字转圈。禁用保留可读名称，必要时提供键盘可达的原因说明；disabled不承担loading或无权限解释的全部语义。触屏沿用既有至少44px命中区约定，不改变桌面可见档位，扩大点击范围时不能与相邻按钮重叠。
+同一操作组通常只有一个主动作，取消／导出／刷新等按职责降为次操作；不同独立分区可以各有主动作，不把“一处主操作”误解成全页只能有一个按钮。loading保留原按钮占位及相邻控件位置，忙碌文案仍说明正在执行什么，不强制把所有按钮都变成无文字转圈。禁用保留可读名称，必要时提供键盘可达的原因说明；disabled不承担loading或无权限解释的全部语义。移动布局沿用至少44px命中区约定，不改变桌面可见档位，扩大点击范围时不能与相邻按钮重叠。
 
 ### Primary 主操作
 
@@ -438,7 +438,7 @@ Select／Combobox同时检查实际value、placeholder、selection-item、select
 
 下方为无组件库时的最小表面实现；已有可靠库时映射到其结构，保留输入、搜索和清除行为。不额外创建前端工程。
 
-移动登录另执行[聚焦尺寸稳定合同](admin-pages.md#clean-admin-login-focus-stability)：窄屏／粗指针的16px及44px规则从初始态就生效，focus只变原边界颜色，不改字号、框高或卡片scale；检查库内实际input与password显隐态，不能只改外壳字体。键盘避让与主动缩放保留。
+移动登录另执行[聚焦尺寸稳定合同](admin-pages.md#clean-admin-login-focus-stability)：移动布局的16px及44px规则从初始态就生效，focus只变原边界颜色，不改字号、框高或卡片scale；检查库内实际input与password显隐态，不能只改外壳字体。键盘避让与主动缩放保留。
 
 ```css
 .admin-input { display:flex; align-items:center; gap:8px; min-inline-size:0;
@@ -481,7 +481,7 @@ Select／Combobox同时检查实际value、placeholder、selection-item、select
 .admin-input:has(input[aria-invalid="true"]) { --input-focus:var(--red); border-color:var(--red); }
 .admin-input:has(input:disabled) { --input-surface:var(--panel-muted); color:var(--muted); cursor:not-allowed; }
 .admin-input > input:disabled { color:inherit; opacity:1; cursor:not-allowed; }
-@media(any-pointer:coarse), (max-width:960px) {
+@media(max-width:960px) {
   .admin-input,.admin-input[data-size="login"] {
     --field-height:max(44px,var(--row-control-height,44px),calc(max(16px,1rem) * 1.5 + 12px));
     min-block-size:var(--field-height); }
@@ -702,6 +702,9 @@ CSS定义复用admin-design的token，表中端点用于核对，不能再选“
   .admin-kpi__open:hover { background:rgb(255 255 255 / .24); }
   .admin-kpi__open:hover svg { transform:rotate(0deg); }
 }
+@media(width > 960px) {
+  .admin-kpi:focus-within { transform:translateY(-3px); box-shadow:0 10px 24px var(--kpi-shadow); }
+}
 .admin-kpi__header,.admin-kpi__value,.admin-kpi__hint { position:relative; z-index:1; }
 .admin-kpi__header { display:flex; align-items:center; justify-content:space-between; gap:6px; font:500 15px var(--sans); }
 .admin-kpi__open { display:grid; place-items:center; flex:0 0 32px; inline-size:32px; block-size:32px;
@@ -757,7 +760,7 @@ CSS定义复用admin-design的token，表中端点用于核对，不能再选“
   .admin-kpi[data-tone="cyan"] .admin-kpi__star { right:35px; }
   .admin-kpi__dot { right:15px; top:26px; }
 }
-@media(max-width:960px), (any-pointer:coarse) {
+@media(max-width:960px) {
   /* 数值区与标题原来同层，后绘制的数值区会截走入口下缘点击。 */
   .admin-kpi__header { z-index:2; }
   .admin-kpi__open { position:relative; box-sizing:border-box; }

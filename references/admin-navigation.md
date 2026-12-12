@@ -153,7 +153,7 @@
 .admin-segmented > button:disabled { opacity:.5; cursor:not-allowed; }
 .admin-segmented small { padding:1px 4px; border-radius:4px; background:color-mix(in srgb,var(--text) 6%,transparent); font-size:10px; }
 .admin-segmented [aria-checked="true"] small { color:#fff; background:rgb(255 255 255 / .18); }
-@media(max-width:960px), (any-pointer:coarse) {
+@media(max-width:960px) {
   .admin-segmented > button { min-inline-size:44px; min-block-size:44px; padding-inline:8px; font-size:13px; }
 }
 @media(prefers-reduced-motion:reduce) { .admin-segmented__indicator,.admin-segmented > button { transition:none; } }

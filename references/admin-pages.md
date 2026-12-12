@@ -71,7 +71,7 @@ admin-topbar的完整HTML/CSS：桌面紧凑面包屑、窄屏导航入口、搜
 
 移动端点击账号、密码或其他文本输入时，登录卡、字段、图标与文字不因focus变大／变小。先区分浏览器输入自动缩放、CSS聚焦样式改尺寸、软键盘改变可见区域这三种情况，不以统一禁止缩放掩盖问题。
 
-- **字号从首帧一致。**窄屏或支持粗指针的设备，实际可编辑input／textarea（不是label或外壳）的计算字号至少16 CSS px，使用如`max(16px,1rem)`保留用户大字设置；账号、密码显隐两态、placeholder、回填与focus沿用同一字号、400字重和行高。不要默认13px、点击时才升16px，也不要把16px输入再用scale／zoom缩回去。字段移动端默认至少44px，从初始态即应用，不在focus时增高。
+- **字号从首帧一致。**移动布局（默认≤960px）内，实际可编辑input／textarea（不是label或外壳）的计算字号至少16 CSS px，使用如`max(16px,1rem)`保留用户大字设置；账号、密码显隐两态、placeholder、回填与focus沿用同一字号、400字重和行高。不要默认13px、点击时才升16px，也不要把16px输入再用scale／zoom缩回去。字段移动端默认至少44px，从初始态即应用，不在focus时增高。
 - **焦点不改变几何。**卡片及输入外框的width／height、padding、gap、border-width、font-size与transform不由focus／focus-within／filled切换，沿用原有1px边框变色与表面合同。清除组件库在选中时扩大字段或卡片的覆盖；不得让整个登录卡scale，密码显隐／清空不重挂载输入或使字体跳变。
 - **视口与键盘各司其职。**沿用一个`width=device-width, initial-scale=1`的viewport声明；保留主动双指缩放，不设置`user-scalable=no`或`maximum-scale=1`，不在focus／blur时动态改viewport。键盘弹出可缩小可见区域并使页面滚到当前输入，保持登录卡横向尺寸与自身排版稳定；表单使用可滚动文档流、必要的scroll-padding／安全区，不因visualViewport高度变化重算卡片宽度、字号、scale或反复居中。不可锁死body或持续scrollTo把输入推回键盘后；不要把正常滚动避让误判为卡片放大。
 - **验收前后都看。**同一设备方向、页面宽度及无用户主动缩放条件下，记录空值→点击账号→输入→切密码→显隐→失焦→键盘收起的实际字体、卡片／字段border box宽高与视口scale。只有focus变化时尺寸差默认≤1 CSS px；错误内容正常增高、用户大字、旋转与主动缩放按相应适配另测。真机iOS Safari／Android Chrome检查是否出现自动放大及关闭键盘后比例残留，长值／自动填充不变粗或闪背景，提交始终可达。桌面缩窄或模拟键盘无法证明移动系统键盘和Safari自动缩放已通过，未实测如实标注。
