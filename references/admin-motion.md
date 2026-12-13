@@ -20,6 +20,8 @@
 
 核对右对齐／边缘翻转／滚动／快速反向开关／键盘关闭／减弱动态，运动方向、箭头朝向、最终位置和输入响应保持一致。
 
+移动导航的遮罩颜色、面板不透明、同步进退、反向与退出后清理按[专项要求](admin-mobile.md#clean-admin-mobile-scrim)，其局部规则不改变其他浮层和电脑端动效。
+
 ## 动效覆盖清单
 
 | 组件／场景 | 触发 → 可见变化 | 时间与曲线 | 实现与终态约束 |
@@ -30,7 +32,7 @@
 | 勾选与切换项 | 仅真实checked变化更新小框／拇指；点击无关空白不播放动画、不闪标签选区 | 沿用已有库的局部状态过渡，不给整行active／ripple／transition:all | 按[点击稳定合同](admin-components.md#clean-admin-checkbox-click-stability)检查快速连击／双击、label一次切换、键盘focus-visible；不重挂载、不强制blur、不反复清空选区 |
 | 高风险删除 | 确认对象→真实二级认证→服务端删除成功后移除记录及补位 | 沿用Dialog与忙碌按钮时序，减弱动态直接更新结果 | 按[删除合同](admin-components.md#clean-admin-delete-step-up)执行；不在认证完成前播放删除动画或乐观移除，不以动画／第二次确认／滑动验证替代再认证；失败保留记录，晚到响应不越过取消 |
 | 侧栏项 | hover浅蓝，选中蓝色渐变，标签／图标／计数与背景同步换色 | hover背景120ms ease、阴影160ms；选中前景不补间 | active由当前路由驱动；按组件规范防闪动，不给菜单文字叠加淡入淡出或重挂载 |
-| 侧栏折叠／手机导航 | 桌面64px窄栏与完整栏互换；手机从左进入 | width／transform260ms spring | 桌面由侧栏内部按钮控制88px／256px壳层；窄屏由顶栏入口打开模态导航，背景不可交互、焦点返回 |
+| 侧栏折叠／手机导航 | 桌面64px窄栏与完整栏互换；手机从左进入 | width／transform260ms spring | 桌面由侧栏内部按钮控制88px／256px壳层且保留原时序；移动按[遮罩分层与连续开关](admin-mobile.md#clean-admin-mobile-scrim)执行：不透明面板transform与独立遮罩opacity同步260ms，退出完成才撤模态 |
 | 打开的页面页签 | 标记移动到当前页签的位置并匹配宽度 | transform／width300ms spring，文字160ms | ResizeObserver与rAF测量；不滚动整个文档、不夺焦点 |
 | 分段选择 | 同一蓝色背景滑到选中项、白字切换 | transform280ms spring；文字160ms | radiogroup、单一Tab入口、方向键／Home／End；默认值需有效 |
 | 数字滚动 | 旧数字向上85%淡出，新数字从下85%进入 | 每段180ms spring，opacity180ms ease | 按位Transition out-in；从右侧稳定key，分隔符不占等宽数位 |

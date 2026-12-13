@@ -28,6 +28,22 @@
 
 主题、刷新和窄屏导航等纯图标入口统一遵循[双向居中合同](admin-components.md#clean-admin-icon-button-alignment)：按钮与实际icon wrapper一起清除文字按钮的padding／gap／空列，SVG盒在36px外框内水平和垂直居中，x／y中心偏差均≤1 CSS px。刷新旋转与busy替换保持同一中心及图标尺寸，检查hover和loading期间无偏右、偏下或裁切；不能只对齐整组按钮而忽略按钮内部图标。
 
+<a id="clean-admin-mobile-icon-focus"></a>
+
+## 移动顶部按钮：点按不留外扩蓝圈
+
+此节只用于默认≤960px移动布局，其他项目沿其既有移动断点。覆盖导航、搜索、主题、刷新、账户等真实触发按钮；抽屉关闭按钮按同一原则映射。44×44是触控占位，36×36是视觉底座，不能把外扩outline／ring当作触区扩展。按钮默认、触摸按下／松开、抽屉开关及焦点返回后，均不允许出现包住整个按钮的大蓝圈、双层边框或持续的涟漪。
+
+| 状态 | 要求 |
+|---|---|
+| 默认、仅focus或触摸激活 | 一套原有浅色底座和1px轻边，不因`:focus`、`:active`或`aria-expanded=true`加粗外框、叠ring。按压沿已有轻反馈，手势取消／松开后恢复，不留下选中蓝圈 |
+| 键盘`:focus-visible` | 保留清楚可辨的单条2px主题强调轮廓，收在原按钮占位内，替换轻边，禁止outline＋库ring＋外阴影重复描边。不能因为手机支持触摸就删除外接键盘的焦点提示 |
+| 关闭浮层后焦点返回 | 使用库的可靠焦点恢复，保留触发器身份；不人为添加focus-visible／focus-ring类或让`aria-expanded`驱动焦点圈。浏览器判定为键盘焦点时仍只用上述细内收轮廓，不以blur、禁Tab或删除焦点返回掩盖问题 |
+
+排查实际可点击节点、外部wrapper、库的ring变量、box-shadow、outline和伪元素；仅改SVG无效。组件库若在包装层绘制焦点装饰，局部移除那一套重复装饰，并让唯一按钮承担焦点反馈。不要把有效的loading／刷新反馈伪元素一并删除。浏览器触摸高亮仅在这些已有按压反馈的按钮上设透明；不全局禁止文本选择、点击或系统辅助功能。桌面hover、轮廓、快捷键和焦点恢复保持现状。
+
+验收在浅深主题下逐个轻点五个入口、长按后取消、拖出按钮范围、开关抽屉后回到入口、关闭搜索／主题／账户菜单，并在页面其他位置继续点按；核对首帧到松开后至少300ms，以及浮层退出后的稳定帧。按钮及父包装均无外扩粗圈、串色或布局变化。再用Tab／Shift+Tab、Enter／Space、Esc确认细焦点提示、实际操作与返回位置；触摸和键盘交替时不能丢焦点。Safari真机的原生触摸绘制需另测，静态截图不能证明点击全过程通过。
+
 ## 紧凑主题菜单：尺寸、留白与对齐
 
 主题选择是按钮旁的小型非模态菜单，不是居中Dialog；不加遮罩、标题、说明段、分组标题或底部按钮。宽度由最长选项的图标＋间距＋文字＋左右内边距自然撑开，使用inline-size:max-content并清除库默认min-width；当前四字中文在13px字体下约102px（含边框），不固定成152px或库默认160／180px。外壳padding4px、圆角10px、1px line-soft边、panel面和轻阴影；只有“浅色模式／深色模式／跟随系统”三行，每行高32px、圆角6px，左右padding同为8px。每行统一为16px图标列＋8px间距＋文字列，13px文字、20px行高，图标与文字垂直居中。不得用space-between、每行居中或不同缩进使短文字行漂移；不能保留组件库默认的左勾选槽、右勾选槽或空白快捷键列。菜单padding不是零，禁止的是不对称和过大的空列。以最长文字的实际末端核对：菜单左边到图标左边、最长文字右边到菜单右边应各约13px（1px边＋4px外壳padding＋8px行padding），两者差值不超过2px；不能只看声明了相同padding却忽略文字列剩余宽度。
@@ -250,8 +266,14 @@
   .admin-topbar :is(.admin-topbar__icon,.admin-topbar__search,.admin-topbar__profile) {
     box-sizing:border-box; min-inline-size:44px; min-block-size:44px;
     border:4px solid transparent; border-radius:14px; background-clip:padding-box;
-    box-shadow:inset 0 0 0 1px var(--workspace-blue-line); }
-  .admin-topbar .admin-topbar__icon { box-shadow:inset 0 0 0 1px var(--line-soft); }
+    --topbar-keyline:var(--workspace-blue-line);
+    outline:none; -webkit-tap-highlight-color:transparent;
+    box-shadow:inset 0 0 0 1px var(--topbar-keyline); }
+  .admin-topbar .admin-topbar__icon { --topbar-keyline:var(--line-soft); }
+  .admin-topbar :is(.admin-topbar__icon,.admin-topbar__search,.admin-topbar__profile):focus:not(:focus-visible) {
+    outline:none; box-shadow:inset 0 0 0 1px var(--topbar-keyline); }
+  .admin-topbar :is(.admin-topbar__icon,.admin-topbar__search,.admin-topbar__profile):focus-visible {
+    outline:2px solid var(--accent); outline-offset:-5px; box-shadow:none; }
   .admin-topbar__profile { justify-content:center; }
 }
 @media(max-width:960px) { .admin-topbar__search kbd { display:none; } }
@@ -396,7 +418,9 @@
 按本文件基准SVG与CSS实现，不能简化成裸黑色折叠图标、接入文档链接、一个
 绿色裸点和盾牌账户名。状态文案映射真实数据，不把身份验证替代数据同步状态。
 手机按规范收起面包屑、搜索文案、状态与用户名，保留打开导航/搜索/主题/刷新/头像。
-手机顶栏14圆角、内容60高、图标底座36、实际按钮44。搜索输入至少16px字，键盘弹出后复测。
+手机顶栏14圆角、内容60高、图标底座36、实际按钮44。点按或关闭浮层后不留外扩粗蓝圈，
+键盘焦点只保留单条2px内收轮廓，清除库重复ring但保留可靠焦点返回。
+搜索输入至少16px字，键盘弹出后复测。
 绑定真实导航开合、统一命令搜索与快捷键、搜索模态弹窗、主题菜单、请求刷新和账户菜单，
 主题和账户菜单按最长选项max-content收宽，不继承触发器宽度或库默认min-width；
 图标前与最长文字后各约13px，实测差值≤2px，不能残留空的对勾/快捷键列。
