@@ -208,7 +208,7 @@
 ## 登录、浮层与任务反馈
 
 - 登录页品牌标记可响应hover，输入仅原有边框变色、密码显隐不丢值。登录统一按[滑动拼图合同](admin-pages.md#clean-admin-login-slider)实现，提交只有真实状态`idle → validating → challenge / error → authenticating → success / error`，忙碌时重复提交被抑制；失败保留用户名，密码处理服从目标安全逻辑，不将凭据写入日志、截图、localStorage或示例文档。
-- 拼图的piece与thumb跟随输入，不加拖尾easing；滑块用range保留左右键和aria-valuetext。移动端必须执行[输入合同](admin-pages.md#clean-admin-login-slider-touch)：range的input持续更新，自定义统一Pointer Events、局部touch-action、pointer capture及cancel清理，不能只写mouse／change或等松手才更新。挑战图加载完成才可操作；轨道与图像行程按同一进度映射，释放后向真实接口提交；键盘确认不因每次input重复验证。验证中禁拖动并转圈，拒绝时显示原因与重试，成功勾选／文案后继续同次认证；刷新／关闭取消旧挑战，晚到响应不得放行。图内拼图、透明块和背景必须来自同一次挑战；本配方图片只展示虚构拼图，不提供认证算法。
+- 拼图的piece与thumb跟随输入，不加拖尾easing；滑块用range保留左右键和aria-valuetext。移动端必须执行[输入合同](admin-pages.md#clean-admin-login-slider-touch)：range的input持续更新，自定义统一Pointer Events、局部touch-action、pointer capture及cancel清理，不能只写mouse／change或等松手才更新。挑战图加载完成才可操作；下动上不动按[专项修复](admin-pages.md#clean-admin-login-piece-stuck)检查真实绘制、响应式订阅和资源行程，不能只补touch事件；轨道与图像行程按同一进度映射，释放后向真实接口提交；键盘确认不因每次input重复验证。验证中禁拖动并转圈，拒绝时显示原因与重试，成功勾选／文案后继续同次认证；刷新／关闭取消旧挑战，晚到响应不得放行。图内拼图、透明块和背景必须来自同一次挑战；本配方图片只展示虚构拼图，不提供认证算法。
 - 文字提示复用库的hover/focus和180/100ms时序。菜单点击展开；Dialog、Drawer按其职责处理focus trap、关闭、Esc和return-focus。手机导航要可关闭、背景inert，桌面常驻侧栏不误标为模态对话框。
 - 账号提醒和重认证弹窗的入场是面板级200ms动画；只保留一个负责scale／translate的层，库遮罩可淡入。对于库已自带相同面板动画的目标，合并替换相应过渡，不能嵌套双重缩放。
 - 刷新与任务反馈的spinner仅在busy时出现。成功切绿面、错误保留能重试的说明。备份、校验和签名相关内容只取视觉状态，不复制原服务行为、安全策略或实际运行日志。

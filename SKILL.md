@@ -25,7 +25,7 @@ description: 使用内置 UI 参考库，为网页或应用选择、实现、纠
 
 创建后台壳层时必读 [完整顶部栏](references/admin-topbar.md)：桌面从紧凑面包屑开始，再组合搜索与快捷键胶囊、数据状态徽标、主题、刷新、头像用户名；桌面折叠控制放侧栏内部，≤960px顶部才显示打开导航抽屉的按钮；使用准确图标、尺寸和实际动作，不能简化成一条白底加文字账号。状态和品牌内容按业务替换，视觉结构沿用参考。
 
-登录滑动验证必须在触摸move期间同步更新滑块与拼图，按[移动端输入合同](references/admin-pages.md#clean-admin-login-slider-touch)落实原生range input或已有组件／自定义Pointer Events、局部手势、捕获与取消处理；不能只支持鼠标或松手才刷新。手柄／填充移动但上方活动拼图静止同样失败，必须核对共享进度到真实绘制层的绑定，不能只检查range数值。真机触摸与桌面模拟分开记录验收。
+登录滑动验证必须在触摸move期间同步更新滑块与拼图，按[移动端输入合同](references/admin-pages.md#clean-admin-login-slider-touch)落实原生range input或已有组件／自定义Pointer Events、局部手势、捕获与取消处理；不能只支持鼠标或松手才刷新。手柄／填充移动但上方活动拼图静止时，执行[活动拼图不动专项修复](references/admin-pages.md#clean-admin-login-piece-stuck)，逐层检查连续输入、响应式状态、CSS／SVG／Canvas绘制与资源几何；不能只检查range数值。真机触摸与桌面模拟分开记录验收。
 
 移动端点击登录输入框时，按[聚焦尺寸稳定合同](references/admin-pages.md#clean-admin-login-focus-stability)保持卡片／字段尺寸与字号一致；实际输入首帧至少16px，键盘仅做可见区域避让，保留用户主动缩放，不能以禁缩放或放大卡片处理聚焦。
 
