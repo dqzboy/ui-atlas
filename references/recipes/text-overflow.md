@@ -1,4 +1,4 @@
-# 028 · 文本溢出与完整信息访问 / Text Overflow and Full-Text Access
+# 029 · 文本溢出与完整信息访问 / Text Overflow and Full-Text Access
 
 处理标签、名称、编号、数值或一排项目在窄容器、长翻译及真实数据下放不下的问题。先确定读者必须看见的识别信息，让布局按优先级让位；仍放不下时才选择中间省略、渐隐、限行或尾省略，并提供完整内容入口。保留已经合适的文案、数据、布局、选择与业务动作。
 
@@ -78,9 +78,9 @@ Tabs、chips与筛选项优先整行滚动，项目之间不各自裁成不可�
 - **原值与权限：**任何视觉缩写不改搜索键、提交值、复制、链接、排序与精度；已有脱敏字段以已授权的显示值为准，Tooltip、aria和复制不能绕过脱敏暴露原值。
 - **滚动与方向：**RTL下不假设scrollLeft恒为正，按实际方向／几何判两端；小数像素允许稳定容差，resize／数据／语言变化重算。用局部滚动、sentinel／现有观察器或事件更新，不建逐帧全局测量循环。reduced-motion下不强制平滑滚动。
 - **增强与回退：**scroll-driven mask、scroll-state、`scrollIntoView`新选项等只在目标支持时用，缺支持时以已有监听／观察器与局部几何回退；回退仍显示正确的剩余内容提示，保留键盘与焦点。mask不可用时保留清楚滚动入口／原生滚动能力，不能静默裁掉内容。
-- **既有组件优先：**隐藏、折叠与“更多”保持真实业务动作和焦点路径；不移除组件库键盘逻辑，不为本配方安装focus管理或测量库。按027避免字体和响应式处理又制造新的布局跳动。
+- **既有组件优先：**隐藏、折叠与“更多”保持真实业务动作和焦点路径；不移除组件库键盘逻辑，不为本配方安装focus管理或测量库。按028避免字体和响应式处理又制造新的布局跳动。
 
-关联规则：[007排版](cjk-latin-typesetting.md)、[025悬停意图](hover-intent.md)、[026浮层边界](overlay-boundaries.md)、[027布局稳定](layout-stability.md)。后台外观沿用[信息排版](../admin-components.md#clean-admin-information-layout)与[自定义Tooltip](../admin-components.md#clean-admin-custom-tooltips)，不把溢出修复变成换肤。
+关联规则：[007排版](cjk-latin-typesetting.md)、[025悬停意图](hover-intent.md)、[026浮层边界](overlay-boundaries.md)、[028布局稳定](layout-stability.md)。后台外观沿用[信息排版](../admin-components.md#clean-admin-information-layout)与[自定义Tooltip](../admin-components.md#clean-admin-custom-tooltips)，不把溢出修复变成换肤。
 
 ## 验收与交付
 
@@ -175,7 +175,7 @@ text-overflow:ellipsis，上级可收缩，原文与c的入口保留。不剪整
 2. 共用规则
 每处先确定必读信息，布局先退、截断最后。复制/搜索/提交/排序/路由/精度仍用原值，
 脱敏授权边界保持；完整值对鼠标、键盘、触摸与屏幕阅读器均可达且不重复播报。
-所有新CSS/滚动能力按目标浏览器验证回退，保留focus；缩略和让位不制造027所指
+所有新CSS/滚动能力按目标浏览器验证回退，保留focus；缩略和让位不制造028所指
 意外布局跳动，不新增依赖。未运行的浏览器/屏幕阅读器场景标为未验证。
 
 3. 先报告

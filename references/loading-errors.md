@@ -19,6 +19,7 @@
 - [没有权限](#no-permission)
 - [结果页](#result)
 - [加载动画](#spinner)
+- [AI Agent的五种状态加载动画](#agent-loaders)
 
 <a id="loading-states"></a>
 ## 巧用等待状态，让产品响应更丝滑 / Loading States
@@ -294,3 +295,14 @@
 
 ![加载动画：原尺寸独立参考](../assets/details/loading-errors/waiting-sync-button.webp)
 <!-- /ui-atlas:details -->
+
+<a id="agent-loaders"></a>
+## AI Agent的五种状态加载动画 / Agent State Loaders
+
+- 标识：`loading-errors/agent-loaders`；类型：文字实现规则。
+- 效果要点：031：将真实思考、工作、等待、完成与失败映射到同一家族；十二种轨迹、弧长采样与连续形变，保留原消息布局、并发及审批流程。
+- 实现关注：先修实际共享组件，数值按当前设计系统适配；已有后台尺寸、浅深主题、触摸、键盘与安全流程优先，不为本期重做架构或引入新依赖。
+- 验证重点：核对真实输入与中间状态、窄容器、取消恢复、主题与辅助模式；记录手机和电脑、真机和模拟结果，不以文字文档代替运行证据。
+- 指令例句：读取031配方，诊断真实组件和共享影响，按已选范围实现，并记录实际验收与未验证项。
+- [031完整配方与实现提示词](recipes/agent-loaders.md)。
+- 媒体取舍：文字规则，不新增图片或GIF；在目标项目实测行为与边界。

@@ -16,6 +16,7 @@
 - [荧光笔划线](#highlight)
 - [波浪字](#wavy-text)
 - [文字淡入](#fade-in)
+- [AI流式文字的五种出现效果](#streaming-text)
 
 <a id="glitch"></a>
 ## 故障风文字 / Glitch
@@ -250,3 +251,14 @@
 
 ![文字淡入：原尺寸独立参考](../assets/details/text-effects/fade-in-hd-01.webp)
 <!-- /ui-atlas:details -->
+
+<a id="streaming-text"></a>
+## AI流式文字的五种出现效果 / AI Streaming Text Reveal
+
+- 标识：`text-effects/streaming-text`；类型：文字实现规则。
+- 效果要点：030：先缓冲真实流并按字素、词或短语释放，再选Soft edge、Decode、Pixel trail、Blur in或Rise；保留原文、Markdown、停止语义及阅读位置。
+- 实现关注：先修实际共享组件，数值按当前设计系统适配；已有后台尺寸、浅深主题、触摸、键盘与安全流程优先，不为本期重做架构或引入新依赖。
+- 验证重点：核对真实输入与中间状态、窄容器、取消恢复、主题与辅助模式；记录手机和电脑、真机和模拟结果，不以文字文档代替运行证据。
+- 指令例句：读取030配方，诊断真实组件和共享影响，按已选范围实现，并记录实际验收与未验证项。
+- [030完整配方与实现提示词](recipes/streaming-text.md)。
+- 媒体取舍：文字规则，不新增图片或GIF；在目标项目实测行为与边界。
