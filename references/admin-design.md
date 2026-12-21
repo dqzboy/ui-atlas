@@ -20,7 +20,7 @@
 
 ```css
 :root {
-  --sans: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sans: "Avenir Next", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", monospace;
   --sidebar-width: 256px;
   --console-header-height: 68px;
@@ -66,6 +66,8 @@
 ```
 
 字体使用系统回退，不下载商业字体；不同操作系统的字形和占宽会有差异。字体基准为正文 14px、标签 13px、说明 12px；此套紧凑控件有 10–12px 辅助信息，不把小号辅助字当作所有正文的尺寸。大标题一般 26px／1.3、650，概览标题 30px；KPI 38px／1.2、650，tabular-nums；标题字距约 -.035em 到 -.04em。
+
+字体栈中的HarmonyOS Sans SC仅在本地已可用时使用；未安装则继续回退，不新增网络字体。按钮与菜单须执行[控件文字规范](admin-components.md#clean-admin-control-typography)，不能把页面标题的650／700、负字距或组件库默认粗体带入标签。
 
 未设置data-theme时默认浅色；需要深色时在首屏绘制前按目标项目已有主题机制设置dark。四色摘要在两种主题下使用同一渐变，不因深色模式给整张卡叠黑色蒙层或降低brightness。普通主按钮继续用蓝色渐变白字；专用箭头展开按钮使用自身arrow-reveal-fill／arrow-reveal-ink，展开白字、白箭头和白三点，浅深主题一致，不误用深色accent-ink。
 
@@ -305,6 +307,8 @@ fixed侧栏不占Grid轨道，所以工作区必须显式放第二列；窄屏�
 | 内容分组与层次 | 标签归属、组内外间距、细线／子面／嵌套圆角、低频条件摘要 | 不重复套主卡；高级条件收起后有启用摘要，错误所在分区可见；明确尺寸不被通用词汇覆盖 |
 | 品牌与导航控制 | Logo与标题横排垂直居中、品牌组左右留白对称；桌面折叠按钮在侧栏内且折叠后可展开 | 长名／无副标题／窄栏／断点都核对；折叠时标题和竖线一并消失且无占位；菜单蓝色背景及底部图标入口宽高相等、左右等距、整列共轴，清掉隐藏文字的列／gap／缩进；收起后组内10px、跨组16px且不叠加旧margin，短屏滚动不压缩间距；桌面顶栏不重复放折叠按钮，窄屏保留导航入口 |
 | 菜单图标辨识 | 不同功能／目标的菜单有可区分轮廓或服务标记，展开／收起／移动抽屉使用同一稳定映射 | 按[图标辨识规范](admin-components.md#clean-admin-sidebar-icon-identity)排除整组同一钥匙／上传箭头；颜色与Tooltip不替代图形区分，浅深／选中态仍可辨，图标盒、线宽及居中一致 |
+| 当前菜单表面质感 | 指定蓝色渐变＋1px蓝边＋顶部1px白25%内高光＋底部1px／模糊2px深蓝20%短阴影，共用一套选中样式 | 按[选中材质合同](admin-components.md#clean-admin-sidebar-selected-surface)核对computed渐变／边框／两层box-shadow和标签字重；不能仅同色、丢高光或换成0 5px 12px宽蓝影，展开／收起／移动／浅深／hover均检查 |
+| 按钮与菜单文字质感 | 菜单桌面12px／550／18px行高、移动14px／550／21px；普通操作12px／500、移动14px／500；状态不另加粗 | 按[控件排版合同](admin-components.md#clean-admin-control-typography)查真实中英文字体、内部b／strong、行高和字距；不能默认700、白字描边或缩放变细；选中与未选字宽／基线稳定，触区增大不等于字号翻倍 |
 | 输入焦点与面板间距 | 输入聚焦只改原1px边框颜色，不加粗或新增轮廓；独立卡片横向和上下均留20／紧凑16px，手机14／12px | 排除内外套框、双焦点环、负margin和相邻圆角贴边；说明卡与下方表格也须留间距，实测外框边缘，不以内部padding代替，不只加上边距；保留可见键盘焦点 |
 | 业务卡内距与提示条 | 桌面基础内距20px、紧凑／窄屏16px；末条到提示条12–16px；整块色面与正文齐边 | 按[卡内边距规范](admin-components.md#clean-admin-card-insets)分段测量，检查色面外缘与内边框间的实际距离，长文案和等高列表需实测 |
 | 侧栏状态记忆 | 手动收起／展开持久保存，刷新／强刷／直接进入后台路由保持原状态，首屏即应用 | 按[状态记忆合同](admin-components.md#clean-admin-sidebar-persistence)核对首帧宽度与aria-expanded；移动抽屉独立，不覆盖桌面偏好；检查false／无效值与存储异常 |

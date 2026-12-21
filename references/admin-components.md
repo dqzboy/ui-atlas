@@ -39,6 +39,25 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 排版采用以下层级：页面26／650（概览30）、分区18／600、面板标题16／600、普通业务内容13–14／400、标签13／500、说明12／400、辅助ID11–12等宽；数值用tabular-nums。正文line-height1.5–1.7；表单标签与小胶囊不使用超大字距或全大写装饰。文档正文与登录大标题是专用排版，不影响后台控件。
 
+<a id="clean-admin-control-typography"></a>
+
+### 按钮与菜单文字：适中字重、稳定行高
+
+按钮文字与表面材质一同验收。沿用[设计基线字体栈](admin-design.md)，按钮、链接与内部label都显式使用同一sans变量，不能让原生button、组件库或内层b／strong切回另一套字体或默认粗体。桌面各尺寸档沿用上表；移动放大触区时按下表调整文字，不按截图像素翻倍。
+
+| 文字职责 | 桌面 | 移动布局 | 状态要求 |
+|---|---|---|---|
+| 侧栏菜单标签 | 12px／550、行高18px | 默认14px／550、行高21px；已有明确13px紧凑变体可保留 | 选中、未选、hover使用同一字号、字重与行高，只按规范切换前景和表面；不因选中变650／700 |
+| 普通主／次操作按钮 | 12px／500、行高18px | 14px／500、行高20px | 主次层级由表面和颜色表达，不把所有蓝底白字都加粗；禁用／loading不换字体档位 |
+| 登录提交等专用按钮 | 13px／600、行高约20px | 14px／600、行高20px | 沿用专用强调，不把600套到菜单与普通按钮 |
+| 菜单计数 | 10px／400、行高15px，等宽数字 | 11–12px／400、行高不小于16px | 与标签分别设定，不继承标签粗体；没有真实计数时不占位 |
+
+普通标签字距用normal，不套品牌标题的负字距、分组标题的.035em或全大写。按钮用Flex／Grid让文字行盒与图标共同垂直居中，不能用等于按钮高度的line-height、额外padding-top、translateY或缩小文字来凑齐。纯文字标签不加text-shadow、描边或滤镜模拟厚度；不靠全局字体平滑设置、opacity降低或缩放把粗字“变细”。主操作白字保持不透明，未选菜单使用text-soft，不能用浅灰或半透明来冒充轻字重。
+
+字体栈是本地回退顺序，不保证所有系统渲染同一个字形；部分拉丁字体不含汉字，中文会进入后续回退字体。检查浏览器实际使用的中英文字体及可用字重，不凭font-family声明或computed的550就断言实际字形一致。没有连续字重时核对真实渲染，必要的静态字重映射在共享文字样式统一处理；不为追求一致擅自下载字体或关闭用户字号设置。
+
+验收同一个标签从未选到选中、鼠标悬停、禁用与loading，字宽、基线和笔画粗细不跳变。对照中文、Latin、数字与混排短文案，确认内部span／b／strong无额外700，computed字号／字重／行高／字距符合职责；同CSS视口、同缩放和同系统下比较参考。跨平台记录实际字体差异，不把截图DPR、系统字体或缩放导致的差异归为单一字体错误。
+
 <a id="clean-admin-information-layout"></a>
 
 ## 信息排版：键值、数字、长内容与卡片操作
@@ -91,6 +110,27 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 状态：default无整行底色；hover未选行变tint-blue，图标保留本组颜色；当前路由行使用180deg #3589ff→#1669f3、#267aff边、白字、内白25%高光与轻阴影，图标底座白18%、图标白色，计数白20%底／白字。focus-visible保留2px可见焦点环；hover不能盖掉active背景，active仅由真实路由／视图驱动。未选计数一律蓝字浅蓝底，不随组变紫／橙；未知不显示，真实0不误隐藏。
 
+<a id="clean-admin-sidebar-selected-surface"></a>
+
+#### 当前菜单的表面质感：渐变、内高光与贴边短阴影
+
+这是侧栏当前路由项的固定视觉组合，不能只复制蓝色渐变。将下面四项放在同一共享选中样式中，展开、桌面收起和手机抽屉共同引用；移动变体只调整已有尺寸与触区，不替换材质参数：
+
+| 层 | 共享值 | 要保留的效果 |
+|---|---|---|
+| 蓝色表面 | `linear-gradient(180deg,#3589ff,#1669f3)` | 顶部稍亮、底部稍深，整面不透明；不叠黑蒙层、白色渐变或filter改色 |
+| 原有边界 | `1px solid #267aff` | 与表面连续的清楚边缘；未选项也预留1px透明边，切换不跳尺寸 |
+| 内高光 | `inset 0 1px 0 rgb(255 255 255 / .25)` | 沿顶部及圆角内侧的一条细亮边，和外边界共同形成轻微厚度；不是额外outline或第二个按钮框 |
+| 接触阴影 | `0 1px 2px rgb(15 70 170 / .2)` | 紧贴底边的短阴影，保持轮廓清楚；必须与内高光同时写在同一box-shadow中 |
+
+禁止把最后两层换成单独的`0 5px 12px`宽蓝影、发光晕、通用卡片shadow或`box-shadow:none`。更大的模糊阴影不能补回缺失的顶部高光。普通／hover／选中叠加时，不让通用`.active`、主题、按钮reset、库CSS或后加载的移动样式重写此组合。渐变与前景切换仍按下方防闪动规则执行；不能用父级opacity或brightness统一变暗。
+
+图标底座白18%、白色图标与白字保留独立层次；计数存在时白20%底、白字，不为复刻示例虚构计数。标签沿用12px／550桌面及13–14px移动档位，检查内部b／strong及继承样式，不能被库默认700字重覆盖而显得粗重。圆角沿用11px菜单外框、7px图标座；桌面收起和移动已有尺寸变体继续生效，不为增加厚度加粗边框或改成胶囊。
+
+文字完整参数及实际字体核对按[控件排版合同](#clean-admin-control-typography)执行；表面还原不能替代字体、字重与行高还原。
+
+验收在同一CSS尺寸、主题和缩放下对照目标参考，分别核对顶部细高光、底部贴边阴影、边缘与图标座，不能只看蓝色相近。读取实际选中节点的computed background-image、border、box-shadow、opacity和内部标签font-weight，确认最终生效值包含两层阴影且没有父级滤镜／透明度影响。检查默认选中、选中后hover、切到另一项、浅深、收起与移动抽屉；选中项不变成平涂块、宽光晕或双框，滚动容器不裁掉高光和底影。容器需按实际边缘留出阴影空间，不能用扩大阴影或全局overflow:visible造成导航溢出。
+
 **切换时文字不闪动：**当前项的渐变背景与标签、图标、计数的前景色在同一次状态更新中切换，不对这些文字或图标的color／opacity做补间。渐变background-image在这份实现中直接切换；若文字仍单独做120ms过渡，旧项移除蓝底后会短暂白字配浅底，新项也会短暂深字配蓝底，产生闪淡。悬停背景与阴影可继续轻过渡。标签使用同一个稳定DOM节点，路由切换不重挂载整个侧栏，不给标签按当前路由设key或套out-in／淡入淡出；选中态按真实路由在同一提交中替换，不先清空全部选中再用定时器或下一帧补回。库自带的label／icon／count过渡也需要在当前导航组件内映射或取消，不能只修改外层。
 
 下面是单个分组的结构，目标项目按实际菜单复制数据；每组标题ID必须唯一，图标按业务换为同体系SVG，href映射真实页面。已有可靠菜单组件时保留其导航与焦点行为，仅映射这些样式。
@@ -112,7 +152,13 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 ```
 
 ```css
-.admin-nav { margin-block-start:16px; }
+.admin-nav {
+  --nav-selected-fill:linear-gradient(180deg,#3589ff,#1669f3);
+  --nav-selected-edge:#267aff;
+  --nav-selected-shadow:inset 0 1px 0 rgb(255 255 255 / .25),0 1px 2px rgb(15 70 170 / .2);
+  --nav-label-size:12px; --nav-label-line:18px; --nav-label-weight:550;
+  margin-block-start:16px;
+}
 .admin-nav__group { --nav-mark:var(--accent); --nav-ink:var(--accent-link); --nav-tint:var(--tint-blue);
   display:grid; gap:5px; margin-block-end:19px; }
 .admin-nav__group[data-nav-tone="violet"] { --nav-mark:#b46bdd; --nav-ink:#9860c1; --nav-tint:var(--tint-purple); }
@@ -129,12 +175,19 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 .admin-nav__icon { display:grid; place-items:center; flex:0 0 24px; inline-size:24px; block-size:24px;
   border-radius:7px; background:var(--nav-tint); color:var(--nav-ink); transition:none; }
 .admin-nav__icon svg { display:block; inline-size:17px; block-size:17px; }
-.admin-nav__copy { min-inline-size:0; color:inherit; font:550 12px/1.5 var(--sans); transition:none; }
+.admin-nav__copy { min-inline-size:0; color:inherit;
+  font:var(--nav-label-weight) var(--nav-label-size)/var(--nav-label-line) var(--sans);
+  letter-spacing:normal; text-shadow:none; transition:none; }
+.admin-nav__copy :where(span,b,strong) { font:inherit; letter-spacing:inherit; color:inherit; }
 .admin-nav__count { margin-inline-start:auto; padding:1px 5px; border-radius:4px;
   color:var(--accent-link); background:var(--tint-blue); font:400 10px/1.5 var(--sans); transition:none; }
+@media(max-width:960px) {
+  .admin-nav { --nav-label-size:14px; --nav-label-line:21px; }
+  .admin-nav__count { font-size:11px; line-height:16px; }
+}
 @media(hover:hover) and (pointer:fine) { .admin-nav__item:hover:not([aria-current="page"]) { background:var(--tint-blue); } }
-.admin-nav__item[aria-current="page"] { background:linear-gradient(180deg,#3589ff,#1669f3);
-  color:#fff; border-color:#267aff; box-shadow:inset 0 1px 0 rgb(255 255 255 / .25),0 1px 2px rgb(15 70 170 / .2); }
+.admin-nav__item[aria-current="page"] { background:var(--nav-selected-fill);
+  color:#fff; border-color:var(--nav-selected-edge); box-shadow:var(--nav-selected-shadow); }
 .admin-nav__item[aria-current="page"] .admin-nav__icon { color:#fff; background:rgb(255 255 255 / .18); }
 .admin-nav__item[aria-current="page"] .admin-nav__count { color:#fff; background:rgb(255 255 255 / .2); }
 .admin-nav__item:focus-visible { outline:2px solid var(--accent-link); outline-offset:2px; }
