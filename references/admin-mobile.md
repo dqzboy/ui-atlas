@@ -85,12 +85,22 @@
 | 抽屉与遮罩 | 左侧面板宽`min(320px,calc(100% - 32px))`，最大320px；距可见顶部／底部和左侧各至少12px并避安全区，最大高为可见空间减上下留白；panel底、20px圆角和一套轻边界／阴影。剩余右侧遮罩可关闭 | 沿用过窄桌面列迫使品牌挤压；底部超出浏览器可见区；抽屉圆角外另画整块灰色外框 |
 | 品牌头 | 左右16px、上下12px，最少68px自然增高；Grid列`minmax(0,1fr) 44px`、gap8px。左侧Logo32px＋文字、gap10px，右关闭区44×44px且SVG18px居中 | 标题与关闭按钮相撞；关闭按钮压在标题上；为对称居中挤掉独立关闭列 |
 | 品牌文字 | 标题16–18px／650，可最多两行，副标题10–11px／muted单行，必要时先省略低优先级副标题并保留完整品牌入口；品牌整体在剩余列内对齐 | 将桌面20px大字和英文副标题硬塞一行；缩小全抽屉或挤成竖排字 |
-| 关闭按钮 | 使用同套浅色／透明表面、单一轻边界，常规态不带外扩蓝圈；键盘焦点沿共享可见反馈，不重复叠原生outline和库ring | 默认或触摸后出现双层粗蓝圆角框；点关闭又触发品牌跳转 |
+| 关闭按钮 | 透明无边框IconButton，44×44px触区、18px关闭图标双向居中；不画常驻底座描边、阴影或外扩蓝圈。键盘操作时才显示单条2px内收焦点提示 | 默认、触摸打开后自动聚焦、按下或松开后出现圆角线框／蓝紫外圈；库ring与outline叠加；点关闭又触发品牌跳转 |
 | 快捷搜索 | 滚动内容顶部，左右与菜单同为12–16px；高44px、图标16px、文字13–14px，整块可点 | 手机保留`⌘ / Ctrl K`胶囊挤占文字。无键盘手机隐藏可见快捷键，支持外接键盘的监听仍可工作 |
 | 项目／账户上下文 | 搜索后gap12px；卡padding12px、圆角12px，标签11–12px、状态11px，选择行44px，缩略图24px、名称13–14px，辅助ID11px且完整可查 | 把业务切换器做成占半屏的大卡；只隐藏当前上下文或原值；Select被父容器裁切 |
 | 导航分组 | 第一组距上一块16px，组间16px；组标题11–12px、保留4×10px组色短竖线。项高至少44px、组内gap4–6px、圆角10–11px、左右12px；图标座24px、正文13–14px，箭头独立16px列 | 桌面各级margin与移动gap叠加产生大空洞；行高被flex压缩；图标／文字／箭头错位 |
 | 当前项与触摸态 | 真实当前路由用唯一蓝色渐变选中面；父菜单只显示展开状态，不伪装第二个当前页。触摸按压结束恢复正常，桌面hover样式限`@media(hover:hover) and (pointer:fine)` | 点过的非当前项长期浅蓝底／蓝字，像另一项也被选中；hover触发业务或子菜单 |
 | 底部帮助／账户 | 与菜单之间有12px呼吸空间；帮助44px；账户行44–52px、头像28px、两行文字，退出／菜单入口独立44px命中；底部padding至少12px并避安全区 | 帮助和账户层盖住最后一项；底部按钮贴圆角或浏览器工具栏；不明图标长条；触摸头像即退出 |
+
+<a id="clean-admin-mobile-close-button"></a>
+
+### 关闭按钮：透明无框，触摸不残留焦点圈
+
+仅约束移动导航内的关闭按钮及其包装层，不修改桌面按钮或其他弹窗。**44×44px是可点击区域，不是需要描边的方框。**默认使用透明底、`border:0`、`box-shadow:none`，图标取主题text-soft色，18px并在按钮内水平垂直居中。按钮圆角12px只服务于按压反馈；精细指针悬停或触摸按下可有轻panel-muted底色，松开／取消立即恢复，不保留蓝色边框、光晕或放大外框。
+
+检查真实按钮、父wrapper、库的focus／is-focus类、ring变量和::before／::after，移除该按钮作用域内的装饰描边、焦点阴影及叠加轮廓。普通`:focus`不画框，键盘`:focus-visible`仅保留一条2px、offset −2px的内收提示。抽屉打开时可能将焦点自动移到关闭按钮：触摸触发的程序化聚焦也不能套上键盘焦点圈；沿用已有模态／输入方式管理区分此次打开来源，必要时在当前按钮用局部状态标记抑制**触摸来源**的自动焦点外观，收到Tab等键盘导航后立即恢复可见反馈。不能用全局outline:none、强制blur、tabindex=-1或取消焦点进入来隐藏问题，键盘打开的自动焦点仍应清晰可见。
+
+验收浅深主题下的首次触摸打开、反复开关、自动聚焦稳定帧、按下／松开、拖出取消和触摸后改用键盘；普通与触摸状态都无描边／外圈，按钮尺寸不变。再测Tab／Shift+Tab、Enter／Space、Escape及关闭后焦点返回，键盘焦点有且只有一条内收提示。检查iOS Safari与Android Chrome时分别记录实测范围，不能只看按钮默认截图。
 
 ### 滚动与模态生命周期
 
@@ -102,7 +112,7 @@
 
 搜索打开命令面板时，采用已有组件的模态切换机制，只保留一个有效可交互模态；先关闭导航或按库的嵌套管理，不让body portal菜单落在inert背景。上下文选择与账户菜单按抽屉自身宿主和可见边界定位，选项与末项可滚到；不以z-index叠高代替正确宿主。抽屉浅深主题、过渡进入／退出和减弱动态均保留。
 
-以下只示范几何，映射到项目的模态宿主和真实DOM。`.mobile-nav-space`占满可见矩形，宿主已扣安全区时对应变量传`0px`。头、滚动区、可选页脚是面板的直接子元素。不要把这些样式赋给桌面侧栏或业务抽屉。
+以下示范几何与关闭按钮外观，映射到项目的模态宿主和真实DOM；焦点来源标记由已有焦点管理更新，CSS不负责判断输入方式。`.mobile-nav-space`占满可见矩形，宿主已扣安全区时对应变量传`0px`。头、滚动区、可选页脚是面板的直接子元素。不要把这些样式赋给桌面侧栏或业务抽屉。
 
 ```css
 .mobile-nav-space {
@@ -120,7 +130,20 @@
   gap:8px; padding:12px 16px; }
 .mobile-nav-brand { display:grid; grid-template-columns:32px minmax(0,1fr); align-items:center;
   gap:10px; min-inline-size:0; overflow-wrap:anywhere; }
-.mobile-nav-close { display:grid; place-items:center; inline-size:44px; block-size:44px; padding:0; }
+.mobile-nav-close { box-sizing:border-box; display:grid; place-items:center; inline-size:44px; block-size:44px;
+  padding:0; gap:0; border:0; border-radius:12px; background:transparent; color:var(--text-soft); box-shadow:none; }
+.mobile-nav-close > svg { display:block; inline-size:18px; block-size:18px; }
+.mobile-nav-close::before,.mobile-nav-close::after { content:none; }
+.mobile-nav-close:focus { outline:none; box-shadow:none; }
+.mobile-nav-close:focus-visible { outline:2px solid var(--accent-link); outline-offset:-2px; }
+/* 由已有焦点管理记录触摸/指针打开来源；开始键盘导航时清除此标记。 */
+.mobile-nav-close[data-focus-origin="pointer"]:focus-visible { outline:none; }
+@media(hover:hover) and (pointer:fine) { .mobile-nav-close:hover { background:var(--panel-muted); } }
+.mobile-nav-close:active { background:var(--panel-muted); }
+@media(forced-colors:active) {
+  .mobile-nav-close:focus-visible,.mobile-nav-close[data-focus-origin="pointer"]:focus-visible {
+    outline:2px solid Highlight; outline-offset:-2px; } /* 高对比优先保留系统可见焦点 */
+}
 .mobile-nav-scroll { min-block-size:0; overflow-y:auto; overscroll-behavior:contain; padding:0 12px 12px; }
 .mobile-nav-foot { padding:0 12px 12px; }
 .mobile-nav-panel[data-short] { display:block; overflow-y:auto; overscroll-behavior:contain; }
