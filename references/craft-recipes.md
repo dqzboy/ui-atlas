@@ -1,8 +1,8 @@
 # 产品质感技巧配方
 
-本组包含36份完整实现配方：001–033按序覆盖，另含Bento组件网格、清爽蓝白后台和iOS / macOS玻璃风格。按目标读取配方中的参数、实现提示词与验收条件；有既存参考图的条目按需看图，文字规则直接在目标项目验证。后台专用几何、浅深主题和安全流程优先，不因通用技巧重新设计。
+本组包含37份完整实现配方：001–034按序覆盖，另含Bento组件网格、清爽蓝白后台和iOS / macOS玻璃风格。按目标读取配方中的参数、实现提示词与验收条件；有既存参考图的条目按需看图，文字规则直接在目标项目验证。后台专用几何、浅深主题和安全流程优先，不因通用技巧重新设计。
 
-023包含安装／触摸／底栏／浏览器边缘细节；027补方向、体积、回弹和内容分层；028是布局偏移，029是文本溢出；030提供真实流缓冲和五种文字出现效果；031提供Agent五状态与十二种轨迹；032覆盖六项滚动细节；033整理复杂信息层级。六个新增条目采用文字配方，不增加下载媒体。其余配方沿用原有高清图和必要片段。
+023包含安装／触摸／底栏／浏览器边缘细节；027补方向、体积、回弹和内容分层；028是布局偏移，029是文本溢出；030提供真实流缓冲和五种文字出现效果；031提供Agent五状态与十二种轨迹；032覆盖六项滚动细节；033整理复杂信息层级；034提供分层波光、完整公式、六组色盘与五项调参。这些条目采用文字配方，不增加下载媒体。其余配方沿用原有高清图和必要片段。
 
 | 编号 | 技巧 | 检索 ID | 完整配方 | 效果参考 |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@
 | 031 | AI Agent的五种状态加载动画 | `loading-errors/agent-loaders` | [配方（完整提示词）](recipes/agent-loaders.md) | 文字规则，以实际运行验收 |
 | 032 | 滚动条的六个设计细节 | `interface-details/scrollbars` | [配方（完整提示词）](recipes/scrollbars.md) | 文字规则，以实际运行验收 |
 | 033 | 复杂内容的四个布局技巧 | `interface-details/crowded-layouts` | [配方（完整提示词）](recipes/crowded-layouts.md) | 文字规则，以实际运行验收 |
+| 034 | 分层波光卡片 | `cards-tables/layered-card-light` | [配方（完整公式与提示词）](recipes/layered-card-light.md) | 文字规则，以实际运行验收 |
 | — | Bento 组件网格与独立动效 | `design-composition/bento-motion-grid` | [配方与模板](recipes/bento-motion-grid.md) | [完整网格](design-composition.md#bento-motion-grid) |
 | — | 清爽蓝白后台、登录与组件动效 | `enterprise-workbenches/clean-admin` | [配方与设计规范](recipes/clean-admin.md) | [页面与组件状态](enterprise-workbenches.md#clean-admin) |
 | — | iOS / macOS 玻璃拟态风格 | `glass-materials/ios-macos-glass` | [配方与风格规范](recipes/ios-macos-glass.md) | [浅深主题](glass-materials.md#ios-macos-glass) |

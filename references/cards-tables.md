@@ -23,6 +23,7 @@
 - [像书一样翻开的卡片](#book-open-card)
 - [3D 镭射卡片与六种材质](#holographic-card)
 - [景深环形卡片与流体渐变](#depth-card-ring)
+- [分层波光卡片](#layered-card-light)
 
 <a id="carousel"></a>
 ## 轮播 / Carousel
@@ -322,3 +323,14 @@
 
 ![景深环形卡片与流体渐变：原尺寸独立参考](../assets/details/cards-tables/card-ring-inside.webp)
 <!-- /ui-atlas:details -->
+
+<a id="layered-card-light"></a>
+## 分层波光卡片 / Layered Card Light
+
+- 标识：`cards-tables/layered-card-light`；类型：文字实现规则。
+- 效果要点：034：五层卡内波光、有序像素与卡外点阵共享时钟但各有节奏，少量重点卡在指针进入时渐亮，文字和控件保持清楚。
+- 实现关注：完整soft-min深度、双色交界、高光、双彗星、白sheen、Bayer8阈值、四种外点公式和六组色盘；统一逻辑坐标、内容guard与真实圆角，DPR预算不超过2，熄灭停绘。
+- 验证重点：循环与改速不跳、无对角X或角度接缝，五项Slider实时及Reset正确；浅深主题、控件操作、减少动态、无WebGL与上下文恢复保持可用。目标手机帧率单独实测。
+- 指令例句：读取034配方，用已选色盘为1–2张重点卡实施分层波光，保留真实内容和输入；不将普通光晕、Spotlight或彩色阴影当作分层内光。
+- [034完整配方与实现提示词](recipes/layered-card-light.md)。后台未明确选用时保持既有风格，不自动点亮所有KPI。
+- 媒体取舍：文字配方，包含提供的完整提示词和公式；不新增图片或GIF，以目标项目动态渲染验收。

@@ -11,6 +11,8 @@
 | 03 全息 / Holographic Card | 选 Prism、Rainbow、Pearl、Sparkle、Chrome 或 Etched，为一张重点卡叠加镭射、跟手高光与局部亮边；画作视差、微晃、带厚度翻面按所选范围启用。 | 直接采用 [018 完整配方与六种材质图](recipes/holographic-card.md)，保留原内容与操作，高光不能扫白正文。 |
 | 04 拉丝金属 / Brushed Metal | 用同向细纹、金属明暗和克制边缘高光形成实体感，文字继续使用清晰的真实内容。 | [金属效果](glass-materials.md#brushed-metal)；压印不用于低对比的关键操作。 |
 
+需要五层内光、双色交界、双彗星及随光强成片的点阵时读[034分层波光卡片](recipes/layered-card-light.md)，它不等同于下表单独的Spotlight、外部Glow或Border Beam。
+
 ## 边框、光与交互
 
 | 技巧 | 实现提示词 | 参考与核对 |
