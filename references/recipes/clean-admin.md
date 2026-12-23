@@ -81,6 +81,10 @@ references/admin-motion.md，再读references/admin-pages.md里本次页面的�
 背景。弹窗主题、焦点、Esc、关闭后返回入口和窄屏布局逐项验证。
 页内有设置菜单、资料子导航或分段筛选时读取admin-navigation.md，不能只给
 主侧栏配色；记录范围和状态分段使用本套完整外观与行为，不沿用库默认Tab。
+分段共享滑块必须执行admin-navigation的clean-admin-selection-sync：滑块移动前后
+不能让目标文字、图标或计数提前变白；无动画同帧切换，保留动画则用与indicator
+同几何范围的前景裁切。禁止color/transition:all、setTimeout补色和aria状态直接
+驱动提前白字；逐帧检查80/160ms、快速反向与减弱动态。
 配置目录/子导航按admin-navigation防挤压合同：桌面保留合理列宽，菜单占满列宽，
 同时检查内部文字列；普通短名称与“参数”等说明不能逐字竖排。窄容器改为上方
 导航，不压缩成细栏，不靠缩字/裁切掩盖。更多工具/保存/发布等普通按钮按

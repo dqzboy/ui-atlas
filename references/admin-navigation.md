@@ -105,7 +105,7 @@
 | 外轨道 | inline Grid等宽N列、padding4、1px workspace-blue-line边、圆角11、min-height38、背景accent 7%混panel |
 | 单项 | min-height28、左右padding12、gap6、无边无单独背景、圆角7、11px／500、未选accent-link；手机左右8 |
 | 共享滑块 | 仅一个、left/top/bottom4、宽(轨道padding box−8)/N、圆角7、1px #2675ef边、180deg #3484ff→#1764e7；外影0 2 6 rgba(31,101,225,.2)、内白20%高光 |
-| 选中 | 标签、图标与计数白色，hover／按下／focus-visible仍白；滑块以自身宽度translateX(index×100%)，280ms cubic-bezier(.2,.75,.25,1)，文字160ms ease |
+| 选中 | 标签、图标与计数白色，hover／按下／focus-visible仍白；滑块以自身宽度translateX(index×100%)，280ms cubic-bezier(.2,.75,.25,1)。文字不能单独做160ms颜色过渡；按[切换同步合同](#clean-admin-selection-sync)让白色前景与滑块覆盖范围同步 |
 | 聚焦 | 当前选项2px accent outline、offset2；每组只有一项tabindex0，焦点与选中视觉是两个状态 |
 | 计数 | 可选10px、padding1 4、圆角4；默认text6%混透明，选中白字／白18%底；未知不显示，0保留 |
 | 不可用 | 该选项disabled、禁选、跳过键盘循环、.5透明度；整组不可用时没有假选中且显示原因 |
@@ -114,6 +114,20 @@
 桌面筛选组在工具栏内与38px搜索、主次操作垂直居中、gap12–16。不同组可独立占一行；窄屏先让工具栏换行，单组仍放不下时在自己的横向滚动容器中滚动，不让radio在两行间换位而滑块仍按单行计算。不改变相邻搜索框高度，不能给每个选项都加独立蓝边或把默认项做成白底Tab。
 
 选中样式以蓝色渐变底、白色标签为准，浅色与深色主题一致。指针移入当前项、按下和键盘聚焦都不能把文字变蓝；未选项才应用蓝色文字的hover规则。不要给整组直接套普通文字按钮的hover变蓝样式。接入组件库时同时检查内部label、图标与计数的实际computed color，移除冲突的子元素颜色或在该组件作用域中覆盖，让标签和图标继承当前项颜色；保留focus-visible焦点环。不能只把选中规则放在hover后面：还要检查选择器优先级、样式层和库的状态类，避免高优先级hover再次盖住白字。
+
+<a id="clean-admin-selection-sync"></a>
+
+### 切换同步合同：滑块没到，文字不能先变白
+
+这是视觉时序要求。共享蓝色滑块从旧选项移动到新选项时，不能先更新新按钮的白色文字／图标，再等待滑块到达；也不能先清掉旧项颜色，再补回未选色。任何“蓝块仍在左侧、右侧文字已白”的中间帧都判定失败。
+
+1. `value`、`aria-checked`、筛选结果和roving tabindex在一次状态提交中更新，不能用定时器分两帧修改。禁止对标签／图标使用`transition:color`、`transition:all`、opacity补间或先加`.active`再等滑块动画；禁止用`setTimeout`、下一帧或`transitionend`延迟补白字。
+2. **无滑块动画时**，背景、文字、图标、计数在同一提交中直接切换，`transition:none`；这是减弱动态和不支持同步裁切时的安全回退。
+3. **保留滑块动画时**，文字必须与滑块的可见覆盖范围绑定，而不是与目标索引瞬间绑定。推荐同一标签的双层文本：底层始终是未选蓝字，顶层白字使用共享indicator的几何范围做`clip-path`／mask；滑块和白字裁切使用同一`--segment-index`、同一280ms曲线、同一方向及RTL镜像。图标和计数也必须同步，不能只处理文字。
+4. 不能用整项白色背景、整组opacity、filter、闪烁或透明文字遮盖错位。滑块在中间位置时，旧项和新项都保持可读，白色覆盖边缘不能露出半截字形或白缝。组件库无法安全实现双层裁切时，直接采用无动画同步切换。
+5. 快速点击、左右反向、方向键和异步筛选失败时，取消旧动画与旧回调，从当前可见位置反向或回到当前值；不能让上一项白字晚到或覆盖新状态。`prefers-reduced-motion`直接采用无动画切换。
+
+逐帧验收起始帧、约80／160ms中间帧和结束帧，同时记录indicator的实际left／transform、按钮computed color、图标／计数颜色、`aria-checked`与真实筛选值。不能出现“滑块还在旧项，目标文字已白”或“滑块已到目标，文字仍残留旧色”。只检查动画结束截图、只看aria属性或只看蓝块存在都不算通过。
 
 **选中底色不能因hover消失：**轨道背景在底层，共享indicator为z-index:0，透明按钮及文字为z-index:1；indicator不使用负层级。按钮的default／hover／active／focus-visible都保持透明，不继承普通次按钮、文字按钮或组件库的白色／浅灰hover底，不用整项opacity、filter或遮罩把蓝底洗淡。库的::before／::after若提供额外hover覆层，在该分段组件内移除或改为不遮挡滑块的反馈；不要全局删除按钮伪元素。只有indicator绘制蓝色选中底，切换中及终态都保持可见。选中项移入后出现“浅底白字”、移出又恢复蓝底属于错误，不能以文字仍为白色判定通过。复制到组件库时检查实际绘制与层叠优先级，修正冲突规则，不用全局!important补丁。
 
@@ -143,7 +157,7 @@
 .admin-segmented > button { position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:6px;
   min-inline-size:0; min-block-size:28px; padding:0 12px; border:0; border-radius:7px;
   background:transparent; color:var(--accent-link); white-space:nowrap; font:500 11px var(--sans);
-  transition:color 160ms ease; }
+  transition:none; }
 .admin-segmented > button:is(:hover,:active,:focus-visible) { background:transparent; }
 @media(hover:hover) and (pointer:fine) { .admin-segmented > button[aria-checked="false"]:hover:not(:disabled) { color:var(--accent-strong); } }
 .admin-segmented > button[aria-checked="true"],

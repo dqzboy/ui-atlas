@@ -309,6 +309,7 @@ fixed侧栏不占Grid轨道，所以工作区必须显式放第二列；窄屏�
 | 菜单图标辨识 | 不同功能／目标的菜单有可区分轮廓或服务标记，展开／收起／移动抽屉使用同一稳定映射 | 按[图标辨识规范](admin-components.md#clean-admin-sidebar-icon-identity)排除整组同一钥匙／上传箭头；颜色与Tooltip不替代图形区分，浅深／选中态仍可辨，图标盒、线宽及居中一致 |
 | 当前菜单表面质感 | 指定蓝色渐变＋1px蓝边＋顶部1px白25%内高光＋底部1px／模糊2px深蓝20%短阴影，共用一套选中样式 | 按[选中材质合同](admin-components.md#clean-admin-sidebar-selected-surface)核对computed渐变／边框／两层box-shadow和标签字重；不能仅同色、丢高光或换成0 5px 12px宽蓝影，展开／收起／移动／浅深／hover均检查 |
 | 按钮与菜单文字质感 | 菜单桌面12px／550／18px行高、移动14px／550／21px；普通操作12px／500、移动14px／500；状态不另加粗 | 按[控件排版合同](admin-components.md#clean-admin-control-typography)查真实中英文字体、内部b／strong、行高和字距；不能默认700、白字描边或缩放变细；选中与未选字宽／基线稳定，触区增大不等于字号翻倍 |
+| 选中切换视觉同步 | 共享滑块移动时，文字／图标／计数不能先变白；无动画时同帧切换，有动画时前景与indicator同几何裁切 | 按[切换同步合同](admin-navigation.md#clean-admin-selection-sync)逐帧核对80／160ms、快速反向、键盘和异步失败；禁止color过渡、setTimeout补色、aria状态直接驱动提前白字；减弱动态直接同步 |
 | 输入焦点与面板间距 | 输入聚焦只改原1px边框颜色，不加粗或新增轮廓；独立卡片横向和上下均留20／紧凑16px，手机14／12px | 排除内外套框、双焦点环、负margin和相邻圆角贴边；说明卡与下方表格也须留间距，实测外框边缘，不以内部padding代替，不只加上边距；保留可见键盘焦点 |
 | 业务卡内距与提示条 | 桌面基础内距20px、紧凑／窄屏16px；末条到提示条12–16px；整块色面与正文齐边 | 按[卡内边距规范](admin-components.md#clean-admin-card-insets)分段测量，检查色面外缘与内边框间的实际距离，长文案和等高列表需实测 |
 | 侧栏状态记忆 | 手动收起／展开持久保存，刷新／强刷／直接进入后台路由保持原状态，首屏即应用 | 按[状态记忆合同](admin-components.md#clean-admin-sidebar-persistence)核对首帧宽度与aria-expanded；移动抽屉独立，不覆盖桌面偏好；检查false／无效值与存储异常 |
