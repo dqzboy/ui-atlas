@@ -94,3 +94,13 @@
 
 ![极简图标侧栏：原尺寸独立参考](https://raw.githubusercontent.com/dqzboy/ui-atlas/4d61e1224c50685c02acae3ae67ebe9c217fa3b9/assets/details/dashboard-navigation/compact-icon-rail.png)
 <!-- /ui-atlas:details -->
+
+<a id="sidebar-layers"></a>
+## 三种侧栏层级与连续折叠 / Sidebar Layers / Floating / Divided / Inset
+
+- 标识：`dashboard-navigation/sidebar-layers`；类型：文字实现规则。
+- 效果要点：036：按画布、密集页与并排工作选择悬浮、分隔或内嵌侧栏；共享壳层折叠、第二面板、偏好记忆与手机模式，后台专用参数优先。
+- 实现提示词：读取 references/recipes/sidebar-layers.md，诊断真实壳层与页面类型，按已选结构、折叠结果和修复范围调整共享布局；保留导航、图标、路由与设计系统，区分用户偏好和自动折叠，核对第二面板、手机、焦点、RTL与减少动态。
+- 验证重点：保持现有业务与专用设计系统，逐项核对中间帧、快速反向、窄屏、浅深主题、键盘与减少动态；记录真实项目的验收和未验证范围。
+- [036完整配方与提示词](recipes/sidebar-layers.md)。
+- 媒体取舍：文字配方，不新增图片或GIF，不修改已有参考素材。

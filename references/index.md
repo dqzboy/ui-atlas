@@ -1,6 +1,6 @@
 # UI 参考索引
 
-共 **213 条参考、18 个分类**：180 组组件／状态／设计规则静态参考（缓动、消息气泡、冲击波、卡片删除、连续转场、消息反馈选型、等待状态、镭射卡片、卡片滚动、选择控件选型、景深卡片环、空状态选型、点阵生图入场、悬停延时、浮层边界与 Bento 展示条目另附完整配方）、14 组精选页面／风格图集，9 组文字实现规则（含移动体验、精致入场、布局稳定、文本溢出、流式文字、Agent状态、滚动条、复杂布局与分层波光），以及 10 组独立配方条目；共提供 37 份完整实现配方。相同效果只保留代表图，必要状态和不同页面才使用多图。
+共 **215 条参考、18 个分类**：180 组组件／状态／设计规则静态参考（缓动、消息气泡、冲击波、卡片删除、连续转场、消息反馈选型、等待状态、镭射卡片、卡片滚动、选择控件选型、景深卡片环、空状态选型、点阵生图入场、悬停延时、浮层边界与 Bento 展示条目另附完整配方）、14 组精选页面／风格图集，11 组文字实现规则（含移动体验、精致入场、布局稳定、文本溢出、流式文字、Agent状态、滚动条、复杂布局、分层波光、数字动效与侧栏层级），以及 10 组独立配方条目；共提供 39 份完整实现配方。相同效果只保留代表图，必要状态和不同页面才使用多图。
 
 新建后台未指定风格时默认采用清爽蓝白后台，完整后台与登录规范见 [清爽蓝白后台配方](recipes/clean-admin.md)，包括布局、主题、组件和动画规则。
 
@@ -17,11 +17,11 @@
 | 背景特效 | 13 | [backgrounds.md](backgrounds.md) |
 | 卡片与表格 | 18 | [cards-tables.md](cards-tables.md) |
 | 表单 | 14 | [forms.md](forms.md) |
-| 常见动效 | 31 | [motion.md](motion.md) |
+| 常见动效 | 32 | [motion.md](motion.md) |
 | 按钮、状态与选项 | 43 | [buttons-controls.md](buttons-controls.md) |
 | Web 微交互 | 10 | [web-interactions.md](web-interactions.md) |
 | 移动端交互 | 2 | [mobile-interactions.md](mobile-interactions.md) |
-| Dashboard 与后台导航 | 4 | [dashboard-navigation.md](dashboard-navigation.md) |
+| Dashboard 与后台导航 | 5 | [dashboard-navigation.md](dashboard-navigation.md) |
 | 玻璃材质与背景 | 4 | [glass-materials.md](glass-materials.md) |
 | 界面排版与细节 | 9 | [interface-details.md](interface-details.md) |
 | 企业工作台与业务后台 | 5 | [enterprise-workbenches.md](enterprise-workbenches.md) |
@@ -42,6 +42,8 @@ python3 scripts/find_reference.py "卡片删除"
 python3 scripts/find_reference.py "布局偏移"
 python3 scripts/find_reference.py "文本溢出"
 python3 scripts/find_reference.py "033"
+python3 scripts/find_reference.py "数字动效"
+python3 scripts/find_reference.py "侧栏层级"
 python3 scripts/find_reference.py "Agent状态"
 python3 scripts/fetch_media.py text-effects/text-mask
 python3 scripts/fetch_media.py loading-errors/loading-button --media images
@@ -50,4 +52,4 @@ python3 scripts/fetch_media.py loading-errors/loading-button --media images
 - 布局稳定性与文本溢出等文字规则直接读取配方，无需下载媒体。
 - 组件与文字特效的原片截图随包提供，其他页面图片按需下载并校验 SHA-256，重复使用读取缓存。
 - 静态图显示构图与状态；触发、路径、速度、焦点、请求和响应式行为在真实项目中验证。5 份配方另有精选连续片段。
-- [37 份质感配方](craft-recipes.md) · [机器索引](catalog.json) · [图片清晰度](media-quality.md) · [技能说明](../SKILL.md)
+- [39 份质感配方](craft-recipes.md) · [机器索引](catalog.json) · [图片清晰度](media-quality.md) · [技能说明](../SKILL.md)
