@@ -8,6 +8,8 @@
 
 同一职责在全项目只使用一套外观与状态规则。先建立目标项目里的PageHeader、Panel、Button、IconButton、SearchField、FormField、Segmented、StatusBadge、SummaryCard、ResourceCard、DataTable等共享实现或封装，再用数据组合页面。名字可跟随目标仓库，视觉职责不能随页面散开。不要只给组件库设置primary颜色便认为其余尺寸、浮层和状态已自动匹配。
 
+涉及搜索、表格查询、拖拽、文件上传、日期区间、OTP或媒体图库时，按[共享交互能力](admin-interaction-quality.md#clean-admin-interaction-capabilities)落实实际行为；保存、断网、错误隔离、校验、撤销、会话和头像降级按[真实状态与恢复](admin-interaction-quality.md#clean-admin-state-feedback)处理。外观仍以本文件为准，能力只在业务需要时启用，不能以演示进度或前端布尔值代替真实结果。
+
 **控件通用提示词：**
 
 ```text
@@ -882,6 +884,8 @@ overflow仅裁切有意越界的装饰，不用于掩盖文本；长标题允许
 图表背景透明；主要系列蓝，辅助青／薄荷／橙／紫等与真实legend一致；网格line-soft、虚线约5，轴文字10–12；标题14，图例10–12，小点8，坐标保持同口径。避免图表自带大toolbar、厚阴影、深灰默认绘图区与全蓝坐标轴。长标签可合理截断并提供完整值，不把所有类别缩成不可识别前缀。
 
 环形图与进度环分开：生命周期环显示真实分项分布，中心29–30数值与12说明；细进度环r51、线6、圆端，value/total为真实比例。线性进度高5、圆角999、浅蓝轨道、accent填充。零总量用“暂无数据”，不能用100%让卡片显得完成。
+
+<a id="clean-admin-data-table"></a>
 
 ## 表格、工具栏与分页
 

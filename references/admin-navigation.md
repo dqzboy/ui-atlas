@@ -135,6 +135,9 @@
 <div class="admin-segment-scroll">
   <div class="admin-segmented" role="radiogroup" aria-label="记录范围" style="--segment-count:3;--segment-index:0">
     <span class="admin-segmented__indicator" aria-hidden="true"></span>
+    <span class="admin-segmented__ink" aria-hidden="true">
+      <span>日常记录</span><span>已归档</span><span>全部记录</span>
+    </span>
     <button type="button" role="radio" aria-checked="true" tabindex="0" value="daily">日常记录</button>
     <button type="button" role="radio" aria-checked="false" tabindex="-1" value="archived">已归档</button>
     <button type="button" role="radio" aria-checked="false" tabindex="-1" value="all">全部记录</button>
@@ -145,7 +148,7 @@
 ```css
 .admin-segment-scroll { max-inline-size:100%; min-inline-size:0; overflow-x:auto; padding:4px; }
 .admin-segmented { position:relative; isolation:isolate; display:inline-grid;
-  grid-template-columns:repeat(var(--segment-count),minmax(0,1fr)); inline-size:max-content;
+  grid-template-columns:repeat(var(--segment-count),1fr); inline-size:max-content;
   min-block-size:38px; padding:4px; border:1px solid var(--workspace-blue-line); border-radius:11px;
   background:color-mix(in srgb,var(--accent) 7%,var(--panel)); }
 .admin-segmented__indicator { position:absolute; z-index:0; left:4px; top:4px; bottom:4px;
@@ -153,7 +156,7 @@
   transform:translateX(calc(var(--segment-index) * 100%)); border:1px solid #2675ef; border-radius:7px;
   background:linear-gradient(180deg,#3484ff,#1764e7);
   box-shadow:0 2px 6px rgb(31 101 225 / .2),inset 0 1px 0 rgb(255 255 255 / .2);
-  transition:transform 280ms cubic-bezier(.2,.75,.25,1); pointer-events:none; }
+  transition:none; pointer-events:none; }
 .admin-segmented > button { position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:6px;
   min-inline-size:0; min-block-size:28px; padding:0 12px; border:0; border-radius:7px;
   background:transparent; color:var(--accent-link); white-space:nowrap; font:500 11px var(--sans);
@@ -170,8 +173,37 @@
 @media(max-width:960px) {
   .admin-segmented > button { min-inline-size:44px; min-block-size:44px; padding-inline:8px; font-size:13px; }
 }
-@media(prefers-reduced-motion:reduce) { .admin-segmented__indicator,.admin-segmented > button { transition:none; } }
+.admin-segmented__ink { display:none; }
+@supports selector(:has(> span)) and (clip-path:inset(0 round 7px)) {
+  @media(prefers-reduced-motion:no-preference) {
+    .admin-segmented:has(> .admin-segmented__ink):has(> [aria-checked="true"]) {
+      --slide:280ms cubic-bezier(.2,.75,.25,1);
+      --cell:calc(100% / var(--segment-count));
+      --start:calc(var(--cell) * var(--segment-index));
+    }
+    .admin-segmented:has(> .admin-segmented__ink) > .admin-segmented__indicator {
+      transition:transform var(--slide,0s);
+    }
+    .admin-segmented:has(> [aria-checked="true"]) > .admin-segmented__ink {
+      position:absolute; inset:4px; z-index:2; display:grid; pointer-events:none; user-select:none;
+      grid-template-columns:repeat(var(--segment-count),minmax(0,1fr));
+      clip-path:inset(0 calc(100% - var(--start) - var(--cell)) 0 var(--start) round 7px);
+      transition:clip-path var(--slide); color:#fff;
+    }
+    .admin-segmented__ink > span { display:flex; align-items:center; justify-content:center;
+      gap:6px; white-space:nowrap; font:500 11px var(--sans); }
+    .admin-segmented__ink small { color:#fff; background:rgb(255 255 255 / .18); }
+    .admin-segmented:has(> .admin-segmented__ink) > button[aria-checked="true"]:is(:hover,:active,:focus-visible),
+    .admin-segmented:has(> .admin-segmented__ink) > button[aria-checked="true"] { color:var(--accent-link); }
+    .admin-segmented:has(> .admin-segmented__ink) > button[aria-checked="true"] small {
+      color:inherit; background:color-mix(in srgb,var(--text) 6%,transparent);
+    }
+  }
+  @media(max-width:960px) { .admin-segmented__ink > span { font-size:13px; } }
+}
 ```
+
+示例使用等宽LTR选项。白色层与真实按钮必须由同一数组同时渲染，包含相同文案、图标与计数，禁止复制交互节点或ID。白色层不接受指针、焦点及读屏，按钮层保留蓝字，实测时同时检查两层的文字位置和当前裁切范围。若项目不能保持两层像素对齐，移除整个 `__ink` 节点以启用无动画回退。RTL同时镜像位移与裁切左右边界。
 
 在目标组件内绑定唯一value：click即时更新筛选值、aria-checked、roving tabindex与segment-index，再触发真实筛选；不能只移动蓝块。左右键循环跳过disabled，Home／End选首尾可用项，移动后焦点同步；从Tab进入当前项，再次Tab离开整组。初始值失效时选第一个有效项并同步实际model，不能只画首项蓝块；无可用项时隐藏indicator。options变动重新计算N和index，不复用旧索引。
 

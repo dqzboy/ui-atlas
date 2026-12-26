@@ -8,6 +8,8 @@
 
 状态动画由实际交互或请求驱动；等待完成不依赖动效结束。鼠标离开、快速切换、Escape、路由离开和卸载都须清理对应任务。循环只在busy时运行；静态会话骨架没有shimmer、logo飞入或假的加载进度。减弱动态见末尾规则。
 
+先按[操作与画面对照](admin-interaction-quality.md#clean-admin-effect-sequences)确定哪些元素固定、哪些移动以及由谁裁切。需要卡片摘要与详情连续展开、分组勾选后补位、活动热力图详情条时，按[连续卡片](admin-interaction-quality.md#clean-admin-card-continuity)、[清单重排](admin-interaction-quality.md#clean-admin-checklist-reflow)和[热力图交互](admin-interaction-quality.md#clean-admin-activity-heatmap)实现；稳定数据身份、自然高度、焦点与快速反向优先。保存／上传／恢复的视觉反馈按[真实状态](admin-interaction-quality.md#clean-admin-state-feedback)触发，不以动画播放完作为业务成功，不让展示型堆叠和镜头动画替换默认后台布局。
+
 顶部栏完整结构及图标见 [顶部栏规范](admin-topbar.md)。刷新图标普通hover转35deg／450ms cubic-bezier(.4,0,.2,1)，busy时按下表旋转与波纹；减少动态同时取消hover旋转及busy循环，不能只关transition却留下更高优先级的busy animation。搜索、主题与账户弹层沿用目标项目可靠组件，不额外叠一层入场。
 
 通用入场调校可参考[027精致入场](recipes/elastic-entrances.md)，但本文件已有参数与移动导航不透明面板／遮罩规则优先，不额外叠回弹、背景缩放或全层淡入。
@@ -36,7 +38,7 @@
 | 侧栏项 | hover浅蓝，选中蓝色渐变，标签／图标／计数与背景同步换色 | hover背景120ms ease、阴影160ms；选中前景不补间 | active由当前路由驱动；按组件规范防闪动，不给菜单文字叠加淡入淡出或重挂载 |
 | 侧栏折叠／手机导航 | 桌面64px窄栏与完整栏互换；手机从左进入 | width／transform260ms spring | 桌面由侧栏内部按钮控制88px／256px壳层且保留原时序；移动按[遮罩分层与连续开关](admin-mobile.md#clean-admin-mobile-scrim)执行：不透明面板transform与独立遮罩opacity同步260ms，退出完成才撤模态 |
 | 打开的页面页签 | 标记移动到当前页签的位置并匹配宽度 | transform／width300ms spring，文字160ms | ResizeObserver与rAF测量；不滚动整个文档、不夺焦点 |
-| 分段选择 | 同一蓝色背景滑到选中项、白字切换 | transform280ms spring；文字160ms | radiogroup、单一Tab入口、方向键／Home／End；默认值需有效 |
+| 分段选择 | 同一蓝色背景滑到选中项、白字切换 | transform280ms spring，白色前景与滑块同范围裁切 | radiogroup、单一Tab入口、方向键／Home／End；默认值需有效 |
 | 数字滚动 | 旧数字向上85%淡出，新数字从下85%进入 | 每段180ms spring，opacity180ms ease | 按位Transition out-in；从右侧稳定key，分隔符不占等宽数位 |
 | 状态徽标 | 同一位置图标缩小旋出、下一个放大归位；文案同步 | 图标／opacity每段140ms ease | out-in；scale(.5)、进-40deg／退40deg；loading图标900ms linear转圈 |
 | 大KPI | hover上移3px并增加阴影 | transform／shadow180ms ease | 入场动画结束须释放transform，或用外层做入场 |
@@ -166,7 +168,7 @@
 
 分段筛选的完整结构、默认／选中／hover／focus／disabled、计数、窄屏与键盘实现见 [菜单与筛选规范](admin-navigation.md#clean-admin-segmented)。不能仅执行下面的动画摘要而沿用另一套按钮外观。
 
-分段选择用一个共享indicator，不在各项分别淡入蓝底。容器padding4px、圆角11px、桌面高38px起、移动高54px起；内部indicator从left4px、top/bottom4px开始，宽`(100%−8px)/N`，圆角7px，蓝色渐变`#3484ff → #1764e7`。以自身宽度为基准`translateX(index×100%)`，280ms spring移动；indicator不接收指针。
+分段选择用一个共享indicator，不在各项分别淡入蓝底。容器padding4px、圆角11px、桌面高38px起、移动高54px起；内部indicator从left4px、top/bottom4px开始，宽`(100%−8px)/N`，圆角7px，蓝色渐变`#3484ff → #1764e7`。以自身宽度为基准`translateX(index×100%)`，280ms spring移动；indicator不接收指针。执行[切换同步合同](admin-navigation.md#clean-admin-selection-sync)，只有被蓝面覆盖的部分显示白色前景。无法同步裁切时同帧切换整组，禁止保留移动蓝块却让目标文字提前变白。
 
 数据只有一个modelValue；左右键循环，Home/End首尾；只有当前选项tabindex0，其他−1。如果初始值不在options中，使用第一个有效值或显式空选项，同时保证视觉与aria-checked一致；不要让画出的第一段选中但全组都不可Tab进入。`role=radio`必须在radiogroup中，selected值与chip计数同步。
 
