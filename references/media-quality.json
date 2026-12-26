@@ -1788,7 +1788,7 @@
     },
     "enterprise-workbenches/clean-admin": {
       "source": "在项目外的本地演示环境复用后台样式与通用组件，以虚构品牌、账号和业务数据重新渲染；1920×1080 CSS视口、2倍设备像素密度截图，局部按原设备像素裁取，WebP无损编码。 交互参考为自包含HTML的实际浏览器渲染录制，1203×474原尺寸WebP；关键状态按原像素拼接，不放大、不锐化。",
-      "limitation": "页面图用于布局和材质；交互动图仅记录报告卡、清单和热力图的本地实现，以半速展示。静态对照图从上至下为起点、中间和终点。31项HTML示例中的上传、断网、权限、校验和续期均为明确标注的本地演示，不证明真实服务、原片逐帧一致或真机触摸通过。目标项目仍须按规范验证。",
+      "limitation": "页面图用于布局和材质；交互动图仅记录报告卡、清单和热力图的本地实现，以半速展示。静态对照图从上至下为起点、中间和终点。34项HTML示例中的上传、断网、权限、校验和续期均为明确标注的本地演示，不证明真实服务、原片逐帧一致或真机触摸通过。目标项目仍须按规范验证。",
       "poster": "assets/details/enterprise-workbenches/clean-admin-overview.webp",
       "images": [
         "assets/details/enterprise-workbenches/clean-admin-login.webp",

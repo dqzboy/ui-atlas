@@ -23,7 +23,7 @@ description: 使用内置 UI 参考库，为网页或应用选择、实现、纠
 
 先读取 [后台完整配方](references/recipes/clean-admin.md) 和 [基础设计与视觉核对](references/admin-design.md)，再读取 [组件与按钮状态](references/admin-components.md)、[逐页实现提示词](references/admin-pages.md) 的相关章节及 [动效规范](references/admin-motion.md)，打开对应高清图后实现。默认落实浅蓝工作区、白色圆角侧栏和顶栏、蓝色渐变主按钮、四色摘要卡，以及配套按钮与组件动效；用户需要登录时沿用同套登录样式，并按逐页规范统一使用滑动拼图验证弹窗，保留既有认证与MFA／SSO契约。不要只套背景色或把动效留作后续建议。
 
-默认后台涉及搜索、选择、数据联动、上传、保存与恢复、卡片切换、分组清单或活动热力图时，执行[动作分解](references/admin-interaction-quality.md#clean-admin-effect-sequences)及同页对应组件要求。保留真实状态，按[动效逐帧验收](references/admin-interaction-quality.md#clean-admin-interaction-review)检查实际过渡、半程反向及触摸操作。涉及这些交互时打开[31项可操作参考](references/templates/clean-admin/index.html)，并按同页动图与关键状态核对路径和中间帧。演示中的本地状态不能替代真实接口。仅有静态终态不能判定动效完成。
+默认后台涉及搜索、选择、数据联动、上传、保存与恢复、卡片切换、分组清单或活动热力图时，执行[动作分解](references/admin-interaction-quality.md#clean-admin-effect-sequences)及同页对应组件要求。保留真实状态，按[动效逐帧验收](references/admin-interaction-quality.md#clean-admin-interaction-review)检查实际过渡、半程反向及触摸操作。涉及这些交互时打开[34项可操作参考](references/templates/clean-admin/index.html)，并按同页动图与关键状态核对路径和中间帧。演示中的本地状态不能替代真实接口。新增紧凑环形仪表、专用月度台历或AI等待动效时按[数据动效专项](references/admin-data-motion.md)查重与实施，普通KPI、日期筛选及静态骨架保持原合同。仅有静态终态不能判定动效完成。
 
 创建后台壳层时必读 [完整顶部栏](references/admin-topbar.md)：桌面从紧凑面包屑开始，再组合搜索与快捷键胶囊、数据状态徽标、主题、刷新、头像用户名；桌面折叠控制放侧栏内部，≤960px顶部才显示打开导航抽屉的按钮；使用准确图标、尺寸和实际动作，不能简化成一条白底加文字账号。状态和品牌内容按业务替换，视觉结构沿用参考。
 

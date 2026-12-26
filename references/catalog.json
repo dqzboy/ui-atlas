@@ -5263,7 +5263,7 @@
       "kind": "pattern",
       "media_type": "gallery",
       "evidence": "static-reference",
-      "media_reason": "11张独立高清页面／状态图，另附本地实现录制的三栏动画WebP与起点／中间／终点对照图；31项可操作参考按需打开，不引入前端工程或依赖。静态图与动图均不能证明目标项目业务集成。",
+      "media_reason": "11张独立高清页面／状态图，另附本地实现录制的三栏动画WebP与起点／中间／终点对照图；34项可操作参考按需打开，不引入前端工程或依赖。静态图与动图均不能证明目标项目业务集成。",
       "images": [
         "assets/details/enterprise-workbenches/clean-admin-login.webp",
         "assets/details/enterprise-workbenches/clean-admin-login-puzzle.webp",
