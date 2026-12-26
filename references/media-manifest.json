@@ -1823,6 +1823,16 @@
       "bundled": true,
       "width": 2320,
       "height": 1520
+    },
+    "assets/details/enterprise-workbenches/clean-admin-interactions.webp": {
+      "bytes": 250314,
+      "sha256": "148cff0b39bfc71cfd2bd266ed5ea69a644f60b7a7847a48e357ece8b50a3cd6",
+      "bundled": true
+    },
+    "assets/details/enterprise-workbenches/clean-admin-interaction-states.webp": {
+      "bytes": 86152,
+      "sha256": "9d1c320b1fba0b2ba0131001faa1c40c928412ced26a0ea283386c5d26a55216",
+      "bundled": true
     }
   }
 }

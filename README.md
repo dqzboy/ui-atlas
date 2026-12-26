@@ -23,6 +23,13 @@ New admin projects default to the [Clean Blue & White Admin](references/recipes/
   </tr>
 </table>
 
+<p align="center">
+  <img src="assets/details/enterprise-workbenches/clean-admin-interactions.webp" alt="Animated admin reference: continuous report transitions, checklist reflow, and heatmap expansion" width="100%" />
+  <br /><sub>Report transitions · Checklist reflow · Heatmap details</sub>
+</p>
+
+[31 interactive examples](references/templates/clean-admin/index.html) · Download the HTML and open it locally.
+
 Requests for glassmorphism, glass effects, or frosted glass default to the [iOS / macOS Glass](references/recipes/ios-macos-glass.md) style, with material, component, and motion specifications plus high-resolution light and dark references.
 
 <table>

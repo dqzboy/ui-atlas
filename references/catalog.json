@@ -5259,11 +5259,11 @@
       "name": "清爽蓝白后台、登录与组件动效",
       "english": "Clean Blue Admin Design System and Motion",
       "summary": "新建后台管理系统未指定风格时的默认方案。浅蓝工作区、悬浮圆角侧栏顶栏、蓝色渐变按钮、四色摘要卡；涵盖登录、产品目录、记录列表、文档、用户中心、设置，以及箭头铺底、按压、数字滚动、分段滑块、折叠与反馈动效。",
-      "prompt": "读取 references/recipes/clean-admin.md 的完整提示词，按 admin-design.md 固定token与壳层、admin-pages.md 的对应页面结构、admin-components.md 的控件尺寸与全部状态、admin-motion.md 的时序实施。交互按 admin-interaction-quality.md 的动作分解、对应组件和逐帧验收检查中间帧与反向操作。侧栏保留蓝／紫／珊瑚／青分组短竖线、对应彩色线框图标与浅色底座，当前项统一蓝色渐变白字白图标。概览大KPI严格使用四色115deg渐变，每卡保留业务线框大图标、双层环、星芒和空心点；右上圆入口常显，内部固定15px无箭杆细chevron基准SVG，不能用完整↗或加粗箭头；默认−40deg，悬停／聚焦200ms转正，点击直达真实对应页，不用普通摘要替代。工作台同时读取admin-workbench.md，按业务补齐趋势／生命周期、三个进度环／对象对比、图标快捷卡及最近活动，不只做首屏统计。页内设置菜单与分段筛选读取admin-navigation.md，保留不同职责彩色图标／浅底及浅蓝轨道／蓝色共享滑块。壳层必读admin-topbar.md，保留浅蓝折叠按钮、紧凑面包屑、搜索快捷键、状态徽标、主题／刷新及头像账户的完整结构与真实动作。先看高清图，运行一页代表页面并逐项截图比较修正，再复用到其余页。品牌与业务按目标项目，skill内不创建前端工程。",
+      "prompt": "读取 references/recipes/clean-admin.md 的完整提示词，按 admin-design.md 固定token与壳层、admin-pages.md 的对应页面结构、admin-components.md 的控件尺寸与全部状态、admin-motion.md 的时序实施。交互按 admin-interaction-quality.md 的动作分解、对应组件和逐帧验收检查中间帧与反向操作。侧栏保留蓝／紫／珊瑚／青分组短竖线、对应彩色线框图标与浅色底座，当前项统一蓝色渐变白字白图标。概览大KPI严格使用四色115deg渐变，每卡保留业务线框大图标、双层环、星芒和空心点；右上圆入口常显，内部固定15px无箭杆细chevron基准SVG，不能用完整↗或加粗箭头；默认−40deg，悬停／聚焦200ms转正，点击直达真实对应页，不用普通摘要替代。工作台同时读取admin-workbench.md，按业务补齐趋势／生命周期、三个进度环／对象对比、图标快捷卡及最近活动，不只做首屏统计。页内设置菜单与分段筛选读取admin-navigation.md，保留不同职责彩色图标／浅底及浅蓝轨道／蓝色共享滑块。壳层必读admin-topbar.md，保留浅蓝折叠按钮、紧凑面包屑、搜索快捷键、状态徽标、主题／刷新及头像账户的完整结构与真实动作。涉及交互先打开 references/templates/clean-admin/index.html 操作对应场景，并对照清单中的动图和关键帧；先看高清图，运行一页代表页面并逐项截图比较修正，再复用到其余页。品牌与业务按目标项目，skill内不创建前端工程。",
       "kind": "pattern",
       "media_type": "gallery",
       "evidence": "static-reference",
-      "media_reason": "不同页面、深色主题、验证面板与箭头按钮默认／展开各自保留高清渲染结果；11张无损WebP，不加入原截图、个人数据、重复局部或GIF。动画参数及状态机见配方，在目标项目运行验证。",
+      "media_reason": "11张独立高清页面／状态图，另附本地实现录制的三栏动画WebP与起点／中间／终点对照图；31项可操作参考按需打开，不引入前端工程或依赖。静态图与动图均不能证明目标项目业务集成。",
       "images": [
         "assets/details/enterprise-workbenches/clean-admin-login.webp",
         "assets/details/enterprise-workbenches/clean-admin-login-puzzle.webp",
@@ -5275,7 +5275,9 @@
         "assets/details/enterprise-workbenches/clean-admin-settings.webp",
         "assets/details/enterprise-workbenches/clean-admin-components.webp",
         "assets/details/enterprise-workbenches/clean-admin-arrow-default.webp",
-        "assets/details/enterprise-workbenches/clean-admin-arrow-expanded.webp"
+        "assets/details/enterprise-workbenches/clean-admin-arrow-expanded.webp",
+        "assets/details/enterprise-workbenches/clean-admin-interactions.webp",
+        "assets/details/enterprise-workbenches/clean-admin-interaction-states.webp"
       ],
       "preview": "assets/details/enterprise-workbenches/clean-admin-overview.webp",
       "recipe": "references/recipes/clean-admin.md",
@@ -5388,7 +5390,11 @@
         "motion/count-up",
         "loading-errors/loading-states",
         "documentation-layouts/wiki-layout"
-      ]
+      ],
+      "animated_images": [
+        "assets/details/enterprise-workbenches/clean-admin-interactions.webp"
+      ],
+      "template": "references/templates/clean-admin/index.html"
     },
     {
       "id": "glass-materials/ios-macos-glass",

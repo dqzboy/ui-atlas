@@ -25,9 +25,14 @@ def main():
                                         or (p.is_relative_to(root / 'references/templates')
                                             and p.suffix in {'.html', '.css', '.js', '.sh'}))
                      and '__pycache__' not in p.parts)
-    total = sum(p.stat().st_size for p in paths)
-    if total > 2 * 1024 * 1024:
+    # Runnable references are loaded on demand, separately from instruction text.
+    # Bound both groups so adding a demo cannot silently bundle an application.
+    templates = [p for p in paths if p.is_relative_to(root / 'references/templates')]
+    core = [p for p in paths if p not in templates]
+    if sum(p.stat().st_size for p in core) > 2 * 1024 * 1024:
         raise SystemExit('Core skill exceeds 2 MiB; inspect unexpected bundled content.')
+    if sum(p.stat().st_size for p in templates) > 256 * 1024:
+        raise SystemExit('Runnable references exceed 256 KiB; inspect unexpected template content.')
     bundled = [root / p for p, record in load_manifest(root)['files'].items()
                if record.get('bundled')]
     if sum(p.stat().st_size for p in bundled) > 32 * 1024 * 1024:

@@ -23,6 +23,13 @@
   </tr>
 </table>
 
+<p align="center">
+  <img src="assets/details/enterprise-workbenches/clean-admin-interactions.webp" alt="后台动效参考：报告卡连续切换、清单补位和热力图展开" width="100%" />
+  <br /><sub>报告卡切换 · 清单补位 · 热力图展开</sub>
+</p>
+
+[31 项可操作参考](references/templates/clean-admin/index.html) · 下载 HTML 后在本地浏览器打开。
+
 要求玻璃拟态、玻璃效果或磨砂玻璃时，默认采用 [iOS / macOS 玻璃风格](references/recipes/ios-macos-glass.md)，内置材质、组件与动效规范，并附浅深高清参考。
 
 <table>

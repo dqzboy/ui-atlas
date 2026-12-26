@@ -108,11 +108,16 @@
 - 动效范围：箭头蓝底展开、三点与文字变色、按压、导航折叠、分段滑块、页签标记、数字滚动、徽标、卡片悬停、连续展开、刷新、进度环、弹窗抽屉、登录验证、保存和任务反馈；参数与状态规则见动效文档。
 - 交互专项：按[交互能力与连续反馈](admin-interaction-quality.md)实施实际需要的命令搜索、表格查询、拖拽排序、上传、日期区间、保存与恢复；内容卡展开、分组清单补位和活动热力图保留真实状态、焦点、打断与移动端入口，不替换默认KPI布局。
 - 核对要点：浅深主题、390／768／1280／1920宽度、键盘与焦点、快速反向、减弱动态、真实加载与失败；原业务与安全策略不作为新项目需求。
-- 媒体取舍：只保留虚构数据重新渲染的独立页面和关键两态；不把完整前端工程、原账号截图或大体积动画放进skill。
+- 媒体取舍：只保留虚构数据重新渲染的独立页面和关键两态；保留一份无依赖的可操作HTML与紧凑动画WebP，不加入前端工程或中间文件。
 
 <!-- ui-atlas:details enterprise-workbenches/clean-admin -->
 - 原尺寸图片：[01 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-login.webp) · [02 · 704×652](../assets/details/enterprise-workbenches/clean-admin-login-puzzle.webp) · [03 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-overview.webp) · [04 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-overview-dark.webp) · [05 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-products.webp) · [06 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-docs.webp) · [07 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-account.webp) · [08 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-settings.webp) · [09 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-components.webp) · [10 · 290×78](../assets/details/enterprise-workbenches/clean-admin-arrow-default.webp) · [11 · 290×78](../assets/details/enterprise-workbenches/clean-admin-arrow-expanded.webp)。
-- 清晰度边界：不同页面与状态的静态参考，不是整段动画记录；字体来自截图系统，业务流程、账号验证与图表数据为虚构。箭头两态不单独证明运动时序；动画在目标项目运行验证。
+- 清晰度边界：页面图用于布局和材质；交互动图仅记录报告卡、清单和热力图的本地实现，以半速展示。静态对照图从上至下为起点、中间和终点。31项HTML示例中的上传、断网、权限、校验和续期均为明确标注的本地演示，不证明真实服务、原片逐帧一致或真机触摸通过。目标项目仍须按规范验证。
 
 ![清爽蓝白后台、登录与组件动效：原尺寸独立参考](../assets/details/enterprise-workbenches/clean-admin-overview.webp)
+
+- 连续动效：[三栏循环 · 1203×474](../assets/details/enterprise-workbenches/clean-admin-interactions.webp)；[关键状态 · 1203×1252](../assets/details/enterprise-workbenches/clean-admin-interaction-states.webp)。
+- [31项可操作参考](templates/clean-admin/index.html)：保存HTML后用浏览器打开，支持主题、速度、减少动态、分类与重置。
+
+![报告切换、清单补位与热力图展开](../assets/details/enterprise-workbenches/clean-admin-interactions.webp)
 <!-- /ui-atlas:details -->

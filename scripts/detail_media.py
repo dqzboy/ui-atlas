@@ -29,6 +29,27 @@ def image_dimensions(header):
     raise ValueError('invalid or unsupported image header')
 
 
+def animated_webp_info(path):
+    """Read actual ANMF frame durations without requiring an imaging package."""
+    data = path.read_bytes()
+    if data[:4] != b'RIFF' or data[8:12] != b'WEBP':
+        raise ValueError('animated reference is not WebP')
+    offset, frames, duration = 12, 0, 0
+    while offset + 8 <= len(data):
+        kind = data[offset:offset + 4]
+        size = int.from_bytes(data[offset + 4:offset + 8], 'little')
+        start, end = offset + 8, offset + 8 + size
+        if end > len(data):
+            raise ValueError('truncated WebP chunk')
+        if kind == b'ANMF':
+            if size < 16:
+                raise ValueError('truncated WebP animation frame')
+            frames += 1
+            duration += int.from_bytes(data[start + 12:start + 15], 'little')
+        offset = end + size % 2
+    return frames, duration
+
+
 def detail_values(entry_id, selection, quality):
     """Select reference paths without reading or downloading any media."""
     entry = quality['entries'].get(entry_id, {})
@@ -107,6 +128,9 @@ def validate_quality(root=ROOT, check_files=False, check_links=True):
                     size = image_dimensions(header)
                     if size != (record['width'], record['height']):
                         raise ValueError('pixel dimensions mismatch')
+                    if value in entry.get('animated_images', []):
+                        if animated_webp_info(local) != (record.get('frames'), record.get('duration_ms')):
+                            raise ValueError('animated WebP frame count or duration mismatch')
             except (OSError, ValueError, KeyError) as error:
                 errors.append(f'{entry_id}: {value}: {error}')
     for value in set(quality['files']) - used:

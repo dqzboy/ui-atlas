@@ -171,7 +171,23 @@ def validate(root, check_media=False):
             else:
                 errors.append(f'{label}: missing gallery preview')
             if entry.get('gif') or entry.get('filmstrip'):
-                errors.append(f'{label}: static gallery cannot declare animation media')
+                errors.append(f'{label}: galleries use declared WebP frames, not GIF/filmstrip fields')
+            animated = entry.get('animated_images', [])
+            if (not isinstance(animated, list) or len(set(animated)) != len(animated)
+                    or any(value not in (images or []) or not value.endswith('.webp')
+                           for value in animated)):
+                errors.append(f'{label}: animated_images must be unique selected WebP images')
+            else:
+                from detail_media import load_quality
+                quality = load_quality(root)
+                if quality['entries'].get(label, {}).get('animated_images', []) != animated:
+                    errors.append(f'{label}: animated image declarations disagree')
+                for value in animated:
+                    record = quality['files'].get(value, {})
+                    if (not isinstance(record.get('frames'), int) or record['frames'] < 2
+                            or not isinstance(record.get('duration_ms'), int)
+                            or record['duration_ms'] <= 0):
+                        errors.append(f'{label}: missing animated WebP frame/duration metadata')
         elif media_type in {'animation', 'filmstrip'}:
             expected_evidence = ('animated-reference' if media_type == 'animation'
                                  else 'sampled-animation-frames')
@@ -236,7 +252,7 @@ def main():
     kinds = Counter(e.get('media_type') for e in data['items'])
     print(f"Validated {len(data['items'])} entries / {len(data['categories'])} categories: "
           f"{kinds['image']} image references, {kinds['animation']} animations, "
-          f"{kinds['gallery']} galleries, {kinds['recipe']} recipes, {kinds['text']} text rules; "
+          f"{kinds['gallery']} galleries ({sum(len(e.get('animated_images', [])) for e in data['items'])} animated WebP), {kinds['recipe']} recipes, {kinds['text']} text rules; "
           + ('offline cache verified.' if args.check_media else 'manifest and links valid (no download).'))
 
 
