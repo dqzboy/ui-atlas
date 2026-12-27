@@ -8,6 +8,8 @@
 
 状态动画由实际交互或请求驱动；等待完成不依赖动效结束。鼠标离开、快速切换、Escape、路由离开和卸载都须清理对应任务。循环只在busy时运行；静态会话骨架没有shimmer、logo飞入或假的加载进度。减弱动态见末尾规则。
 
+实现或精修组件动效时，同时按[动效编排与参考还原](admin-motion-direction.md)建立动作合同：触发、固定锚点、运动层、共享进度、时序、打断与终态。复杂参考先拆特征帧，核对图形、路径、遮挡及收尾；不能用相似静止外观替代指定动作。本文和组件专项已有参数优先。仅制作动图／视频时再读其展示与导出章节，不把演示指针、镜头或自动流程接入正式后台。
+
 先按[操作与画面对照](admin-interaction-quality.md#clean-admin-effect-sequences)确定哪些元素固定、哪些移动以及由谁裁切。需要卡片摘要与详情连续展开、分组勾选后补位、活动热力图详情条时，按[连续卡片](admin-interaction-quality.md#clean-admin-card-continuity)、[清单重排](admin-interaction-quality.md#clean-admin-checklist-reflow)和[热力图交互](admin-interaction-quality.md#clean-admin-activity-heatmap)实现；稳定数据身份、自然高度、焦点与快速反向优先。保存／上传／恢复的视觉反馈按[真实状态](admin-interaction-quality.md#clean-admin-state-feedback)触发，不以动画播放完作为业务成功，不让展示型堆叠和镜头动画替换默认后台布局。
 
 顶部栏完整结构及图标见 [顶部栏规范](admin-topbar.md)。刷新图标普通hover转35deg／450ms cubic-bezier(.4,0,.2,1)，busy时按下表旋转与波纹；减少动态同时取消hover旋转及busy循环，不能只关transition却留下更高优先级的busy animation。搜索、主题与账户弹层沿用目标项目可靠组件，不额外叠一层入场。

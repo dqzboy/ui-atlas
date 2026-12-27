@@ -14,6 +14,7 @@
 | [逐页实现提示词](../admin-pages.md) | 公共壳层、登录、概览、目录、列表、文档、资料、设置，以及详情／编辑／任务等组合扩展 |
 | [逐组件与按钮状态](../admin-components.md) | 尺寸档位、主次按钮、字段、选择、卡片、表格、浮层与等待反馈的全部适用状态 |
 | [动效与打断规则](../admin-motion.md) | 35类动效的触发、时长、曲线、复原、焦点、快速反向与减弱动态 |
+| [动效编排与参考还原](../admin-motion-direction.md) | 实现／精修动效时读取：动作合同、锚点、共享进度、特征帧、完整运动范围与清晰度；展示／导出章节仅制作参考素材时启用 |
 | [移动端完整适配](../admin-mobile.md) | 全部交付页必读：[布局与重排](../admin-mobile.md#clean-admin-mobile-layout)、[控件和键盘](../admin-mobile.md#clean-admin-mobile-controls)、[导航](../admin-mobile.md#clean-admin-mobile-drawer)、[业务抽屉与弹窗](../admin-mobile.md#clean-admin-mobile-overlays)、[逐页流程](../admin-mobile.md#clean-admin-mobile-pages)与设备验收 |
 | [完整顶部栏与准确图标](../admin-topbar.md) | 创建后台壳层时必读：桌面／窄屏导航控制归属、面包屑、搜索快捷键、状态、主题、刷新、头像账户及完整HTML/CSS |
 | [工作台图表与完整概览](../admin-workbench.md) | 包含工作台时必读：趋势、生命周期、三个比例环、对象对比、图标快捷卡及最近活动；其他页面不额外加载 |
@@ -45,6 +46,10 @@
 一、先读取规范和看图
 读取references/admin-design.md、references/admin-components.md、
 references/admin-motion.md，再读references/admin-pages.md里本次页面的章节。
+实现或精修动效同时读references/admin-motion-direction.md，确定触发、固定锚点、
+运动层、共享进度、时序、打断和终态；沿用本套已有参数。
+指定参考先拆特征帧，逐个变体比较图形/路径/遮挡/节奏/返回，不用相似终态代替还原。
+正式后台不加入演示指针、镜头或自动操作，素材导出仅按需读取展示章节。
 创建后台壳层同时读取references/admin-topbar.md，不能只读控件名称摘要。
 按references/admin-interaction-quality.md的动作分解与对应章节实现本页已有或要求的交互。
 有环形仪表、业务台历或AI等待任务时读取admin-data-motion.md，对照32/33/34，
