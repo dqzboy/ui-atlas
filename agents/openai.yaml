@@ -1,4 +1,4 @@
 interface:
   display_name: "UI Atlas"
-  short_description: "202 条 UI、交互与质感参考，新建后台默认清爽蓝白风格，含登录与组件动效，媒体按需获取"
-  default_prompt: "使用 $ui-atlas 实现并验证界面；新建后台管理系统未指定风格时默认采用清爽蓝白后台，读取逐页提示词、组件状态与动效规范，先看图再实现并对照实际截图修正；其他需求按需筛选参考。"
+  short_description: "UI、交互与质感参考；后台默认清爽蓝白，可选柔彩圆角，逐组件精细实现与验收"
+  default_prompt: "使用 $ui-atlas 实现并验证界面：新后台默认清爽蓝白，也可指定柔彩圆角，两套都执行 references/admin-precision.md 及所选风格规范，逐组件落实尺寸、排版、状态与动效，先校准代表页再逐页检查实际渲染；其他需求按需筛选参考。"
