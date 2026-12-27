@@ -6,9 +6,9 @@
 
 A UI reference skill for AI coding assistants. Turn ideas like “make this button feel more tactile,” “add subtle motion,” or “improve the dashboard layout” into concrete interfaces and interactions.
 
-Includes **215 references across 18 categories**, covering everyday components, interaction and motion, page layouts, materials, and typography. Curated visuals and implementation recipes help AI choose an approach, build it in your existing project, and check the result.
+Includes **216 references across 18 categories**, covering everyday components, interaction and motion, page layouts, materials, and typography. Curated visuals and implementation recipes help AI choose an approach, build it in your existing project, and check the result.
 
-New admin projects default to the [Clean Blue & White Admin](references/recipes/clean-admin.md) style when no other style is specified, with guidance for sign-in pages, layouts, buttons, and component motion.
+New admin projects default to the [Clean Blue & White Admin](references/recipes/clean-admin.md) style when no other style is specified, with guidance for sign-in pages, layouts, buttons, and component motion. Prefer a softer look? Choose [Pastel Rounded Admin](references/recipes/pastel-admin.md): purple and yellow accents, pastel metrics, and rounded white panels.
 
 <table>
   <tr>
@@ -29,6 +29,18 @@ New admin projects default to the [Clean Blue & White Admin](references/recipes/
 </p>
 
 [34 interactive examples](references/templates/clean-admin/index.html) · Download the HTML and open it locally.
+
+<p align="center"><sub>Pastel Rounded Admin</sub></p>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/details/enterprise-workbenches/pastel-admin-light.webp"><img src="assets/details/enterprise-workbenches/pastel-admin-light.webp" alt="Pastel admin dashboard · Light" width="100%" /></a>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/details/enterprise-workbenches/pastel-admin-dark.webp"><img src="assets/details/enterprise-workbenches/pastel-admin-dark.webp" alt="Pastel admin dashboard · Dark" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 Requests for glassmorphism, glass effects, or frosted glass default to the [iOS / macOS Glass](references/recipes/ios-macos-glass.md) style, with material, component, and motion specifications plus high-resolution light and dark references.
 
@@ -63,6 +75,15 @@ npx skills add dqzboy/ui-atlas
 
 After installation, include `Use $ui-atlas` in your request and describe the interface you want to change and the intended result.
 
+**Choose an admin style**
+
+```text
+Use $ui-atlas to create an admin dashboard in the Pastel Rounded Admin style.
+Include dark mode and a responsive mobile layout.
+```
+
+Available styles: **Clean Blue & White** (default) · **Pastel Rounded Admin** (optional).
+
 **Refine component details**
 
 ```text
@@ -88,7 +109,7 @@ Emphasize key metrics and pending tasks, preserve existing functionality, and ad
 
 - **Core components:** Buttons, forms, cards, tables, overlays, loading states, and error states.
 - **Interaction and motion:** Scrolling, dragging, magnetic interactions, springs, staggered animation, moving highlights, and text and background effects.
-- **Page layouts:** Dashboards, Clean Blue & White Admin, enterprise workspaces, mobile service portals, documentation hubs, and design guidance for websites and demo pages.
-- **Visual details:** Card materials, consistent icons, corner radii, shadows, Chinese and English typography, and [39 implementation recipes](references/craft-recipes.md).
+- **Page layouts:** Dashboards, Clean Blue & White Admin, Pastel Rounded Admin, enterprise workspaces, mobile service portals, documentation hubs, and design guidance for websites and demo pages.
+- **Visual details:** Card materials, consistent icons, corner radii, shadows, Chinese and English typography, and [40 implementation recipes](references/craft-recipes.md).
 
 Explore [all references](references/index.md) · Read the [skill instructions](SKILL.md)

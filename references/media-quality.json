@@ -1818,6 +1818,15 @@
       ],
       "poster": "assets/details/glass-materials/ios-macos-glass/light.webp",
       "image_reason": "浅色与深色各一张，覆盖不同角色材质、连续尾尖、菜单、工具按钮与确认弹窗，不重复逐组件截图。"
+    },
+    "enterprise-workbenches/pastel-admin": {
+      "source": "在项目外独立编写虚构Forma运营工作台，浏览器实际渲染；1600×1160原像素截图，JPEG解码后无损转换WebP，并逐像素核对转换前后一致。字体只在临时参考环境使用，不随技能分发。",
+      "limitation": "两张图仅验证浅深外观与布局，不是原应用的截图，也不证明登录、真实业务、连续动效、服务端认证或真机触摸通过。保留截图原像素，不放大、锐化或涂抹；无法恢复截图JPEG编码已损失的细节。手机与折叠仅在临时参考页检查。",
+      "poster": "assets/details/enterprise-workbenches/pastel-admin-light.webp",
+      "images": [
+        "assets/details/enterprise-workbenches/pastel-admin-light.webp",
+        "assets/details/enterprise-workbenches/pastel-admin-dark.webp"
+      ]
     }
   },
   "files": {
@@ -3604,6 +3613,20 @@
       "bundled": true,
       "width": 1203,
       "height": 1252
+    },
+    "assets/details/enterprise-workbenches/pastel-admin-light.webp": {
+      "bytes": 409292,
+      "sha256": "848f5108886c74ebab13a8ff04b0b7d05f431041e8ad440fa03326d33ce57c8a",
+      "bundled": true,
+      "width": 1600,
+      "height": 1160
+    },
+    "assets/details/enterprise-workbenches/pastel-admin-dark.webp": {
+      "bytes": 413680,
+      "sha256": "241675531f04fb04b590625bc785f01a767a55451957574d033a6d6d3ae0513a",
+      "bundled": true,
+      "width": 1600,
+      "height": 1160
     }
   },
   "revision": "4d61e1224c50685c02acae3ae67ebe9c217fa3b9",

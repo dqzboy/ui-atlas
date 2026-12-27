@@ -5397,6 +5397,55 @@
       "template": "references/templates/clean-admin/index.html"
     },
     {
+      "id": "enterprise-workbenches/pastel-admin",
+      "category": "enterprise-workbenches",
+      "category_title": "企业工作台与业务后台",
+      "slug": "pastel-admin",
+      "name": "柔彩圆角后台、紫黄主卡与组件状态",
+      "english": "Pastel Rounded Admin",
+      "summary": "与默认清爽蓝白并列的可选后台风格。浅灰工作区、白色24px圆角侧栏与卡片、紫色主卡、黄色胶囊操作和蓝绿粉奶油指标；涵盖主题、桌面折叠、移动抽屉、列表、表单、登录补充与克制动效。",
+      "prompt": "用户指定柔彩圆角／Pastel Rounded Admin／pastel-admin或该视觉参考时，先读取 references/recipes/pastel-admin.md，再按 pastel-admin-design.md 和 pastel-admin-components.md 建立有作用域的紫黄柔彩token与壳层。打开浅深图核对布局、字体、控件和密度；不加载清爽蓝白的渐变KPI、chevron或顶栏。先实现代表页，再扩展到实际需要的页面；验证主题、折叠持久化、图表数值、字段状态、移动与键盘。登录和移动导航是技能补充，不复制品牌或原应用业务，不导入前端工程。未指定风格的新后台仍用清爽蓝白。",
+      "kind": "pattern",
+      "media_type": "gallery",
+      "evidence": "static-reference",
+      "media_reason": "两张虚构内容本地浏览器工作台图分别表现浅深主题，保留截图像素、WebP无损转换。只验证外观，不证明业务、动效、真机触摸或认证通过；不增加重复裁图或大型前端工程。",
+      "images": [
+        "assets/details/enterprise-workbenches/pastel-admin-light.webp",
+        "assets/details/enterprise-workbenches/pastel-admin-dark.webp"
+      ],
+      "preview": "assets/details/enterprise-workbenches/pastel-admin-light.webp",
+      "recipe": "references/recipes/pastel-admin.md",
+      "keywords": [
+        "柔彩圆角后台",
+        "柔彩后台",
+        "紫黄后台",
+        "紫色后台",
+        "pastel-admin",
+        "Pastel Rounded Admin",
+        "Sweepy",
+        "sweepy dashboard",
+        "后台风格选择",
+        "多个后台样式",
+        "后台主题",
+        "胶囊按钮",
+        "柔彩指标卡",
+        "紫色主卡",
+        "黄色按钮",
+        "白色侧栏",
+        "dark mode",
+        "登录",
+        "移动后台",
+        "圆润后台",
+        "admin dashboard"
+      ],
+      "related": [
+        "enterprise-workbenches/clean-admin",
+        "dashboard-navigation/icon-text-sidebar",
+        "buttons-controls/control-selection",
+        "overlays/overlay-boundaries"
+      ]
+    },
+    {
       "id": "glass-materials/ios-macos-glass",
       "category": "glass-materials",
       "category_title": "玻璃材质与背景",

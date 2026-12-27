@@ -1833,6 +1833,16 @@
       "bytes": 86152,
       "sha256": "9d1c320b1fba0b2ba0131001faa1c40c928412ced26a0ea283386c5d26a55216",
       "bundled": true
+    },
+    "assets/details/enterprise-workbenches/pastel-admin-light.webp": {
+      "bytes": 409292,
+      "sha256": "848f5108886c74ebab13a8ff04b0b7d05f431041e8ad440fa03326d33ce57c8a",
+      "bundled": true
+    },
+    "assets/details/enterprise-workbenches/pastel-admin-dark.webp": {
+      "bytes": 413680,
+      "sha256": "241675531f04fb04b590625bc785f01a767a55451957574d033a6d6d3ae0513a",
+      "bundled": true
     }
   }
 }

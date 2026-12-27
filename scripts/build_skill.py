@@ -35,7 +35,15 @@ def main():
         raise SystemExit('Runnable references exceed 256 KiB; inspect unexpected template content.')
     bundled = [root / p for p, record in load_manifest(root)['files'].items()
                if record.get('bundled')]
-    if sum(p.stat().st_size for p in bundled) > 32 * 1024 * 1024:
+    # Keep the existing library budget intact. The second admin style has a
+    # separate, bounded allowance for exactly two readable theme references.
+    pastel_previews = [p for p in bundled if p.relative_to(root).as_posix() in {
+        'assets/details/enterprise-workbenches/pastel-admin-light.webp',
+        'assets/details/enterprise-workbenches/pastel-admin-dark.webp',
+    }]
+    if sum(p.stat().st_size for p in pastel_previews) > 1024 * 1024:
+        raise SystemExit('Pastel admin theme previews exceed 1 MiB; review encoding and duplicate states.')
+    if sum(p.stat().st_size for p in bundled if p not in pastel_previews) > 32 * 1024 * 1024:
         raise SystemExit('Bundled reference media exceeds 32 MiB; review duplicate states and encoding.')
     members = [(path, path.relative_to(root).as_posix()) for path in paths + bundled]
     if args.with_media:

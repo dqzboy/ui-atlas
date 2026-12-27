@@ -1,6 +1,6 @@
 # 企业工作台与业务后台
 
-新建后台未指定视觉风格时，默认使用 [清爽蓝白后台](recipes/clean-admin.md)；明确指定其他风格或沿用已有设计系统时遵从用户要求。
+新建后台未指定视觉风格时，默认使用 [清爽蓝白后台](recipes/clean-admin.md)；指定“柔彩圆角／Pastel Rounded Admin”时使用 [柔彩圆角后台](recipes/pastel-admin.md)。两套样式分别加载，已有设计系统优先，不混用配色与组件。
 
 按实际业务对象选择结构：物流配载、企业门户、AI 工具、招聘、生产任务和统计列表的任务目标各不相同。先看条目摘要和静态总览，再查看相关单图细节；不要只因都采用蓝色就互换工作流。
 
@@ -14,6 +14,7 @@
 ## 目录
 
 - [清爽蓝白后台、登录与组件动效](#clean-admin)
+- [柔彩圆角后台、紫黄主卡与组件状态](#pastel-admin)
 - [物流配载与车辆工作台](#logistics-loading-workbench)
 - [AI 助手与效率工具工作台](#ai-assistant-productivity-hub)
 - [暖橙欢迎区与管理首页](#warm-orange-management-home)
@@ -120,4 +121,22 @@
 - [34项可操作参考](templates/clean-admin/index.html)：保存HTML后用浏览器打开，支持主题、速度、减少动态、分类与重置。
 
 ![报告切换、清单补位与热力图展开](../assets/details/enterprise-workbenches/clean-admin-interactions.webp)
+<!-- /ui-atlas:details -->
+
+<a id="pastel-admin"></a>
+## 柔彩圆角后台、紫黄主卡与组件状态 / Pastel Rounded Admin
+
+- 标识：`enterprise-workbenches/pastel-admin`；类型：可选后台风格。
+- 画面要点：浅灰工作区、白色圆润侧栏、紫色欢迎主卡、黄色胶囊按钮、蓝绿粉奶油四指标，以及精选对象、清单、活动与图表组合；浅深两张是独立本地渲染参考。
+- 指令例句：用柔彩圆角后台建立运营管理系统，采用紫黄主卡和柔彩指标，保留现有接口、路由与认证，并完整适配手机。
+- 完整配方：[选用规则、总提示词与验收](recipes/pastel-admin.md)。按需阅读[视觉／布局／主题](pastel-admin-design.md)和[页面／组件／动效](pastel-admin-components.md)。
+- 实现步骤：先选定风格，建立隔离token与公共壳层，在代表工作台核对24圆角、20间距、228／72侧栏和紫黄／柔彩角色，再复用到相关页面；不继承蓝白专属KPI、箭头与顶栏。
+- 验收：核对浅深与窄屏、折叠持久化、不同菜单图标、控件状态、等高卡密度和实际业务；静态图不能替代动效、认证与真机验证。登录和移动抽屉属于技能补充设计。
+
+<!-- ui-atlas:details enterprise-workbenches/pastel-admin -->
+- 原尺寸图片：[浅色](../assets/details/enterprise-workbenches/pastel-admin-light.webp) · [深色](../assets/details/enterprise-workbenches/pastel-admin-dark.webp)。
+- 多图用途：同一虚构运营工作台在不同主题下的完整布局；不重复保存裁图或动态图。
+- 清晰度边界：浏览器实际渲染，保留截图像素，WebP无损转换；不放大、锐化或涂抹，不恢复截图编码已损失的细节。查看小字请打开独立原图。
+
+![柔彩圆角后台浅色工作台](../assets/details/enterprise-workbenches/pastel-admin-light.webp)
 <!-- /ui-atlas:details -->
