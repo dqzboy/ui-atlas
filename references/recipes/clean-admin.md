@@ -49,6 +49,9 @@
 先校准共享壳层和代表页，再复用到本次每个交付路由；缺值复用同风格组件，
 不任意重画。卡距/四边内距/等高密度、字段首帧/焦点/回填、图标/光标中心、
 浮层箭头与动效中间帧均需检查，未运行项明确待验证，不冒充通过。
+
+字段气泡执行admin-precision.md的admin-tooltip-anchor：绑定本行本字段的紧凑内容框，
+默认上方对准，箭头随最终位置回指；滚动/缩放/换行后更新或关闭，检查邻列与不同记录。
 读取references/admin-design.md、references/admin-components.md、
 references/admin-motion.md，再读references/admin-pages.md里本次页面的章节。
 实现或精修动效同时读references/admin-motion-direction.md，确定触发、固定锚点、
