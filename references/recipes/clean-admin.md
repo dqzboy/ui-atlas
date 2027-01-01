@@ -52,6 +52,8 @@
 
 字段气泡执行admin-precision.md的admin-tooltip-anchor：绑定本行本字段的紧凑内容框，
 默认上方对准，箭头随最终位置回指；滚动/缩放/换行后更新或关闭，检查邻列与不同记录。
+鼠标只在文字/图标紧凑热区触发，不能整格/整行或字段旁空白触发；离开取消待打开，
+实际检查空白停留和快速掠过不迟到弹出，键盘聚焦与触摸入口分别保留。
 读取references/admin-design.md、references/admin-components.md、
 references/admin-motion.md，再读references/admin-pages.md里本次页面的章节。
 实现或精修动效同时读references/admin-motion-direction.md，确定触发、固定锚点、

@@ -30,6 +30,8 @@ UI Atlas 的可选后台风格，标识 `enterprise-workbenches/pastel-admin`。
 
 字段气泡执行admin-precision.md的admin-tooltip-anchor：绑定本行本字段的紧凑内容框，
 默认上方对准，箭头随最终位置回指；滚动/缩放/换行后更新或关闭，检查邻列与不同记录。
+鼠标只在文字/图标紧凑热区触发，不能整格/整行或字段旁空白触发；离开取消待打开，
+实际检查空白停留和快速掠过不迟到弹出，键盘聚焦与触摸入口分别保留。
 先读取本配方及 pastel-admin-design.md、pastel-admin-components.md 的相关章节，
 打开浅深参考，确定页面范围和真实数据。使用我的框架、组件及接口，
 不要在技能目录建立前端工程，也不要安装参考应用或复制其业务功能。
