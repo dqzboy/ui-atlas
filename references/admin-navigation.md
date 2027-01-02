@@ -1,5 +1,7 @@
 # 清爽蓝白后台：页内彩色菜单与分段筛选
 
+**视频更新入口：**先按[28项视频合同](admin-video-motion.md)查重并读取对应动作细则；实际布局尺寸优先，禁止照搬放大演示。蓝白侧栏使用[蓝渐变选中、独立浅色hover与平滑滑动](admin-sidebar-motion.md)，其余风格壳层保持。
+
 主侧栏的精确组色见[组件规范](admin-components.md#clean-admin-sidebar)。本文件用于设置目录、资料导航、页内模块菜单，以及记录范围／状态等分段筛选；按[基础设计](admin-design.md)的token与[动效规则](admin-motion.md)实现。页内菜单的逐项配色是本风格按需扩展的约定，不声称所有参考页面已有逐像素原稿。
 
 <a id="clean-admin-page-menus"></a>
@@ -21,7 +23,7 @@
 
 目录组标题：11–12px、text-soft／muted，可在标题前复用4×10短竖线；用该组tone，不能每组全灰。普通带说明菜单行采用58px起高、padding10 12、列32px minmax(0,1fr) 12px、gap10、圆角10；图标底座32×32／圆角9、内部17px线框，标题13／550、说明12／1.5，末尾12px箭头。较宽设置目录可用36px底座、14px标题；同一目录使用同一档，长说明自然换行，不照着放大的截图把菜单行做成巨型卡。
 
-默认无整行底色；hover浅蓝面，保留item图标色；当前项tint-blue底、accent-link标题、白／panel图标底座，图标仍保留该项tone；说明保持muted、右箭头accent-link。当前项还需aria-current或aria-selected与实际路由／面板同步，不能只换颜色而内容不切换。focus-visible为2px可见环；disabled不跳转、不hover、不只靠透明度说明原因。页内业务目录保持本节分类色；匹配最新01／02的主侧栏和分段局部按源共享底面实现。
+默认无整行底色；hover浅蓝面，保留item图标色；当前项tint-blue底、accent-link标题、白／panel图标底座，图标仍保留该项tone；说明保持muted、右箭头accent-link。当前项还需aria-current或aria-selected与实际路由／面板同步，不能只换颜色而内容不切换。focus-visible为2px可见环；disabled不跳转、不hover、不只靠透明度说明原因。页内业务目录保持本节分类色；主侧栏按admin-sidebar-motion的蓝渐变选中面／独立浅色hover，分段按保留02号实现。
 
 切换独立页面用真实链接；同页切换面板使用具有正确键盘行为的Tabs／按钮导航；跳到设置分区则用真实锚点并处理当前分区。语义按任务确定，不因为都“长得像菜单”就全部套role=menu。保留表单草稿、焦点、滚动与实际保存语义；长配置表需要目录导航时才加入，不能给每张小表单再包一层左菜单。
 
@@ -106,7 +108,7 @@
 
 ### 共享底面与文字同步
 
-hover不等于提交选择；按[迁移合同](admin-lumen-motion.md#admin-lumen-migration)区分手动select与自动sweep，同一触发方式下对照。高亮从当前可见矩形接续，快速反向不先归位。新参考浅色底面用深字，不能残留旧白字导致浅底白字；定位层与运动层分开，不淡出整组文字。减弱动态直接到同一合法值。核对初始／hover／press／focus／selected／disabled、长标签、计数、浅深和窄屏，实际中间帧清晰无闪。
+hover不等于提交选择；按[迁移合同](admin-lumen-motion.md#admin-lumen-migration)区分手动select与自动sweep，同一触发方式下对照。高亮从当前可见矩形接续，快速反向不先归位。分段的浅色底面用深字；主侧栏则按蓝面覆盖同步白字，未覆盖不白，hover浅面用深色／强调色；定位层与运动层分开，不淡出整组文字。减弱动态直接到同一合法值。核对初始／hover／press／focus／selected／disabled、长标签、计数、浅深和窄屏，实际中间帧清晰无闪。
 
 ## 可直接执行的菜单与筛选提示词
 
@@ -115,7 +117,7 @@ hover不等于提交选择；按[迁移合同](admin-lumen-motion.md#admin-lumen
 为每个菜单项配置稳定tone，默认有彩色线框图标和浅色底座；分组标题前短
 竖线有对应色，不能只给主侧栏上色、页内全部灰色。按本文件处理hover、
 当前项、focus、禁用和小屏导航，保持真实页面／锚点／面板切换语义。
-记录范围与状态筛选执行admin-lumen-motion.md最新02号，打开原参考后移植
+记录范围与状态筛选执行admin-lumen-motion.md最新02号，直接读取对应源码后移植
 白色共享底面、蓝色选中字／其他深字与420ms源码曲线，删除旧280ms蓝块/白字覆盖实现。
 真实value、计数、禁用、方向键/Home/End、单Tab入口、动态选项与筛选分页同源。
 快反向从当前矩形接管，浅底不能残留白字；浅深/窄屏与减弱动态分别验收。

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>后台视频动效 · 28 项逐帧参考</title>
+<link rel="stylesheet" href="motion.css">
+<header class="viewer"><strong>后台视频动效</strong><label>组件<select id="scene" aria-label="选择组件"></select></label><label>速度<select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select></label><button id="reset">恢复初态</button><button id="show-source">视频关键帧</button><small>视频反推动作实现 · 不等同原作者源码 · 业务尺寸按目标布局适配</small></header>
+<main><section id="examples" aria-label="可操作组件"></section><aside id="evidence" hidden><h2>原视频证据</h2><p>原像素裁切，未放大。三帧从左到右为采样时间；动图只作视觉证据，不能嵌入产品冒充组件。</p><img id="storyboard" alt="原视频三个关键帧"><details><summary>播放原视频局部片段</summary><img id="source-clip" alt="原视频局部动效"></details><p id="evidence-note"></p></aside></main>
+<footer>中文为项目默认；已有项目跟随运行语言。这里的按钮、日期与数据均为本地演示，迁移时接真实业务。</footer>
+<script src="motion.js"></script>
+</html>

@@ -1,6 +1,8 @@
 # 清爽蓝白后台：组件、按钮与全部状态
 
-**最新动作覆盖优先。**匹配[最新18组动效](admin-lumen-motion.md)的组件先看[源参考](templates/admin-lumen/index.html)，对应局部结构、外观、运动和时序取新版，删除重复旧实现；本页仅继续约束未重叠部分与业务／可访问性。不要让下文的通用默认值覆盖最新参考。
+**视频更新入口：**先按[28项视频合同](admin-video-motion.md)查重并读取对应动作细则；实际布局尺寸优先，禁止照搬放大演示。蓝白侧栏使用[蓝渐变选中、独立浅色hover与平滑滑动](admin-sidebar-motion.md)，其余风格壳层保持。
+
+非重叠组件再读[保留源码合同](admin-lumen-motion.md)，默认直接读取源码，参考浏览器按需；本页继续约束对应业务及可访问性。
 
 配合 [设计基线](admin-design.md)、[页面组合](admin-pages.md) 和 [动效规范](admin-motion.md) 使用。此文件把原先的尺寸范围收敛为同风格的实现档位：已有明确参考值沿用；参考未精确规定的控件采用下方统一默认值，这些是落地约定而非逐像素原稿测量。用户的可访问性、明确风格或现有设计系统要求优先。
 
@@ -55,6 +57,12 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 排版采用以下层级：页面26／650（概览30）、分区18／600、面板标题16／600、普通业务内容13–14／400、标签13／500、说明12／400、辅助ID11–12等宽；数值用tabular-nums。正文line-height1.5–1.7；表单标签与小胶囊不使用超大字距或全大写装饰。文档正文与登录大标题是专用排版，不影响后台控件。
 
+<a id="clean-admin-compact-switch"></a>
+
+### 表格与行内紧凑开关
+
+强制按[实际布局与尺寸换算](admin-video-motion.md#admin-motion-layout-scale)选档：可见轨道30–34×16–18 CSS px，拇指直径=轨道高−4，内距2；不得高于相邻一行文字行盒。圆拇指、单一轨道，无厚外环，颜色取主题。实际行程=宽−拇指宽−4，不能缩轨道却保留大演示21px位移。透明点击区与可见尺寸分开，手机保证至少44px触区但不重叠邻项、不无故撑高表格。与标签inline-flex垂直居中；不同用途由同一组件size变体控制，不逐行写补丁。状态由真实请求驱动，失败回滚。
+
 <a id="clean-admin-control-typography"></a>
 
 ### 按钮与菜单文字：适中字重、稳定行高
@@ -98,7 +106,7 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 ## 侧栏：分组竖线、彩色图标与菜单状态
 
-以概览参考图中的完整侧栏为准。**分组标题及其彩色短竖线只在展开侧栏／完整移动抽屉中显示，桌面收起时一起隐藏且不占位。**组标题文字使用text-soft，彩色短竖线位于文字前；不是把整段标题染色，也不是选中菜单左侧另加一条长线。未选菜单保留分组对应的彩色线框图标和浅色底座，选中局部采用最新01号浅蓝共享底面和蓝色前景，不再使用蓝渐变白字。分组颜色通过稳定的group tone绑定，不能用nth-child决定颜色而在隐藏菜单或调整顺序后串色。
+以概览参考图中的完整侧栏为准。**分组标题及其彩色短竖线只在展开侧栏／完整移动抽屉中显示，桌面收起时一起隐藏且不占位。**组标题文字使用text-soft，彩色短竖线位于文字前；不是把整段标题染色，也不是选中菜单左侧另加一条长线。未选菜单保留分组对应的彩色线框图标和浅色底座，选中局部采用蓝色渐变、白色前景与白色半透明图标底座，未选hover独立显示浅色面。分组颜色通过稳定的group tone绑定，不能用nth-child决定颜色而在隐藏菜单或调整顺序后串色。
 
 | 分组示例／tone | 组标题短竖线（opacity .6） | 未选图标线条 | 24×24图标底座 |
 |---|---|---|---|
@@ -124,122 +132,19 @@ disabled；异步动作再处理loading、success、error。只有适用的状�
 
 组标题11px／700、line-height1.5、padding6 10 8、文字与竖线gap7；竖线4×10、圆角2，不是页面标题的4×12标记。组内gap5、组底margin19，导航区距搜索16。菜单min-height42、padding8 10、gap10、圆角11、1px透明边；图标底座24×24／圆角7，内部SVG17×17、线框且display:block。菜单文字12px／550、默认text-soft；图标有独立色值，不能被color:inherit变成全灰。
 
-状态：default无整行底色；hover按实际触发采用局部浅色反馈，不能改真实路由。当前项使用最新01号共享浅蓝底面与蓝色文字／图标，不叠旧蓝渐变、白字克隆或接触阴影。focus-visible保留可见焦点，active由真实路由驱动。计数沿用蓝字浅蓝底，未知不显示、真实0不误隐藏；分组与折叠属于业务壳层，参考未提供的扩展明确记录。
+状态：default无整行底色；hover按实际触发采用局部浅色反馈，不能改真实路由。当前项使用蓝渐变共享底面、白字／白图标与轻高光；按侧栏专项同进度裁切白色前景，hover面独立，不提前整项白字。focus-visible保留可见焦点，active由真实路由驱动。计数沿用蓝字浅蓝底，未知不显示、真实0不误隐藏；分组与折叠属于业务壳层，参考未提供的扩展明确记录。
 
 <a id="clean-admin-sidebar-selected-surface"></a>
 
-#### 当前菜单的表面与连续高亮：最新01号
+#### 当前菜单的表面与连续高亮：蓝渐变与独立浅色hover
 
-采用[组件迁移合同](admin-lumen-motion.md#admin-lumen-migration)及01号源码：共享选中底面浅色`#e2f2ff`、圆角12、无阴影，选中文字和图标`#067ad9`；移除旧蓝渐变、蓝边、白色图标底座与白字覆盖实现。深色适配按主题单独核对，不声称是源深色原稿。主按钮与KPI等其他职责的有色表面不因此改变。
+执行[最新侧栏合同](admin-sidebar-motion.md)：浅深主题共用180deg `#3589ff→#1669f3`、1px `#2478f8`边、11px圆角、高光与短影；选中文字／图标为白色，底座白色16%。未选hover显示本主题tint-blue整行浅面和强调文字，图标保留组色；鼠标移出消退，hover不改路由。
 
-真实导航保留分组色、图标身份、路由、计数、键盘与折叠持久化；最新源没有这些扩展，按本页壳层承接。高亮层按当前可见菜单的实际矩形移动，跨组时使用同一导航局部坐标；字体加载、折叠与滚动后重新测量。保留稳定标签DOM，快速反向从可见矩形接续，不重建侧栏／淡出文字，不按数组序号猜偏移。
+读取同页链接的共享indicator源码，真实路由切换从当前可见几何／速度连续接续，白色前景按蓝面覆盖同步裁切。旧Lumen01浅蓝底／蓝字实现已从参考移除；不能让它覆盖用户确认的蓝色渐变外观。首屏直接定位，后续相邻／跨组／快速反向平滑。图标身份、计数、分组、折叠持久化与移动抽屉仍保留。
 
-手动选择与自动扫动分别按最新合同对照。常规点击采用源420ms曲线，连续指针效果仅在本次需要时按真实指针驱动，hover不能提交路由。新浅色底面始终有可读的蓝色／深色前景，不克隆另一层白字或设定时器猜到达时间。减弱动态直接到同一合法状态。
+侧栏的唯一可复用代码读取[完整侧栏合同](templates/clean-admin/sidebar-contract.md)、[样式与折叠档位](templates/clean-admin/sidebar-motion.css)和[共享运动机制](templates/clean-admin/sidebar-motion.js)。代码提供真实分组、独立图标／计数和可打断高亮；示例路由接线只用于展示，接入项目时复用真实菜单与权限，不能照抄虚构品牌或hash路由。旧的不含完整移动层的HTML/CSS壳片段已移除，避免AI读到两套不完整实现。
 
-验收默认选中、hover、键盘、跨组与快速反向，再查收起／手机／深色的实际组件。读取最终background-image、背景色、box-shadow和字体，确认旧渐变及白字CSS已撤销。静态截图里的旧选中面不覆盖最新动态源码；相邻图标的功能区别、标签基线与计数始终稳定。
-
-下面是单个分组的结构，目标项目按实际菜单复制数据；每组标题ID必须唯一，图标按业务换为同体系SVG，href映射真实页面。已有可靠菜单组件时保留其导航与焦点行为。下面只演示分组／折叠壳层；共享移动底面须另外按01号源码与迁移合同接入，不将这个结构片段当成已完成动效。
-
-```html
-<nav class="admin-nav" aria-label="主导航">
-  <section class="admin-nav__group" data-nav-tone="violet" aria-labelledby="nav-business">
-    <h2 class="admin-nav__label" id="nav-business">业务运营</h2>
-    <a class="admin-nav__item" href="/products" aria-label="产品目录">
-      <span class="admin-nav__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M5 8h14v13H5zM4 8l3-5h10l3 5M9 3v10h6V3" />
-        </svg>
-      </span>
-      <span class="admin-nav__copy">产品目录</span><span class="admin-nav__count">3</span>
-    </a>
-  </section>
-</nav>
-```
-
-```css
-.admin-nav {
-  --nav-selected-fill:#e2f2ff; --nav-selected-ink:#067ad9;
-  /* 共享移动底面读取上述fill，按最新01号单独接入；不在每项另画选中背景。 */
-  --nav-label-size:12px; --nav-label-line:18px; --nav-label-weight:550;
-  margin-block-start:16px;
-}
-.admin-nav__group { --nav-mark:var(--accent); --nav-ink:var(--accent-link); --nav-tint:var(--tint-blue);
-  display:grid; gap:5px; margin-block-end:19px; }
-.admin-nav__group[data-nav-tone="violet"] { --nav-mark:#b46bdd; --nav-ink:#9860c1; --nav-tint:var(--tint-purple); }
-.admin-nav__group[data-nav-tone="coral"] { --nav-mark:#e99579; --nav-ink:#bd7351; --nav-tint:var(--tint-amber); }
-.admin-nav__group[data-nav-tone="cyan"] { --nav-mark:#2db8d3; --nav-ink:#2192a7; --nav-tint:var(--tint-cyan); }
-.admin-nav__label { display:flex; align-items:center; gap:7px; margin:0; padding:6px 10px 8px;
-  color:var(--text-soft); font:700 11px/1.5 var(--sans); letter-spacing:.035em; }
-.admin-nav__label::before { content:""; flex:0 0 4px; block-size:10px; border-radius:2px;
-  background:var(--nav-mark); opacity:.6; }
-.admin-nav__item { display:flex; align-items:center; gap:10px; min-inline-size:0; min-block-size:42px;
-  padding:8px 10px; border:1px solid transparent; border-radius:11px; text-decoration:none;
-  background:transparent; color:var(--text-soft); text-align:start;
-  transition:background-color 120ms ease,box-shadow 160ms ease; }
-.admin-nav__icon { display:grid; place-items:center; flex:0 0 24px; inline-size:24px; block-size:24px;
-  border-radius:7px; background:var(--nav-tint); color:var(--nav-ink); transition:none; }
-.admin-nav__icon svg { display:block; inline-size:17px; block-size:17px; }
-.admin-nav__copy { min-inline-size:0; color:inherit;
-  font:var(--nav-label-weight) var(--nav-label-size)/var(--nav-label-line) var(--sans);
-  letter-spacing:normal; text-shadow:none; transition:none; }
-.admin-nav__copy :where(span,b,strong) { font:inherit; letter-spacing:inherit; color:inherit; }
-.admin-nav__count { margin-inline-start:auto; padding:1px 5px; border-radius:4px;
-  color:var(--accent-link); background:var(--tint-blue); font:400 10px/1.5 var(--sans); transition:none; }
-@media(max-width:960px) {
-  .admin-nav { --nav-label-size:14px; --nav-label-line:21px; }
-  .admin-nav__count { font-size:11px; line-height:16px; }
-}
-@media(hover:hover) and (pointer:fine) { .admin-nav__item:hover:not([aria-current="page"]) { background:var(--tint-blue); } }
-.admin-nav__item[aria-current="page"] { background:transparent;
-  color:var(--nav-selected-ink); border-color:transparent; box-shadow:none; }
-.admin-nav__item[aria-current="page"] .admin-nav__icon { color:var(--nav-selected-ink); background:transparent; }
-.admin-nav__item[aria-current="page"] .admin-nav__count { color:var(--nav-selected-ink); background:var(--tint-blue); }
-.admin-nav__item:focus-visible { outline:2px solid var(--accent-link); outline-offset:2px; }
-@media(min-width:961px) {
-  .app-shell[data-sidebar-collapsed="true"] .sidebar { padding-inline:3px; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav {
-    display:flex; flex-direction:column; justify-content:flex-start; gap:16px;
-    padding-block:8px; padding-inline:4px; scrollbar-width:thin; scrollbar-gutter:stable both-edges;
-    scrollbar-color:var(--admin-scroll-thumb,#d8d8d8) transparent; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__mark,
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__label,
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__copy,
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__count { display:none; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__label::before,
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__label::after,
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__mark::before,
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__mark::after { content:none; display:none; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav { min-inline-size:0; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__group {
-    flex:none; display:grid; align-content:start; gap:10px;
-    margin-block:0; padding-inline:0; min-inline-size:0; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__item {
-    display:flex; align-items:center; justify-content:center; box-sizing:border-box;
-    inline-size:min(36px,100%); block-size:auto; aspect-ratio:1 / 1;
-    min-block-size:0; max-inline-size:100%; flex:none; align-self:start; justify-self:center;
-    margin-inline:auto; padding:0; gap:0; text-indent:0; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__icon { flex:0 0 24px; margin-inline:0; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__icon svg { margin:0; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav__item:focus-visible { outline-offset:-2px; }
-  @supports not (scrollbar-color:auto) {
-    .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav { scrollbar-width:auto; }
-    .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav::-webkit-scrollbar { width:7px; height:7px; }
-    .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav::-webkit-scrollbar-thumb {
-      background:var(--admin-scroll-thumb,#d8d8d8); background-clip:padding-box;
-      border:2px solid transparent; border-radius:999px; }
-    .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav::-webkit-scrollbar-track { background:transparent; }
-  }
-}
-@media(min-width:961px) and (forced-colors:active), (min-width:961px) and (prefers-contrast:more), (min-width:961px) and (pointer:coarse) {
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav { padding-inline:0; scrollbar-color:auto; scrollbar-width:auto; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav::-webkit-scrollbar { width:revert; height:revert; }
-  .app-shell[data-sidebar-collapsed="true"] .sidebar .admin-nav::-webkit-scrollbar-thumb {
-    background:revert; border:revert; border-radius:revert; }
-}
-@media(prefers-reduced-motion:reduce) { .admin-nav__item { transition:none; } }
-```
-
-验收连续来回点击同组与跨组菜单、快速点击尚在悬停中的旧项，并用键盘导航／浏览器返回重复切换；在浅深主题下逐帧核对新旧两项标签、图标和计数。高亮沿实际矩形连续移动，前景保持可读蓝色／深色；不出现旧白字层、文字消失再出现或字重／宽度跳变。侧栏节点与导航滚动位置保持稳定，主题和正文入场不影响菜单文字。正文另按页面规则更新，不为消除菜单闪动而关闭所有组件动画。
+验收连续来回点击同组与跨组菜单、快速点击尚在悬停中的旧项，并用键盘导航／浏览器返回重复切换；在浅深主题下逐帧核对新旧两项标签、图标和计数。高亮沿实际矩形连续移动，蓝面覆盖部分为白字、蓝面外保留深字／组色，未选hover浅面独立；不出现未裁切白字层、文字消失再出现或字重／宽度跳变。侧栏节点与导航滚动位置保持稳定，主题和正文入场不影响菜单文字。正文另按页面规则更新，不为消除菜单闪动而关闭所有组件动画。
 
 **收起时不留标题竖线。**隐藏的是整个分组标题区域，包括独立mark元素、标题／分组wrapper的::before／::after、左border和背景渐变绘制的装饰；只隐藏标题文字span或设opacity:0不合格。同步移除标题行高度、padding、margin与空grid行，不得在图标之间留下蓝／紫／珊瑚／青短竖线或空标题行。已有库将标记画在父级时，在折叠作用域只撤销该装饰，不删除分组的tone映射；菜单图标仍保留组色。再次展开完整恢复标题和竖线，不能全局删除。
 
@@ -360,9 +265,9 @@ function saveSidebarCollapsed(collapsed) {
 按admin-components的侧栏合同修正共享导航。四组使用blue/violet/coral/cyan
 稳定映射，组标题前4×10短竖线分别蓝/紫/珊瑚/青、.6透明度，标题仍text-soft。
 每个未选菜单有24×24浅色底座、7圆角和17px彩色线框图标，文字12/550。
-当前路由的移动底面用最新01号#e2f2ff、圆角12、无阴影，文字/图标#067ad9；
-删除旧蓝渐变、蓝边与白字克隆，不改变真实路由；图标身份和未选组色仍可辨。
-来回切换时共享底面从实际矩形接续，手动420ms与自动扫描分别对照，
+当前路由的共享移动底面用180deg蓝渐变、11圆角、轻高光与短影，白字/白图标按覆盖同步；
+未选项hover显示独立浅色圆角底，不改变真实路由；图标身份和未选组色仍可辨。
+来回切换时共享底面从实际矩形接续，点击与hover分别对照，快反向保留当前位置/速度，
 保留源码允许的悬停反馈；菜单节点稳定，不随路由重挂载或让文字淡出再淡入。
 折叠保留彩色图标与可访问名称，标题/短竖线/伪元素/空标题行一起移除，展开恢复；
 菜单完整背景为1:1圆角正方形，默认36px，窄位等比适配；取消展开态min-height与padding。
@@ -993,6 +898,6 @@ overflow仅裁切有意越界的装饰，不用于掩盖文本；长标题允许
 
 逐个打开该页面用到的组件，依次核对默认、hover、press、键盘focus、disabled；异步组件再看loading、success、error。状态之间bounding box尺寸保持稳定；必需的文本换行属于自然增高，不能为了截图一致裁掉错误。
 
-以下情况属于样式偏离，需在目标项目修正：主按钮没有渐变／高光；所有圆角都变24；表单全部48–56高；导航选中只有一条蓝线而缺少最新01号共享浅色底面；图标变成emoji／实心杂色图；普通摘要错误采用大KPI结构；所有字段无标签；文字与图标基线不齐；select展开为另一套深色主题；loading改变按钮宽度；箭头按钮只变背景却不铺底；不同页相同状态色和字号不一致。
+以下情况属于样式偏离，需在目标项目修正：主按钮没有渐变／高光；所有圆角都变24；表单全部48–56高；导航选中缺少蓝渐变共享底面／白色前景，或未选hover无浅色整行背景；图标变成emoji／实心杂色图；普通摘要错误采用大KPI结构；所有字段无标签；文字与图标基线不齐；select展开为另一套深色主题；loading改变按钮宽度；箭头按钮只变背景却不铺底；不同页相同状态色和字号不一致。
 
 长表单、长名称、空数据与窄屏要处理真实内容压力；从同一组件与token调整，不能为通过一张静态图而硬编码文本、绝对定位所有字段或禁用浏览器缩放。

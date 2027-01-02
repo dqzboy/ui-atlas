@@ -1,10 +1,12 @@
 # 企业工作台与业务后台
 
+**视频更新入口：**先按[28项视频合同](admin-video-motion.md)查重并读取对应动作细则；实际布局尺寸优先，禁止照搬放大演示。蓝白侧栏使用[蓝渐变选中、独立浅色hover与平滑滑动](admin-sidebar-motion.md)，其余风格壳层保持。
+
 新建后台未指定视觉风格时，默认使用 [清爽蓝白后台](recipes/clean-admin.md)；指定“柔彩圆角／Pastel Rounded Admin”时使用 [柔彩圆角后台](recipes/pastel-admin.md)。两套样式分别加载，已有设计系统优先，不混用配色与组件。
 
 按实际业务对象选择结构：物流配载、企业门户、AI 工具、招聘、生产任务和统计列表的任务目标各不相同。先看条目摘要和静态总览，再查看相关单图细节；不要只因都采用蓝色就互换工作流。
 
-两套后台的重复动效统一采用[最新18组源码与动作合同](admin-lumen-motion.md)，先打开[可操作参考](templates/admin-lumen/index.html)再实施。旧重叠版本已移除，未重复业务场景保留。
+未被本次视频覆盖的源码动效采用[保留源码与动作合同](admin-lumen-motion.md)，直接读取[参考HTML源码](templates/admin-lumen/index.html)后实施，默认不启动服务或打开参考浏览器。旧重叠版本已移除，未重复业务场景保留。
 
 ## 证据与实现边界
 
@@ -141,4 +143,46 @@
 - 清晰度边界：浏览器实际渲染，保留截图像素，WebP无损转换；不放大、锐化或涂抹，不恢复截图编码已损失的细节。查看小字请打开独立原图。
 
 ![柔彩圆角后台浅色工作台](../assets/details/enterprise-workbenches/pastel-admin-light.webp)
+<!-- /ui-atlas:details -->
+
+<a id="admin-video-motion"></a>
+## 后台视频动效：28项逐帧组件
+
+- 条目：`enterprise-workbenches/admin-video-motion`
+- 实施：[完整配方](recipes/admin-video-motion.md)与[28项逐组件合同](admin-video-motion.md)，源码按合同直接读取；预览按需。
+- 最新视频优先；旧重复月历、照片堆叠、独立复制外观已移除。默认侧栏保留蓝渐变白字与浅色hover；控件按项目真实布局确定大小，不照搬演示放大尺寸。
+
+<!-- ui-atlas:details enterprise-workbenches/admin-video-motion -->
+![区间月历原像素关键帧](../assets/details/enterprise-workbenches/video-motion/b09-range-calendar.webp)
+
+- A01 支付票据与条码：[三帧 · 1042×555](../assets/details/enterprise-workbenches/video-motion/a01-receipt.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a01-receipt-motion.webp)
+- A02 多币卡包抽取：[三帧 · 976×383](../assets/details/enterprise-workbenches/video-motion/a02-wallet.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a02-wallet-motion.webp)
+- A03 订阅方案连续切换：[三帧 · 1030×499](../assets/details/enterprise-workbenches/video-motion/a03-pricing.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a03-pricing-motion.webp)
+- A04 深色连续打卡：[三帧 · 967×297](../assets/details/enterprise-workbenches/video-motion/a04-streak.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a04-streak-motion.webp)
+- A05 活动柱图与快捷记录：[三帧 · 1045×418](../assets/details/enterprise-workbenches/video-motion/a05-activity.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a05-activity-motion.webp)
+- A06 长按领取与粒子：[三帧 · 982×372](../assets/details/enterprise-workbenches/video-motion/a06-reward.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a06-reward-motion.webp)
+- A07 同意条退出与碎屑：[三帧 · 988×192](../assets/details/enterprise-workbenches/video-motion/a07-cookies.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a07-cookies-motion.webp)
+- A08 悬挂卡剪断与坠落：[三帧 · 934×531](../assets/details/enterprise-workbenches/video-motion/a08-hanging.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a08-hanging-motion.webp)
+- A09 连续签到徽章领取：[三帧 · 961×339](../assets/details/enterprise-workbenches/video-motion/a09-badge.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a09-badge-motion.webp)
+- A10 功耗曲线与节能切换：[三帧 · 961×355](../assets/details/enterprise-workbenches/video-motion/a10-energy.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/a10-energy-motion.webp)
+- B01 路线行进与地图转向：[三帧 · 2311×870](../assets/details/enterprise-workbenches/video-motion/b01-route.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b01-route-motion.webp)
+- B02 频率标尺与波形：[三帧 · 2440×372](../assets/details/enterprise-workbenches/video-motion/b02-radio.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b02-radio-motion.webp)
+- B03 细线时钟与睡眠波形：[三帧 · 2131×694](../assets/details/enterprise-workbenches/video-motion/b03-sleep-clock.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b03-sleep-clock-motion.webp)
+- B04 照片换序堆叠：[三帧 · 1891×538](../assets/details/enterprise-workbenches/video-motion/b04-photo-stack.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b04-photo-stack-motion.webp)
+- B05 同图黑白彩色对比：[三帧 · 2551×822](../assets/details/enterprise-workbenches/video-motion/b05-comparison.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b05-comparison-motion.webp)
+- B06 账户卡抽出与余额：[三帧 · 2296×788](../assets/details/enterprise-workbenches/video-motion/b06-account-wallet.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b06-account-wallet-motion.webp)
+- B07 整张便笺复制反馈：[三帧 · 2416×384](../assets/details/enterprise-workbenches/video-motion/b07-quote-copy.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b07-quote-copy-motion.webp)
+- B08 照片文件夹展开：[三帧 · 1336×408](../assets/details/enterprise-workbenches/video-motion/b08-photo-folder.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b08-photo-folder-motion.webp)
+- B09 区间月历跨行连带：[三帧 · 2422×867](../assets/details/enterprise-workbenches/video-motion/b09-range-calendar.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b09-range-calendar-motion.webp)
+- B10 通话控制与电平：[三帧 · 2416×351](../assets/details/enterprise-workbenches/video-motion/b10-call.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b10-call-motion.webp)
+- B11 提醒开关与任务保存：[三帧 · 2476×304](../assets/details/enterprise-workbenches/video-motion/b11-task.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b11-task-motion.webp)
+- B12 按住录音与展开波形：[三帧 · 2476×193](../assets/details/enterprise-workbenches/video-motion/b12-voice-memo.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b12-voice-memo-motion.webp)
+- B13 消息气泡连续出现：[三帧 · 2476×621](../assets/details/enterprise-workbenches/video-motion/b13-chat.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b13-chat-motion.webp)
+- B14 半圆仪表与营养数值：[三帧 · 2575×572](../assets/details/enterprise-workbenches/video-motion/b14-burn.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b14-burn-motion.webp)
+- B15 缺口步行目标环：[三帧 · 2680×588](../assets/details/enterprise-workbenches/video-motion/b15-walking.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b15-walking-motion.webp)
+- B16 体重柱图选择：[三帧 · 2575×295](../assets/details/enterprise-workbenches/video-motion/b16-weight.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b16-weight-motion.webp)
+- B17 刻度活动条展开柱图：[三帧 · 2575×393](../assets/details/enterprise-workbenches/video-motion/b17-activity-mix.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b17-activity-mix-motion.webp)
+- B18 睡眠棒棒糖图与月亮：[三帧 · 2680×658](../assets/details/enterprise-workbenches/video-motion/b18-nightly-rest.webp) · [原速局部片段](../assets/details/enterprise-workbenches/video-motion/b18-nightly-rest-motion.webp)
+- 局部纹理：[cobalt](../assets/details/enterprise-workbenches/video-motion/photos/cobalt.webp) · [comparison](../assets/details/enterprise-workbenches/video-motion/photos/comparison.webp) · [interior](../assets/details/enterprise-workbenches/video-motion/photos/interior.webp) · [jade](../assets/details/enterprise-workbenches/video-motion/photos/jade.webp) · [poppy](../assets/details/enterprise-workbenches/video-motion/photos/poppy.webp) · [silver](../assets/details/enterprise-workbenches/video-motion/photos/silver.webp)
+- 清晰度／边界：原像素裁切，不放大不锐化；动图保留源节奏，循环接缝不是实际产品行为。可操作重建尚不代表逐帧1:1验收，纹理被遮挡部分不可凭空恢复。
 <!-- /ui-atlas:details -->

@@ -1843,6 +1843,496 @@
       "bytes": 413680,
       "sha256": "241675531f04fb04b590625bc785f01a767a55451957574d033a6d6d3ae0513a",
       "bundled": true
+    },
+    "assets/details/enterprise-workbenches/video-motion/a01-receipt.webp": {
+      "bytes": 52668,
+      "sha256": "81807a35af3587fa4fe41009a9bba21bd2f0bd9dcfbc4f7157f3d02c5761888c",
+      "bundled": true,
+      "width": 1042,
+      "height": 555
+    },
+    "assets/details/enterprise-workbenches/video-motion/a01-receipt-motion.webp": {
+      "bytes": 715406,
+      "sha256": "db2225de414876943a6350116217e9e666cda5799c0ef883b9b846c1bb00916a",
+      "bundled": true,
+      "width": 342,
+      "height": 527,
+      "frames": 210,
+      "duration_ms": 3600
+    },
+    "assets/details/enterprise-workbenches/video-motion/a02-wallet.webp": {
+      "bytes": 48392,
+      "sha256": "aeade31b52e39c9254723e7c4f26b4639b4735bffc024a41f7bc6156bc1d6a69",
+      "bundled": true,
+      "width": 976,
+      "height": 383
+    },
+    "assets/details/enterprise-workbenches/video-motion/a02-wallet-motion.webp": {
+      "bytes": 717454,
+      "sha256": "1aa036cb3dbf46649616737adeeb3a503594110f03d09f5c3bf8006d55a1ee97",
+      "bundled": true,
+      "width": 320,
+      "height": 355,
+      "frames": 219,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/a03-pricing.webp": {
+      "bytes": 60992,
+      "sha256": "51ab3624bed76b6f4279466b35602cf17e5d27339501512de90dd7534832cdf7",
+      "bundled": true,
+      "width": 1030,
+      "height": 499
+    },
+    "assets/details/enterprise-workbenches/video-motion/a03-pricing-motion.webp": {
+      "bytes": 263310,
+      "sha256": "486b083426b5d5930e24d21ad2eb6461d9cb5bc4dd47d1c70248cb660e4aa822",
+      "bundled": true,
+      "width": 338,
+      "height": 471,
+      "frames": 71,
+      "duration_ms": 1400
+    },
+    "assets/details/enterprise-workbenches/video-motion/a04-streak.webp": {
+      "bytes": 29686,
+      "sha256": "7a02285c64e00d1cec73b11d74a0c21e7fa6b570fd8cdcc6f951b3870821aae5",
+      "bundled": true,
+      "width": 967,
+      "height": 297
+    },
+    "assets/details/enterprise-workbenches/video-motion/a04-streak-motion.webp": {
+      "bytes": 143682,
+      "sha256": "051aae1608a28075a5fbbafbe9e1bd21f2b70142b80e6e14fc47371992fcd4e3",
+      "bundled": true,
+      "width": 317,
+      "height": 269,
+      "frames": 140,
+      "duration_ms": 2600
+    },
+    "assets/details/enterprise-workbenches/video-motion/a05-activity.webp": {
+      "bytes": 45422,
+      "sha256": "ed474db0780de6d9722feca060d741c208dd77a780e6498483367c9cc5798b29",
+      "bundled": true,
+      "width": 1045,
+      "height": 418
+    },
+    "assets/details/enterprise-workbenches/video-motion/a05-activity-motion.webp": {
+      "bytes": 189324,
+      "sha256": "8c15bd36db9d57436d368f2550f91492d360a5b0e2b5af9adfa391bd7c9efb07",
+      "bundled": true,
+      "width": 343,
+      "height": 390,
+      "frames": 125,
+      "duration_ms": 2500
+    },
+    "assets/details/enterprise-workbenches/video-motion/a06-reward.webp": {
+      "bytes": 43406,
+      "sha256": "7985716d54068c36bb5b3d48fd69411c870835f9316add9e40a8defc4e32f235",
+      "bundled": true,
+      "width": 982,
+      "height": 372
+    },
+    "assets/details/enterprise-workbenches/video-motion/a06-reward-motion.webp": {
+      "bytes": 530212,
+      "sha256": "7d70f46875c032d20270217d38384219b00c5de13942eae9e45fffebd275be60",
+      "bundled": true,
+      "width": 322,
+      "height": 344,
+      "frames": 156,
+      "duration_ms": 2600
+    },
+    "assets/details/enterprise-workbenches/video-motion/a07-cookies.webp": {
+      "bytes": 9838,
+      "sha256": "f7d726c11b7f12d224e777b36df84cd99c0733078f5fac2476f20ed123fcb8c2",
+      "bundled": true,
+      "width": 988,
+      "height": 192
+    },
+    "assets/details/enterprise-workbenches/video-motion/a07-cookies-motion.webp": {
+      "bytes": 33810,
+      "sha256": "b80f01173f604d6cdb95140bf88b675dff320046a4d120767db4d340bcb246ac",
+      "bundled": true,
+      "width": 324,
+      "height": 164,
+      "frames": 39,
+      "duration_ms": 1100
+    },
+    "assets/details/enterprise-workbenches/video-motion/a08-hanging.webp": {
+      "bytes": 41512,
+      "sha256": "6cffeefe1cd92458287c8c5558f0cf52aef0846f858f303ff1f5c997f317acf9",
+      "bundled": true,
+      "width": 934,
+      "height": 531
+    },
+    "assets/details/enterprise-workbenches/video-motion/a08-hanging-motion.webp": {
+      "bytes": 934562,
+      "sha256": "1d86d77a18a6501a553c1f5dad82b07786f3ee2526cccb5a61683d1e22d16fa8",
+      "bundled": true,
+      "width": 306,
+      "height": 503,
+      "frames": 138,
+      "duration_ms": 2300
+    },
+    "assets/details/enterprise-workbenches/video-motion/a09-badge.webp": {
+      "bytes": 30676,
+      "sha256": "a78c3e662a9385b2e322a8102dd8aa7450a6b5462234d87f4eae9f16df3e975f",
+      "bundled": true,
+      "width": 961,
+      "height": 339
+    },
+    "assets/details/enterprise-workbenches/video-motion/a09-badge-motion.webp": {
+      "bytes": 221790,
+      "sha256": "4ee22063ffdbc7f33756fb86cf2315fffd8a3aefd909d85d7e7ad3a8b07d04aa",
+      "bundled": true,
+      "width": 315,
+      "height": 311,
+      "frames": 115,
+      "duration_ms": 2000
+    },
+    "assets/details/enterprise-workbenches/video-motion/a10-energy.webp": {
+      "bytes": 33200,
+      "sha256": "8cae434871302fad303080163bd14481341dcda78a27ab293ce9fb47b44163ef",
+      "bundled": true,
+      "width": 961,
+      "height": 355
+    },
+    "assets/details/enterprise-workbenches/video-motion/a10-energy-motion.webp": {
+      "bytes": 214356,
+      "sha256": "acdc370e5586478283009c4f058e2dd6c68901566b1a5b5f8b6d287d7b4f58d9",
+      "bundled": true,
+      "width": 315,
+      "height": 327,
+      "frames": 116,
+      "duration_ms": 2600
+    },
+    "assets/details/enterprise-workbenches/video-motion/b01-route.webp": {
+      "bytes": 104702,
+      "sha256": "36d9511835e07bb496db79b598f883935ad1c7a1762d72b3bbdf408300a131ed",
+      "bundled": true,
+      "width": 2311,
+      "height": 870
+    },
+    "assets/details/enterprise-workbenches/video-motion/b01-route-motion.webp": {
+      "bytes": 1667024,
+      "sha256": "03e3ae85ffcd0c8ebac427f2ab293419367ebeeeface19e9d02ef41b24a8cdc7",
+      "bundled": true,
+      "width": 765,
+      "height": 842,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b02-radio.webp": {
+      "bytes": 64768,
+      "sha256": "22f85c2aa0c06a8c120f915661652d93afc6f2d380cc7f7c6b84769d9f402be0",
+      "bundled": true,
+      "width": 2440,
+      "height": 372
+    },
+    "assets/details/enterprise-workbenches/video-motion/b02-radio-motion.webp": {
+      "bytes": 419760,
+      "sha256": "f9ecde99a947da9e09e553840c2d8c028a624fc64d8f5a8455ed6bf99a782426",
+      "bundled": true,
+      "width": 808,
+      "height": 344,
+      "frames": 57,
+      "duration_ms": 1900
+    },
+    "assets/details/enterprise-workbenches/video-motion/b03-sleep-clock.webp": {
+      "bytes": 108270,
+      "sha256": "1a265fda8f3b4484a368801bc47e402b40faf55a15b845b9b804b9a6fb360256",
+      "bundled": true,
+      "width": 2131,
+      "height": 694
+    },
+    "assets/details/enterprise-workbenches/video-motion/b03-sleep-clock-motion.webp": {
+      "bytes": 691598,
+      "sha256": "bfb8986d394670be6f953eee4a5696a50a3e7b85b5fd24d2fac59d73792be524",
+      "bundled": true,
+      "width": 705,
+      "height": 666,
+      "frames": 114,
+      "duration_ms": 3800
+    },
+    "assets/details/enterprise-workbenches/video-motion/b04-photo-stack.webp": {
+      "bytes": 134800,
+      "sha256": "49f0db47fd55a05972d8d67122e99c419d62aa244f4a03da237eba4856cbd15c",
+      "bundled": true,
+      "width": 1891,
+      "height": 538
+    },
+    "assets/details/enterprise-workbenches/video-motion/b04-photo-stack-motion.webp": {
+      "bytes": 2078226,
+      "sha256": "341af2459343bd28d605fd04ea04d49256e627cf9bf26d8b2f3f9db22c847655",
+      "bundled": true,
+      "width": 625,
+      "height": 510,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b05-comparison.webp": {
+      "bytes": 230850,
+      "sha256": "cfc55d9be62eafe420e96fc3ad90c0aec3d5a295c7d11f7d1e587bd52bca3ee3",
+      "bundled": true,
+      "width": 2551,
+      "height": 822
+    },
+    "assets/details/enterprise-workbenches/video-motion/b05-comparison-motion.webp": {
+      "bytes": 761506,
+      "sha256": "7765c4f26c7cbcd9448b4147995b1a72b48e40c98bad7189fbcf2b73bca18c59",
+      "bundled": true,
+      "width": 845,
+      "height": 794,
+      "frames": 72,
+      "duration_ms": 2400
+    },
+    "assets/details/enterprise-workbenches/video-motion/b06-account-wallet.webp": {
+      "bytes": 120310,
+      "sha256": "8b99847d9b5cfa9c2b335f20dad9573ea4b0786e3088b0dc95ebf665caeff2a9",
+      "bundled": true,
+      "width": 2296,
+      "height": 788
+    },
+    "assets/details/enterprise-workbenches/video-motion/b06-account-wallet-motion.webp": {
+      "bytes": 1926962,
+      "sha256": "52627d79a8095450956afb390cce4b6368aaf9b695c16f6dcf8f96ced5445f50",
+      "bundled": true,
+      "width": 760,
+      "height": 760,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b07-quote-copy.webp": {
+      "bytes": 40652,
+      "sha256": "c1fc1f16758ff509e6575780842293bb6daecb8fb218e1f492de8a3f3254dd56",
+      "bundled": true,
+      "width": 2416,
+      "height": 384
+    },
+    "assets/details/enterprise-workbenches/video-motion/b07-quote-copy-motion.webp": {
+      "bytes": 103438,
+      "sha256": "730e462d78d351249c5f33aa5bbe8ae87330b85da1fde5e8b0b4a469cc67c5a7",
+      "bundled": true,
+      "width": 800,
+      "height": 356,
+      "frames": 35,
+      "duration_ms": 2000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b08-photo-folder.webp": {
+      "bytes": 38022,
+      "sha256": "73650b0dea0b77aac09d1b8d22f12697d3a0136e6ab598011bed4b1e0d9d35de",
+      "bundled": true,
+      "width": 1336,
+      "height": 408
+    },
+    "assets/details/enterprise-workbenches/video-motion/b08-photo-folder-motion.webp": {
+      "bytes": 324866,
+      "sha256": "973f3574cfb14d725e2c2c3346dcbfe8d7cb364cf2a60d6b9bd8838015dda1a1",
+      "bundled": true,
+      "width": 440,
+      "height": 380,
+      "frames": 45,
+      "duration_ms": 3500
+    },
+    "assets/details/enterprise-workbenches/video-motion/b09-range-calendar.webp": {
+      "bytes": 83668,
+      "sha256": "4249173d879cfcd0226252ab72b248cc609ecf99a6f17872e3781132d468677a",
+      "bundled": true,
+      "width": 2422,
+      "height": 867
+    },
+    "assets/details/enterprise-workbenches/video-motion/b09-range-calendar-motion.webp": {
+      "bytes": 463488,
+      "sha256": "14ada2c55396a64566794df27a77fd1d3e5ebb45fc1b72a98369cfc97c45b858",
+      "bundled": true,
+      "width": 802,
+      "height": 839,
+      "frames": 109,
+      "duration_ms": 5000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b10-call.webp": {
+      "bytes": 39178,
+      "sha256": "2eccfdb89fd576ca49f8ce598a431da3abdbb62a1902140ac00a3734016b11d9",
+      "bundled": true,
+      "width": 2416,
+      "height": 351
+    },
+    "assets/details/enterprise-workbenches/video-motion/b10-call-motion.webp": {
+      "bytes": 271244,
+      "sha256": "59491baf7435974d9a240fd8a8966de07b058ec37b03a8abfbfa0d9dc93f8cfb",
+      "bundled": true,
+      "width": 800,
+      "height": 323,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b11-task.webp": {
+      "bytes": 49320,
+      "sha256": "9ff8107d8200add7b2e3369608dab4a240a6ce430289b4eb7ec73d7f90906f81",
+      "bundled": true,
+      "width": 2476,
+      "height": 304
+    },
+    "assets/details/enterprise-workbenches/video-motion/b11-task-motion.webp": {
+      "bytes": 628332,
+      "sha256": "d808b568255471ebe805243aedf67e327787380d5ec21f2f30e46856df5ddc87",
+      "bundled": true,
+      "width": 820,
+      "height": 276,
+      "frames": 104,
+      "duration_ms": 3800
+    },
+    "assets/details/enterprise-workbenches/video-motion/b12-voice-memo.webp": {
+      "bytes": 20350,
+      "sha256": "c707a29ae0ddda5809e0bed2f60b93d677efa7954118eedf8d5939d392a02fe3",
+      "bundled": true,
+      "width": 2476,
+      "height": 193
+    },
+    "assets/details/enterprise-workbenches/video-motion/b12-voice-memo-motion.webp": {
+      "bytes": 338074,
+      "sha256": "8016aa2c77ab588cba43d2bacaf8e4096398aeebbe82786ec796e10a58ebfca0",
+      "bundled": true,
+      "width": 820,
+      "height": 165,
+      "frames": 75,
+      "duration_ms": 2500
+    },
+    "assets/details/enterprise-workbenches/video-motion/b13-chat.webp": {
+      "bytes": 44128,
+      "sha256": "8107e4bc85d8b642029430f4fa327e3df77f5b65983ab814c56e787bd6450815",
+      "bundled": true,
+      "width": 2476,
+      "height": 621
+    },
+    "assets/details/enterprise-workbenches/video-motion/b13-chat-motion.webp": {
+      "bytes": 319922,
+      "sha256": "2781cbb09f384964a985b25b73d95fe2da2d2536adabc4510f4d5c18816ce390",
+      "bundled": true,
+      "width": 820,
+      "height": 593,
+      "frames": 148,
+      "duration_ms": 5000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b14-burn.webp": {
+      "bytes": 78620,
+      "sha256": "b6cca6295837cd0abbeb84acca44420f98e7e5802ad095685134b639ccb45b64",
+      "bundled": true,
+      "width": 2575,
+      "height": 572
+    },
+    "assets/details/enterprise-workbenches/video-motion/b14-burn-motion.webp": {
+      "bytes": 582908,
+      "sha256": "6b505d633b7488e5da4c3ef9c2aac8a5583a73f6f28205edef815e2d10053f0a",
+      "bundled": true,
+      "width": 853,
+      "height": 544,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b15-walking.webp": {
+      "bytes": 70678,
+      "sha256": "1804a3773847b58a001d148ce9456862ee8f5ea5585bf0cfa491a048d3917ea8",
+      "bundled": true,
+      "width": 2680,
+      "height": 588
+    },
+    "assets/details/enterprise-workbenches/video-motion/b15-walking-motion.webp": {
+      "bytes": 569798,
+      "sha256": "6d2b938d6a3ed6b9e1c5ace052d107b50b7914f64892a2055a550e33d1e178ce",
+      "bundled": true,
+      "width": 888,
+      "height": 560,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b16-weight.webp": {
+      "bytes": 37818,
+      "sha256": "f3deffb3ea49c50d135fc53ab1a9792c5188eaf9d6d0beedc22ae5f1169aa894",
+      "bundled": true,
+      "width": 2575,
+      "height": 295
+    },
+    "assets/details/enterprise-workbenches/video-motion/b16-weight-motion.webp": {
+      "bytes": 221854,
+      "sha256": "531a0ca160b238173644536d57fbc38f37094b50e9b55c9bda19180c522874dd",
+      "bundled": true,
+      "width": 853,
+      "height": 267,
+      "frames": 118,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/b17-activity-mix.webp": {
+      "bytes": 50942,
+      "sha256": "03979469a63ece002da1b4433233b8307035d71e41a9da65e61a42832b8c0cae",
+      "bundled": true,
+      "width": 2575,
+      "height": 393
+    },
+    "assets/details/enterprise-workbenches/video-motion/b17-activity-mix-motion.webp": {
+      "bytes": 340222,
+      "sha256": "ca6574ba030cb721b9fb24c3825cfbe6906a795783131745b30dd93ced83f896",
+      "bundled": true,
+      "width": 853,
+      "height": 365,
+      "frames": 93,
+      "duration_ms": 3200
+    },
+    "assets/details/enterprise-workbenches/video-motion/b18-nightly-rest.webp": {
+      "bytes": 58196,
+      "sha256": "62c740a27d07fc9fd771236a6142a223b51e25b2dc36739120536c522d0ce97e",
+      "bundled": true,
+      "width": 2680,
+      "height": 658
+    },
+    "assets/details/enterprise-workbenches/video-motion/b18-nightly-rest-motion.webp": {
+      "bytes": 439874,
+      "sha256": "a078c8db2e9243222d62fd0e61f892fffe88bd7df458c47f579b2563aff3a5d1",
+      "bundled": true,
+      "width": 888,
+      "height": 630,
+      "frames": 120,
+      "duration_ms": 4000
+    },
+    "assets/details/enterprise-workbenches/video-motion/photos/cobalt.webp": {
+      "bytes": 24206,
+      "sha256": "0faf70e2ce04a84635490ebd172083be3f6b009839ed936825ef3d71328269ee",
+      "bundled": true,
+      "width": 365,
+      "height": 275
+    },
+    "assets/details/enterprise-workbenches/video-motion/photos/comparison.webp": {
+      "bytes": 70652,
+      "sha256": "66bcaee88f6de8042e294933500e8e75ac7a402ab8bc5dd6a11efb7bde362c5d",
+      "bundled": true,
+      "width": 675,
+      "height": 590
+    },
+    "assets/details/enterprise-workbenches/video-motion/photos/interior.webp": {
+      "bytes": 1246,
+      "sha256": "be17b2b7caa090e6dab237b397ab8b84ae62234246370e1f84f5329de8e35628",
+      "bundled": true,
+      "width": 110,
+      "height": 60
+    },
+    "assets/details/enterprise-workbenches/video-motion/photos/jade.webp": {
+      "bytes": 1076,
+      "sha256": "b56119639ad7813f0cba634755737ee7ad9fcfaf645804c3c5401c72d905d932",
+      "bundled": true,
+      "width": 25,
+      "height": 205
+    },
+    "assets/details/enterprise-workbenches/video-motion/photos/poppy.webp": {
+      "bytes": 21016,
+      "sha256": "aca52a8c4461b5ca44c5affc3a41a30701eff9216b9d9475db2e209030a1ef84",
+      "bundled": true,
+      "width": 330,
+      "height": 235
+    },
+    "assets/details/enterprise-workbenches/video-motion/photos/silver.webp": {
+      "bytes": 11648,
+      "sha256": "f3a825d2078b6a67307053b63ea63fd2b2c3bfee4f2c764358602c8ed3d925b8",
+      "bundled": true,
+      "width": 330,
+      "height": 234
     }
   }
 }

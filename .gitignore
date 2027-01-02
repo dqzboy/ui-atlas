@@ -74,3 +74,9 @@ graft/
 # Bundled glass style reference images.
 !/assets/details/glass-materials/ios-macos-glass/
 !/assets/details/glass-materials/ios-macos-glass/*.webp
+
+# Bundled original-pixel crops and local textures from the two supplied UI videos.
+!/assets/details/enterprise-workbenches/video-motion/
+!/assets/details/enterprise-workbenches/video-motion/*.webp
+!/assets/details/enterprise-workbenches/video-motion/photos/
+!/assets/details/enterprise-workbenches/video-motion/photos/*.webp

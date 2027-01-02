@@ -6,7 +6,7 @@
 
 A UI reference skill for AI coding assistants. Turn ideas like “make this button feel more tactile,” “add subtle motion,” or “improve the dashboard layout” into concrete interfaces and interactions.
 
-Includes **216 references across 18 categories**, covering everyday components, interaction and motion, page layouts, materials, and typography. Curated visuals and implementation recipes help AI choose an approach, build it in your existing project, and check the result.
+Includes **217 references across 18 categories**, covering everyday components, interaction and motion, page layouts, materials, and typography. Curated visuals and implementation recipes help AI choose an approach, build it in your existing project, and check the result.
 
 New admin projects default to the [Clean Blue & White Admin](references/recipes/clean-admin.md) style when no other style is specified, with guidance for sign-in pages, layouts, buttons, and component motion. Prefer a softer look? Choose [Pastel Rounded Admin](references/recipes/pastel-admin.md): purple and yellow accents, pastel metrics, and rounded white panels.
 

@@ -47,7 +47,11 @@ def main():
                        if p.is_relative_to(root / 'references/templates/admin-lumen')]
     if sum(p.stat().st_size for p in lumen_templates) > 512 * 1024:
         raise SystemExit('Lumen reference exceeds 512 KiB; inspect repeated assets or scripts.')
-    if sum(p.stat().st_size for p in templates if p not in lumen_templates) > 256 * 1024:
+    video_templates = [p for p in templates
+                       if p.is_relative_to(root / 'references/templates/admin-video-motion')]
+    if sum(p.stat().st_size for p in video_templates) > 256 * 1024:
+        raise SystemExit('Video reconstruction references exceed 256 KiB; inspect repeated code/assets.')
+    if sum(p.stat().st_size for p in templates if p not in lumen_templates + video_templates) > 256 * 1024:
         raise SystemExit('Runnable references exceed 256 KiB; inspect unexpected template content.')
     bundled = [root / p for p, record in load_manifest(root)['files'].items()
                if record.get('bundled')]
@@ -59,7 +63,13 @@ def main():
     }]
     if sum(p.stat().st_size for p in pastel_previews) > 1024 * 1024:
         raise SystemExit('Pastel admin theme previews exceed 1 MiB; review encoding and duplicate states.')
-    if sum(p.stat().st_size for p in bundled if p not in pastel_previews) > 32 * 1024 * 1024:
+    video_evidence = [p for p in bundled if p.is_relative_to(
+        root / 'assets/details/enterprise-workbenches/video-motion')]
+    # Bounded native-pixel crops of the two user-supplied videos; never bundle
+    # the raw source videos or treat preview zoom as production geometry.
+    if sum(p.stat().st_size for p in video_evidence) > 20 * 1024 * 1024:
+        raise SystemExit('Video evidence exceeds 20 MiB; review crop selection and duplicated frames.')
+    if sum(p.stat().st_size for p in bundled if p not in pastel_previews + video_evidence) > 32 * 1024 * 1024:
         raise SystemExit('Bundled reference media exceeds 32 MiB; review duplicate states and encoding.')
     members = [(path, path.relative_to(root).as_posix()) for path in paths + bundled]
     if args.with_media:

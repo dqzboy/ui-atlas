@@ -1,0 +1,1002 @@
+{
+  "evidence": "user-provided-video-crops",
+  "implementation_status": "video-derived reconstruction; not certified pixel/frame parity",
+  "sources": {
+    "ui01.mp4": {
+      "sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2",
+      "width": 1440,
+      "height": 1080,
+      "fps": 60,
+      "duration_ms": 15000
+    },
+    "ui02.mp4": {
+      "sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f",
+      "width": 1920,
+      "height": 1440,
+      "fps": 30,
+      "duration_ms": 32000
+    }
+  },
+  "scenes": [
+    {
+      "id": "A01",
+      "key": "receipt",
+      "title": "支付票据与条码",
+      "source": "ui01.mp4",
+      "crop": [
+        36,
+        70,
+        378,
+        597
+      ],
+      "times": [
+        0,
+        8.25,
+        10.35
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a01-receipt.webp",
+      "width": 1042,
+      "height": 555,
+      "bytes": 52668,
+      "sha256": "81807a35af3587fa4fe41009a9bba21bd2f0bd9dcfbc4f7157f3d02c5761888c",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a01-receipt-motion.webp",
+        "start": 7.6,
+        "duration": 3.6,
+        "width": 342,
+        "height": 527,
+        "frames": 210,
+        "duration_ms": 3600,
+        "fps": 60,
+        "bytes": 715406,
+        "sha256": "db2225de414876943a6350116217e9e666cda5799c0ef883b9b846c1bb00916a"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A02",
+      "key": "wallet",
+      "title": "多币卡包抽取",
+      "source": "ui01.mp4",
+      "crop": [
+        398,
+        70,
+        718,
+        425
+      ],
+      "times": [
+        0,
+        1.1,
+        3.9
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a02-wallet.webp",
+      "width": 976,
+      "height": 383,
+      "bytes": 48392,
+      "sha256": "aeade31b52e39c9254723e7c4f26b4639b4735bffc024a41f7bc6156bc1d6a69",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a02-wallet-motion.webp",
+        "start": 0,
+        "duration": 4,
+        "width": 320,
+        "height": 355,
+        "frames": 219,
+        "duration_ms": 4000,
+        "fps": 60,
+        "bytes": 717454,
+        "sha256": "1aa036cb3dbf46649616737adeeb3a503594110f03d09f5c3bf8006d55a1ee97"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A03",
+      "key": "pricing",
+      "title": "订阅方案连续切换",
+      "source": "ui01.mp4",
+      "crop": [
+        737,
+        70,
+        1075,
+        541
+      ],
+      "times": [
+        2.2,
+        2.65,
+        3.1
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a03-pricing.webp",
+      "width": 1030,
+      "height": 499,
+      "bytes": 60992,
+      "sha256": "51ab3624bed76b6f4279466b35602cf17e5d27339501512de90dd7534832cdf7",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a03-pricing-motion.webp",
+        "start": 2.2,
+        "duration": 1.4,
+        "width": 338,
+        "height": 471,
+        "frames": 71,
+        "duration_ms": 1400,
+        "fps": 60,
+        "bytes": 263310,
+        "sha256": "486b083426b5d5930e24d21ad2eb6461d9cb5bc4dd47d1c70248cb660e4aa822"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A04",
+      "key": "streak",
+      "title": "深色连续打卡",
+      "source": "ui01.mp4",
+      "crop": [
+        1093,
+        69,
+        1410,
+        338
+      ],
+      "times": [
+        0,
+        4.6,
+        6.8
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a04-streak.webp",
+      "width": 967,
+      "height": 297,
+      "bytes": 29686,
+      "sha256": "7a02285c64e00d1cec73b11d74a0c21e7fa6b570fd8cdcc6f951b3870821aae5",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a04-streak-motion.webp",
+        "start": 4.4,
+        "duration": 2.6,
+        "width": 317,
+        "height": 269,
+        "frames": 140,
+        "duration_ms": 2600,
+        "fps": 60,
+        "bytes": 143682,
+        "sha256": "051aae1608a28075a5fbbafbe9e1bd21f2b70142b80e6e14fc47371992fcd4e3"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A05",
+      "key": "activity",
+      "title": "活动柱图与快捷记录",
+      "source": "ui01.mp4",
+      "crop": [
+        36,
+        620,
+        379,
+        1010
+      ],
+      "times": [
+        0,
+        5.1,
+        8.0
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a05-activity.webp",
+      "width": 1045,
+      "height": 418,
+      "bytes": 45422,
+      "sha256": "ed474db0780de6d9722feca060d741c208dd77a780e6498483367c9cc5798b29",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a05-activity-motion.webp",
+        "start": 4,
+        "duration": 2.5,
+        "width": 343,
+        "height": 390,
+        "frames": 125,
+        "duration_ms": 2500,
+        "fps": 60,
+        "bytes": 189324,
+        "sha256": "8c15bd36db9d57436d368f2550f91492d360a5b0e2b5af9adfa391bd7c9efb07"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A06",
+      "key": "reward",
+      "title": "长按领取与粒子",
+      "source": "ui01.mp4",
+      "crop": [
+        398,
+        490,
+        720,
+        834
+      ],
+      "times": [
+        3.5,
+        4.35,
+        5.2
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a06-reward.webp",
+      "width": 982,
+      "height": 372,
+      "bytes": 43406,
+      "sha256": "7985716d54068c36bb5b3d48fd69411c870835f9316add9e40a8defc4e32f235",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a06-reward-motion.webp",
+        "start": 3.3,
+        "duration": 2.6,
+        "width": 322,
+        "height": 344,
+        "frames": 156,
+        "duration_ms": 2600,
+        "fps": 60,
+        "bytes": 530212,
+        "sha256": "7d70f46875c032d20270217d38384219b00c5de13942eae9e45fffebd275be60"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A07",
+      "key": "cookies",
+      "title": "同意条退出与碎屑",
+      "source": "ui01.mp4",
+      "crop": [
+        396,
+        849,
+        720,
+        1013
+      ],
+      "times": [
+        4.9,
+        5.5,
+        5.9
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a07-cookies.webp",
+      "width": 988,
+      "height": 192,
+      "bytes": 9838,
+      "sha256": "f7d726c11b7f12d224e777b36df84cd99c0733078f5fac2476f20ed123fcb8c2",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a07-cookies-motion.webp",
+        "start": 5.1,
+        "duration": 1.1,
+        "width": 324,
+        "height": 164,
+        "frames": 39,
+        "duration_ms": 1100,
+        "fps": 60,
+        "bytes": 33810,
+        "sha256": "b80f01173f604d6cdb95140bf88b675dff320046a4d120767db4d340bcb246ac"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A08",
+      "key": "hanging",
+      "title": "悬挂卡剪断与坠落",
+      "source": "ui01.mp4",
+      "crop": [
+        774,
+        557,
+        1080,
+        1060
+      ],
+      "times": [
+        0,
+        0.7,
+        1.25
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a08-hanging.webp",
+      "width": 934,
+      "height": 531,
+      "bytes": 41512,
+      "sha256": "6cffeefe1cd92458287c8c5558f0cf52aef0846f858f303ff1f5c997f317acf9",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a08-hanging-motion.webp",
+        "start": 0,
+        "duration": 2.3,
+        "width": 306,
+        "height": 503,
+        "frames": 138,
+        "duration_ms": 2300,
+        "fps": 60,
+        "bytes": 934562,
+        "sha256": "1d86d77a18a6501a553c1f5dad82b07786f3ee2526cccb5a61683d1e22d16fa8"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A09",
+      "key": "badge",
+      "title": "连续签到徽章领取",
+      "source": "ui01.mp4",
+      "crop": [
+        1095,
+        354,
+        1410,
+        665
+      ],
+      "times": [
+        0,
+        6.9,
+        8.1
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a09-badge.webp",
+      "width": 961,
+      "height": 339,
+      "bytes": 30676,
+      "sha256": "a78c3e662a9385b2e322a8102dd8aa7450a6b5462234d87f4eae9f16df3e975f",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a09-badge-motion.webp",
+        "start": 6.5,
+        "duration": 2,
+        "width": 315,
+        "height": 311,
+        "frames": 115,
+        "duration_ms": 2000,
+        "fps": 60,
+        "bytes": 221790,
+        "sha256": "4ee22063ffdbc7f33756fb86cf2315fffd8a3aefd909d85d7e7ad3a8b07d04aa"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "A10",
+      "key": "energy",
+      "title": "功耗曲线与节能切换",
+      "source": "ui01.mp4",
+      "crop": [
+        1095,
+        685,
+        1410,
+        1012
+      ],
+      "times": [
+        0,
+        5.5,
+        6.8
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/a10-energy.webp",
+      "width": 961,
+      "height": 355,
+      "bytes": 33200,
+      "sha256": "8cae434871302fad303080163bd14481341dcda78a27ab293ce9fb47b44163ef",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/a10-energy-motion.webp",
+        "start": 4.5,
+        "duration": 2.6,
+        "width": 315,
+        "height": 327,
+        "frames": 116,
+        "duration_ms": 2600,
+        "fps": 60,
+        "bytes": 214356,
+        "sha256": "acdc370e5586478283009c4f058e2dd6c68901566b1a5b5f8b6d287d7b4f58d9"
+      },
+      "source_sha256": "d9a6387d8dcf6bb23022c26e3bbfdff43e46357c3fc39606c551e2ed27baf2b2"
+    },
+    {
+      "id": "B01",
+      "key": "route",
+      "title": "路线行进与地图转向",
+      "source": "ui02.mp4",
+      "crop": [
+        95,
+        125,
+        860,
+        967
+      ],
+      "times": [
+        2,
+        3.2,
+        6
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b01-route.webp",
+      "width": 2311,
+      "height": 870,
+      "bytes": 104702,
+      "sha256": "36d9511835e07bb496db79b598f883935ad1c7a1762d72b3bbdf408300a131ed",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b01-route-motion.webp",
+        "start": 2.5,
+        "duration": 4,
+        "width": 765,
+        "height": 842,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 1667024,
+        "sha256": "03e3ae85ffcd0c8ebac427f2ab293419367ebeeeface19e9d02ef41b24a8cdc7"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B02",
+      "key": "radio",
+      "title": "频率标尺与波形",
+      "source": "ui02.mp4",
+      "crop": [
+        77,
+        1002,
+        885,
+        1346
+      ],
+      "times": [
+        2,
+        5,
+        6.3
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b02-radio.webp",
+      "width": 2440,
+      "height": 372,
+      "bytes": 64768,
+      "sha256": "22f85c2aa0c06a8c120f915661652d93afc6f2d380cc7f7c6b84769d9f402be0",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b02-radio-motion.webp",
+        "start": 4.8,
+        "duration": 1.9,
+        "width": 808,
+        "height": 344,
+        "frames": 57,
+        "duration_ms": 1900,
+        "fps": 30,
+        "bytes": 419760,
+        "sha256": "f9ecde99a947da9e09e553840c2d8c028a624fc64d8f5a8455ed6bf99a782426"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B03",
+      "key": "sleep-clock",
+      "title": "细线时钟与睡眠波形",
+      "source": "ui02.mp4",
+      "crop": [
+        1090,
+        126,
+        1795,
+        792
+      ],
+      "times": [
+        2,
+        3.3,
+        5.5
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b03-sleep-clock.webp",
+      "width": 2131,
+      "height": 694,
+      "bytes": 108270,
+      "sha256": "1a265fda8f3b4484a368801bc47e402b40faf55a15b845b9b804b9a6fb360256",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b03-sleep-clock-motion.webp",
+        "start": 2,
+        "duration": 3.8,
+        "width": 705,
+        "height": 666,
+        "frames": 114,
+        "duration_ms": 3800,
+        "fps": 30,
+        "bytes": 691598,
+        "sha256": "bfb8986d394670be6f953eee4a5696a50a3e7b85b5fd24d2fac59d73792be524"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B04",
+      "key": "photo-stack",
+      "title": "照片换序堆叠",
+      "source": "ui02.mp4",
+      "crop": [
+        1110,
+        830,
+        1735,
+        1340
+      ],
+      "times": [
+        2,
+        3.1,
+        5.9
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b04-photo-stack.webp",
+      "width": 1891,
+      "height": 538,
+      "bytes": 134800,
+      "sha256": "49f0db47fd55a05972d8d67122e99c419d62aa244f4a03da237eba4856cbd15c",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b04-photo-stack-motion.webp",
+        "start": 2,
+        "duration": 4,
+        "width": 625,
+        "height": 510,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 2078226,
+        "sha256": "341af2459343bd28d605fd04ea04d49256e627cf9bf26d8b2f3f9db22c847655"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B05",
+      "key": "comparison",
+      "title": "同图黑白彩色对比",
+      "source": "ui02.mp4",
+      "crop": [
+        55,
+        132,
+        900,
+        926
+      ],
+      "times": [
+        9,
+        10,
+        11
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b05-comparison.webp",
+      "width": 2551,
+      "height": 822,
+      "bytes": 230850,
+      "sha256": "cfc55d9be62eafe420e96fc3ad90c0aec3d5a295c7d11f7d1e587bd52bca3ee3",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b05-comparison-motion.webp",
+        "start": 9.4,
+        "duration": 2.4,
+        "width": 845,
+        "height": 794,
+        "frames": 72,
+        "duration_ms": 2400,
+        "fps": 30,
+        "bytes": 761506,
+        "sha256": "7765c4f26c7cbcd9448b4147995b1a72b48e40c98bad7189fbcf2b73bca18c59"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B06",
+      "key": "account-wallet",
+      "title": "账户卡抽出与余额",
+      "source": "ui02.mp4",
+      "crop": [
+        1060,
+        90,
+        1820,
+        850
+      ],
+      "times": [
+        9,
+        10,
+        12
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b06-account-wallet.webp",
+      "width": 2296,
+      "height": 788,
+      "bytes": 120310,
+      "sha256": "8b99847d9b5cfa9c2b335f20dad9573ea4b0786e3088b0dc95ebf665caeff2a9",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b06-account-wallet-motion.webp",
+        "start": 9,
+        "duration": 4,
+        "width": 760,
+        "height": 760,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 1926962,
+        "sha256": "52627d79a8095450956afb390cce4b6368aaf9b695c16f6dcf8f96ced5445f50"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B07",
+      "key": "quote-copy",
+      "title": "整张便笺复制反馈",
+      "source": "ui02.mp4",
+      "crop": [
+        85,
+        960,
+        885,
+        1316
+      ],
+      "times": [
+        10,
+        11.8,
+        13
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b07-quote-copy.webp",
+      "width": 2416,
+      "height": 384,
+      "bytes": 40652,
+      "sha256": "c1fc1f16758ff509e6575780842293bb6daecb8fb218e1f492de8a3f3254dd56",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b07-quote-copy-motion.webp",
+        "start": 11,
+        "duration": 2,
+        "width": 800,
+        "height": 356,
+        "frames": 35,
+        "duration_ms": 2000,
+        "fps": 30,
+        "bytes": 103438,
+        "sha256": "730e462d78d351249c5f33aa5bbe8ae87330b85da1fde5e8b0b4a469cc67c5a7"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B08",
+      "key": "photo-folder",
+      "title": "照片文件夹展开",
+      "source": "ui02.mp4",
+      "crop": [
+        1220,
+        970,
+        1660,
+        1350
+      ],
+      "times": [
+        9,
+        10.8,
+        12
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b08-photo-folder.webp",
+      "width": 1336,
+      "height": 408,
+      "bytes": 38022,
+      "sha256": "73650b0dea0b77aac09d1b8d22f12697d3a0136e6ab598011bed4b1e0d9d35de",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b08-photo-folder-motion.webp",
+        "start": 9.5,
+        "duration": 3.5,
+        "width": 440,
+        "height": 380,
+        "frames": 45,
+        "duration_ms": 3500,
+        "fps": 30,
+        "bytes": 324866,
+        "sha256": "973f3574cfb14d725e2c2c3346dcbfe8d7cb364cf2a60d6b9bd8838015dda1a1"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B09",
+      "key": "range-calendar",
+      "title": "区间月历跨行连带",
+      "source": "ui02.mp4",
+      "crop": [
+        82,
+        160,
+        884,
+        999
+      ],
+      "times": [
+        16,
+        18,
+        20
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b09-range-calendar.webp",
+      "width": 2422,
+      "height": 867,
+      "bytes": 83668,
+      "sha256": "4249173d879cfcd0226252ab72b248cc609ecf99a6f17872e3781132d468677a",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b09-range-calendar-motion.webp",
+        "start": 16,
+        "duration": 5,
+        "width": 802,
+        "height": 839,
+        "frames": 109,
+        "duration_ms": 5000,
+        "fps": 30,
+        "bytes": 463488,
+        "sha256": "14ada2c55396a64566794df27a77fd1d3e5ebb45fc1b72a98369cfc97c45b858"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B10",
+      "key": "call",
+      "title": "通话控制与电平",
+      "source": "ui02.mp4",
+      "crop": [
+        83,
+        1002,
+        883,
+        1325
+      ],
+      "times": [
+        16,
+        18,
+        20
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b10-call.webp",
+      "width": 2416,
+      "height": 351,
+      "bytes": 39178,
+      "sha256": "2eccfdb89fd576ca49f8ce598a431da3abdbb62a1902140ac00a3734016b11d9",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b10-call-motion.webp",
+        "start": 16,
+        "duration": 4,
+        "width": 800,
+        "height": 323,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 271244,
+        "sha256": "59491baf7435974d9a240fd8a8966de07b058ec37b03a8abfbfa0d9dc93f8cfb"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B11",
+      "key": "task",
+      "title": "提醒开关与任务保存",
+      "source": "ui02.mp4",
+      "crop": [
+        1030,
+        172,
+        1850,
+        448
+      ],
+      "times": [
+        16,
+        18,
+        20.2
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b11-task.webp",
+      "width": 2476,
+      "height": 304,
+      "bytes": 49320,
+      "sha256": "9ff8107d8200add7b2e3369608dab4a240a6ce430289b4eb7ec73d7f90906f81",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b11-task-motion.webp",
+        "start": 16.5,
+        "duration": 3.8,
+        "width": 820,
+        "height": 276,
+        "frames": 104,
+        "duration_ms": 3800,
+        "fps": 30,
+        "bytes": 628332,
+        "sha256": "d808b568255471ebe805243aedf67e327787380d5ec21f2f30e46856df5ddc87"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B12",
+      "key": "voice-memo",
+      "title": "按住录音与展开波形",
+      "source": "ui02.mp4",
+      "crop": [
+        1035,
+        530,
+        1855,
+        695
+      ],
+      "times": [
+        16,
+        18,
+        19
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b12-voice-memo.webp",
+      "width": 2476,
+      "height": 193,
+      "bytes": 20350,
+      "sha256": "c707a29ae0ddda5809e0bed2f60b93d677efa7954118eedf8d5939d392a02fe3",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b12-voice-memo-motion.webp",
+        "start": 16.8,
+        "duration": 2.5,
+        "width": 820,
+        "height": 165,
+        "frames": 75,
+        "duration_ms": 2500,
+        "fps": 30,
+        "bytes": 338074,
+        "sha256": "8016aa2c77ab588cba43d2bacaf8e4096398aeebbe82786ec796e10a58ebfca0"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B13",
+      "key": "chat",
+      "title": "消息气泡连续出现",
+      "source": "ui02.mp4",
+      "crop": [
+        1035,
+        747,
+        1855,
+        1340
+      ],
+      "times": [
+        16,
+        18,
+        20.5
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b13-chat.webp",
+      "width": 2476,
+      "height": 621,
+      "bytes": 44128,
+      "sha256": "8107e4bc85d8b642029430f4fa327e3df77f5b65983ab814c56e787bd6450815",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b13-chat-motion.webp",
+        "start": 16,
+        "duration": 5,
+        "width": 820,
+        "height": 593,
+        "frames": 148,
+        "duration_ms": 5000,
+        "fps": 30,
+        "bytes": 319922,
+        "sha256": "2781cbb09f384964a985b25b73d95fe2da2d2536adabc4510f4d5c18816ce390"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B14",
+      "key": "burn",
+      "title": "半圆仪表与营养数值",
+      "source": "ui02.mp4",
+      "crop": [
+        65,
+        122,
+        918,
+        666
+      ],
+      "times": [
+        24,
+        26,
+        28
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b14-burn.webp",
+      "width": 2575,
+      "height": 572,
+      "bytes": 78620,
+      "sha256": "b6cca6295837cd0abbeb84acca44420f98e7e5802ad095685134b639ccb45b64",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b14-burn-motion.webp",
+        "start": 24,
+        "duration": 4,
+        "width": 853,
+        "height": 544,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 582908,
+        "sha256": "6b505d633b7488e5da4c3ef9c2aac8a5583a73f6f28205edef815e2d10053f0a"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B15",
+      "key": "walking",
+      "title": "缺口步行目标环",
+      "source": "ui02.mp4",
+      "crop": [
+        960,
+        122,
+        1848,
+        682
+      ],
+      "times": [
+        24,
+        26,
+        28
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b15-walking.webp",
+      "width": 2680,
+      "height": 588,
+      "bytes": 70678,
+      "sha256": "1804a3773847b58a001d148ce9456862ee8f5ea5585bf0cfa491a048d3917ea8",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b15-walking-motion.webp",
+        "start": 24,
+        "duration": 4,
+        "width": 888,
+        "height": 560,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 569798,
+        "sha256": "6d2b938d6a3ed6b9e1c5ace052d107b50b7914f64892a2055a550e33d1e178ce"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B16",
+      "key": "weight",
+      "title": "体重柱图选择",
+      "source": "ui02.mp4",
+      "crop": [
+        65,
+        697,
+        918,
+        964
+      ],
+      "times": [
+        24,
+        26,
+        28
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b16-weight.webp",
+      "width": 2575,
+      "height": 295,
+      "bytes": 37818,
+      "sha256": "f3deffb3ea49c50d135fc53ab1a9792c5188eaf9d6d0beedc22ae5f1169aa894",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b16-weight-motion.webp",
+        "start": 24,
+        "duration": 4,
+        "width": 853,
+        "height": 267,
+        "frames": 118,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 221854,
+        "sha256": "531a0ca160b238173644536d57fbc38f37094b50e9b55c9bda19180c522874dd"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B17",
+      "key": "activity-mix",
+      "title": "刻度活动条展开柱图",
+      "source": "ui02.mp4",
+      "crop": [
+        65,
+        993,
+        918,
+        1358
+      ],
+      "times": [
+        24,
+        26,
+        28
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b17-activity-mix.webp",
+      "width": 2575,
+      "height": 393,
+      "bytes": 50942,
+      "sha256": "03979469a63ece002da1b4433233b8307035d71e41a9da65e61a42832b8c0cae",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b17-activity-mix-motion.webp",
+        "start": 26,
+        "duration": 3.2,
+        "width": 853,
+        "height": 365,
+        "frames": 93,
+        "duration_ms": 3200,
+        "fps": 30,
+        "bytes": 340222,
+        "sha256": "ca6574ba030cb721b9fb24c3825cfbe6906a795783131745b30dd93ced83f896"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    },
+    {
+      "id": "B18",
+      "key": "nightly-rest",
+      "title": "睡眠棒棒糖图与月亮",
+      "source": "ui02.mp4",
+      "crop": [
+        960,
+        728,
+        1848,
+        1358
+      ],
+      "times": [
+        24,
+        26,
+        28
+      ],
+      "image": "assets/details/enterprise-workbenches/video-motion/b18-nightly-rest.webp",
+      "width": 2680,
+      "height": 658,
+      "bytes": 58196,
+      "sha256": "62c740a27d07fc9fd771236a6142a223b51e25b2dc36739120536c522d0ce97e",
+      "motion": {
+        "path": "assets/details/enterprise-workbenches/video-motion/b18-nightly-rest-motion.webp",
+        "start": 24,
+        "duration": 4,
+        "width": 888,
+        "height": 630,
+        "frames": 120,
+        "duration_ms": 4000,
+        "fps": 30,
+        "bytes": 439874,
+        "sha256": "a078c8db2e9243222d62fd0e61f892fffe88bd7df458c47f579b2563aff3a5d1"
+      },
+      "source_sha256": "8c041e869178db7d6381d63544afb39122a065b5550a5f39e1d20b595595853f"
+    }
+  ]
+}
