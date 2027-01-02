@@ -127,3 +127,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ## Portraits and photographs
 
 The original source credits the portraits to “All SVG Icons – Personified Free Avatars”. That credit is retained here and in the HTML. Photographs and portrait data are taken solely from the user-supplied files; no additional image licensing or origin claim is made.
+
+The combined reference also supports the user-supplied Lumen-Glide.html overview. Chinese UI copy and a CJK fallback are localized adaptations; motion geometry and embedded font/icon/photo resources are retained. The source overview SHA-256 is recorded in the HTML and motion contract.
