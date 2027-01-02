@@ -78,6 +78,8 @@ references/admin-motion.md，再读references/admin-pages.md里本次页面的�
 按references/admin-interaction-quality.md的动作分解与对应章节实现本页已有或要求的交互。
 有环形仪表或AI等待任务时读取admin-data-motion.md，对照保留32/34；月历改用Lumen11，
 先查重和冲突；原KPI、比例环、日期筛选及静态骨架不套新效果，已覆盖交互直接复用。
+OTP整组执行admin-components.md的clean-admin-otp-layout：有界等宽格组相对表单居中，
+窄屏适配可用宽度，不留单侧大片空白，也不拉大格子或间距填满宽表单。
 执行admin-components.md的clean-admin-caret-alignment：
 原生单行caret与本行文字一起垂直居中；OTP数字与自绘光标在格内双轴居中，
 只在真实输入聚焦、当前空格与有效插入点显示。检查输入/删除/粘贴/回填、错误态及缩放，
