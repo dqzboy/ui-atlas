@@ -2,29 +2,33 @@
  * Host children stay mounted across routes. update(current) is called by the router.
  */
 function mountAdminSidebarMotion(nav){
- const items=()=>[...nav.querySelectorAll('.admin-nav__item')],reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const items=()=>[...nav.querySelectorAll('.admin-nav__item')],visualRows=()=>[...nav.querySelectorAll('.admin-nav__item,.admin-nav__label')],reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const viewport=document.createElement('div'),indicator=document.createElement('div'),foreground=document.createElement('div');
  viewport.className='nav-indicator-viewport';indicator.className='nav-indicator';foreground.className='nav-foreground';
  viewport.setAttribute('aria-hidden','true');foreground.setAttribute('aria-hidden','true');viewport.inert=foreground.inert=true;
  viewport.append(indicator);nav.append(viewport,foreground);
  let clones=[],current=null,state=null,target=null,velocity=[0,0,0,0],raf=0,last=0,destroyed=false;
  function rect(e){const a=e.getBoundingClientRect(),b=nav.getBoundingClientRect();return[a.left-b.left+nav.scrollLeft,a.top-b.top+nav.scrollTop,a.width,a.height]}
- function rebuild(){foreground.replaceChildren();clones=items().map(e=>{const c=document.createElement('div');c.className='nav-white-item';for(const child of e.children)c.append(child.cloneNode(true));c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));foreground.append(c);return {e,c}})}
+ function rebuild(){foreground.replaceChildren();clones=visualRows().map(e=>{const c=document.createElement('div');c.className=e.matches('.admin-nav__label')?'nav-white-label':'nav-white-item';for(const child of e.childNodes)c.append(child.cloneNode(true));c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));foreground.append(c);return {e,c}})}
  function draw(){if(!state)return;const[x,y,w,h]=state;indicator.style.transform=`translate3d(${x}px,${y}px,0)`;indicator.style.width=w+'px';indicator.style.height=h+'px';
-  const menuRects=[];
-  for(const {e,c} of clones){if(!e.getClientRects().length){c.hidden=true;continue}const[a,b,cw,ch]=rect(e);menuRects.push(`M${a} ${b}h${cw}v${ch}h${-cw}Z`);Object.assign(c.style,{left:a+'px',top:b+'px',width:cw+'px',height:ch+'px'});const left=Math.max(a,x),right=Math.min(a+cw,x+w),top=Math.max(b,y),bottom=Math.min(b+ch,y+h);e.toggleAttribute('data-covered',left<=a+.1&&right>=a+cw-.1&&top<=b+.1&&bottom>=b+ch-.1);c.hidden=left>=right||top>=bottom;if(!c.hidden)c.style.clipPath=`inset(${top-b}px ${a+cw-right}px ${b+ch-bottom}px ${left-a}px round 10px)`;}
-  // Clip the moving blue surface to actual menu rows; group labels and gaps stay clear.
-  viewport.style.clipPath='path("'+menuRects.join('')+'")';
+  // One rounded mask follows the complete pill; never intersect the blue
+  // surface with a union of menu rows (that cuts it into horizontal strips).
+  const radius=Math.min(parseFloat(getComputedStyle(indicator).borderTopLeftRadius)||0,w/2,h/2);
+  const mask=`M${x+radius} ${y}H${x+w-radius}A${radius} ${radius} 0 0 1 ${x+w} ${y+radius}V${y+h-radius}A${radius} ${radius} 0 0 1 ${x+w-radius} ${y+h}H${x+radius}A${radius} ${radius} 0 0 1 ${x} ${y+h-radius}V${y+radius}A${radius} ${radius} 0 0 1 ${x+radius} ${y}Z`;
+  foreground.style.clipPath='path("'+mask+'")';
+  for(const {e,c} of clones){if(!e.getClientRects().length){c.hidden=true;e.removeAttribute('data-covered');continue}const[a,b,cw,ch]=rect(e);Object.assign(c.style,{left:a+'px',top:b+'px',width:cw+'px',height:ch+'px'});const left=Math.max(a,x),right=Math.min(a+cw,x+w),top=Math.max(b,y),bottom=Math.min(b+ch,y+h);e.toggleAttribute('data-covered',left<=a+.1&&right>=a+cw-.1&&top<=b+.1&&bottom>=b+ch-.1);c.hidden=left>=right||top>=bottom;}
+  // Group labels are non-interactive visual copies in the same foreground
+  // mask, so they stay readable during a crossing without cutting the pill.
  }
  function frame(now){if(destroyed)return;const dt=Math.min(.064,Math.max(.001,(now-last)/1000));last=now;let settling=true;
   for(let i=0;i<4;i++){const omega=18,d=state[i]-target[i],j=velocity[i]+omega*d,exp=Math.exp(-omega*dt);state[i]=target[i]+(d+j*dt)*exp;velocity[i]=(velocity[i]-omega*j*dt)*exp;if(Math.abs(state[i]-target[i])>.08||Math.abs(velocity[i])>.2)settling=false}
   draw();if(!settling)raf=requestAnimationFrame(frame);else{state=[...target];velocity=[0,0,0,0];raf=0;draw()}
  }
- function update(item,{immediate=false}={}){if(destroyed||!item)return;current=item;items().forEach(e=>{if(e===item)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});target=rect(item);if(!state||immediate||reduced.matches){cancelAnimationFrame(raf);raf=0;state=[...target];velocity=[0,0,0,0];draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+ function update(item,{immediate=false}={}){if(destroyed||!item)return;current=item;indicator.hidden=false;items().forEach(e=>{if(e===item)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});target=rect(item);if(!state||immediate||reduced.matches){cancelAnimationFrame(raf);raf=0;state=[...target];velocity=[0,0,0,0];draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
  function measure(){if(current?.isConnected)update(current,{immediate:!raf});else{indicator.hidden=true;clones.forEach(({c})=>c.hidden=true)}}
  const ro=new ResizeObserver(measure);ro.observe(nav);items().forEach(e=>ro.observe(e));nav.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',measure);reduced.addEventListener('change',measure);
  rebuild();document.fonts.ready.then(()=>{if(!destroyed)measure()});
- return{update,rebuild(){rebuild();items().forEach(e=>ro.observe(e));measure()},destroy(){destroyed=true;cancelAnimationFrame(raf);ro.disconnect();nav.removeEventListener('scroll',measure);window.removeEventListener('resize',measure);reduced.removeEventListener('change',measure);items().forEach(e=>e.removeAttribute('data-covered'));viewport.remove();foreground.remove()},get geometry(){return state&&[...state]}};
+ return{update,rebuild(){rebuild();items().forEach(e=>ro.observe(e));measure()},destroy(){destroyed=true;cancelAnimationFrame(raf);ro.disconnect();nav.removeEventListener('scroll',measure);window.removeEventListener('resize',measure);reduced.removeEventListener('change',measure);visualRows().forEach(e=>e.removeAttribute('data-covered'));viewport.remove();foreground.remove()},get geometry(){return state&&[...state]}};
 }
 // Everything below is demonstration wiring, not application router code.
 if(document.querySelector('.demo-shell')){
