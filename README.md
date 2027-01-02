@@ -28,19 +28,9 @@ New admin projects default to the [Clean Blue & White Admin](references/recipes/
   <br /><sub>Report transitions · Checklist reflow · Heatmap details</sub>
 </p>
 
-[34 interactive examples](references/templates/clean-admin/index.html) · Download the HTML and open it locally.
+[18 latest motion references](references/templates/admin-lumen/index.html) · [21 additional interaction examples](references/templates/clean-admin/index.html) · Download the HTML and open it locally.
 
-<p align="center"><sub>Pastel Rounded Admin</sub></p>
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="assets/details/enterprise-workbenches/pastel-admin-light.webp"><img src="assets/details/enterprise-workbenches/pastel-admin-light.webp" alt="Pastel admin dashboard · Light" width="100%" /></a>
-    </td>
-    <td width="50%" align="center">
-      <a href="assets/details/enterprise-workbenches/pastel-admin-dark.webp"><img src="assets/details/enterprise-workbenches/pastel-admin-dark.webp" alt="Pastel admin dashboard · Dark" width="100%" /></a>
-    </td>
-  </tr>
-</table>
+The latest references apply to both admin styles. Matching older animations have been replaced; real data, authentication, keyboard, and mobile behavior remain required.
 
 Requests for glassmorphism, glass effects, or frosted glass default to the [iOS / macOS Glass](references/recipes/ios-macos-glass.md) style, with material, component, and motion specifications plus high-resolution light and dark references.
 

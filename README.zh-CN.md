@@ -28,19 +28,9 @@
   <br /><sub>报告卡切换 · 清单补位 · 热力图展开</sub>
 </p>
 
-[34 项可操作参考](references/templates/clean-admin/index.html) · 下载 HTML 后在本地浏览器打开。
+[最新18组动效参考](references/templates/admin-lumen/index.html) · [21项补充交互](references/templates/clean-admin/index.html) · 下载 HTML 后在本地浏览器打开。
 
-<p align="center"><sub>柔彩圆角后台</sub></p>
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="assets/details/enterprise-workbenches/pastel-admin-light.webp"><img src="assets/details/enterprise-workbenches/pastel-admin-light.webp" alt="柔彩圆角后台 · 浅色" width="100%" /></a>
-    </td>
-    <td width="50%" align="center">
-      <a href="assets/details/enterprise-workbenches/pastel-admin-dark.webp"><img src="assets/details/enterprise-workbenches/pastel-admin-dark.webp" alt="柔彩圆角后台 · 深色" width="100%" /></a>
-    </td>
-  </tr>
-</table>
+最新动效适用于两套后台，重叠旧版已替换；真实数据、认证、键盘与移动适配仍按规范执行。
 
 要求玻璃拟态、玻璃效果或磨砂玻璃时，默认采用 [iOS / macOS 玻璃风格](references/recipes/ios-macos-glass.md)，内置材质、组件与动效规范，并附浅深高清参考。
 

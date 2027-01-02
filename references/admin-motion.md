@@ -1,5 +1,7 @@
 # 清爽蓝白后台：组件动效与状态实现
 
+**最新动作覆盖优先。**匹配[最新18组动效](admin-lumen-motion.md)的组件先看[源参考](templates/admin-lumen/index.html)，对应局部结构、外观、运动和时序取新版，删除重复旧实现；本页仅继续约束未重叠部分与业务／可访问性。不要让下文的通用默认值覆盖最新参考。
+
 这是 [后台风格配方](recipes/clean-admin.md) 的动效部分，几何与状态见 [组件规范](admin-components.md)，页面组合见 [逐页提示词](admin-pages.md)。目标是将同一套动画写进实际项目的可复用组件；参数和触发语义必须同时保留。按页面使用相关行，不能因为清单完整就让页面同时播放所有效果。
 
 ## 运行基线
@@ -46,7 +48,7 @@
 
 ## 按需数据动效与重复排除
 
-新增环形仪表、月度台历或AI任务等待时，读取[数据动效专项](admin-data-motion.md)，先按其“优先关系”查重。对应[可操作参考](templates/clean-admin/index.html)32–34：弧线／端点／读数同源，台历翻页保留真实月份与事项，任务等待只在pending运行。普通KPI、比例环、日期筛选和静态骨架继续沿用原规范；不叠扫光、手机灵动岛或视频镜头运动。已覆盖的日期金额联动、排序、上传、OTP、对象矩阵、拖拽及搜索轮播复用原章节，不重复新增。
+新增环形仪表、月度台历或AI任务等待时，读取[数据动效专项](admin-data-motion.md)，先按其“优先关系”查重。对应[保留参考](templates/clean-admin/index.html)32／34：弧线／端点／读数同源，任务等待只在pending运行；月历改用[最新11号](templates/admin-lumen/index.html)。普通KPI、比例环、日期筛选和静态骨架继续沿用原规范；不叠扫光、手机灵动岛或视频镜头运动。日期金额、排序、上传、OTP与轮播的局部实现改用最新18组；对象矩阵、拖拽及搜索保留原章节。
 
 ## 动效覆盖清单
 
@@ -57,11 +59,11 @@
 | 图标／表格操作按钮 | hover显背景与边界，按下轻移或缩放 | 160–200ms ease；表格按下translateY(1px) | 不能改变整行布局，保留操作名称 |
 | 勾选与切换项 | 仅真实checked变化更新小框／拇指；点击无关空白不播放动画、不闪标签选区 | 沿用已有库的局部状态过渡，不给整行active／ripple／transition:all | 按[点击稳定合同](admin-components.md#clean-admin-checkbox-click-stability)检查快速连击／双击、label一次切换、键盘focus-visible；不重挂载、不强制blur、不反复清空选区 |
 | 高风险删除 | 确认对象→真实二级认证→服务端删除成功后移除记录及补位 | 沿用Dialog与忙碌按钮时序，减弱动态直接更新结果 | 按[删除合同](admin-components.md#clean-admin-delete-step-up)执行；不在认证完成前播放删除动画或乐观移除，不以动画／第二次确认／滑动验证替代再认证；失败保留记录，晚到响应不越过取消 |
-| 侧栏项 | hover浅蓝，选中蓝色渐变，标签／图标／计数与背景同步换色 | hover背景120ms ease、阴影160ms；选中前景不补间 | active由当前路由驱动；按组件规范防闪动，不给菜单文字叠加淡入淡出或重挂载 |
+| 侧栏项 | 最新01号共享高亮连续跟随 | 源CSS420ms及实际测量位置 | 真实路由与hover预告分开，不能逐行淡入 |
 | 侧栏折叠／手机导航 | 桌面64px窄栏与完整栏互换；手机从左进入 | width／transform260ms spring | 桌面由侧栏内部按钮控制88px／256px壳层且保留原时序；移动按[遮罩分层与连续开关](admin-mobile.md#clean-admin-mobile-scrim)执行：不透明面板transform与独立遮罩opacity同步260ms，退出完成才撤模态 |
 | 打开的页面页签 | 标记移动到当前页签的位置并匹配宽度 | transform／width300ms spring，文字160ms | ResizeObserver与rAF测量；不滚动整个文档、不夺焦点 |
-| 分段选择 | 同一蓝色背景滑到选中项、白字切换 | transform280ms spring，白色前景与滑块同范围裁切 | radiogroup、单一Tab入口、方向键／Home／End；默认值需有效 |
-| 数字滚动 | 旧数字向上85%淡出，新数字从下85%进入 | 每段180ms spring，opacity180ms ease | 按位Transition out-in；从右侧稳定key，分隔符不占等宽数位 |
+| 分段选择 | 最新02号共享底面跟随 | 420ms cubic-bezier(.22,.8,.2,1) | 读最新18组与源CSS，真实value／键盘／禁用保留，不叠旧蓝块 |
+| 数字变化 | 最新09／10号局部字符替换 | y7→0、opacity .2→1、275ms源码曲线 | 只变化数位，删除旧180ms双层85%滚动 |
 | 状态徽标 | 同一位置图标缩小旋出、下一个放大归位；文案同步 | 图标／opacity每段140ms ease | out-in；scale(.5)、进-40deg／退40deg；loading图标900ms linear转圈 |
 | 大KPI | hover上移3px并增加阴影 | transform／shadow180ms ease | 入场动画结束须释放transform，或用外层做入场 |
 | KPI圆形箭头 | 无箭杆细chevron常显；入口hover／focus-visible由右上折角转为右尖括号，圆面变亮；离开复原 | rotate(-40deg→0)200ms ease | 外层32px、基准SVG15px；不能用完整↗替代；点击直达真实页面，不移动数值或hint |
@@ -86,7 +88,7 @@
 | 登录品牌标记 | hover轻上移1px、rotate(-2deg)、scale(1.03) | 220ms cubic-bezier(.2,.8,.2,1) | 只是标记微反馈，不让整页长期漂浮 |
 | 登录／通用输入与提交 | focus只强化原字段边界、密码显隐、错误行、忙碌箭头／文案 | 字段仅border-color约160ms；背景／内部填色阴影无补间，禁止transition:all；按钮复用上方 | 已有值再次点击、候选回填／取消与失焦聚焦不得瞬间闪蓝底；内填充常驻；显隐保留输入值／焦点，用户名／密码autocomplete、输入400字重及正常选区高亮保留 |
 | 拼图验证 | 指针／触摸move中实时跟随，拼图按同一进度映射；验证中转圈，错误可重试 | 拖动无easing或位置transition；验证spinner800ms linear | 轨道50px、thumb48px；range由input驱动，自定义按[移动端输入合同](admin-pages.md#clean-admin-login-slider-touch)处理手势／捕获／取消，ready后聚焦滑块 |
-| 保存设置 | dirty→保存中→成功绿面→恢复，spinner | 表面180ms ease；spinner720ms linear；成功反馈1600ms | 原视觉有约450ms最短反馈窗口；新产品不以它阻挡已完成结果或导航 |
+| 保存设置 | dirty→保存中→真实成功→恢复 | 最新07／17号局部文字275ms，反馈1450ms；固定按钮宽 | 真实结果驱动，失败留草稿，不设置阻挡已完成结果或导航的最短等待 |
 | 备份／任务运行 | 运行状态珠呼吸，动作图标转圈，完成切状态 | 珠1250ms ease-in-out；通用spin800ms；测试720ms、目标运行780ms linear | 珠50% scale1.06与7px柔环；任务结束停止，不展示真实日志作素材 |
 | 发布校验与图表加载 | 对应busy图标旋转，图表局部降透明与轻模糊 | 校验850ms linear；图表spinner720ms linear | 已加载数据优先保留；不让加载遮罩成为状态唯一说明 |
 | 静态加载骨架 | 等会话／数据时保留壳层与块状占位 | 无循环动效 | 不把静态原型误补成shimmer或重复入场 |
@@ -190,22 +192,13 @@
 
 分段筛选的完整结构、默认／选中／hover／focus／disabled、计数、窄屏与键盘实现见 [菜单与筛选规范](admin-navigation.md#clean-admin-segmented)。不能仅执行下面的动画摘要而沿用另一套按钮外观。
 
-分段选择用一个共享indicator，不在各项分别淡入蓝底。容器padding4px、圆角11px、桌面高38px起、移动高54px起；内部indicator从left4px、top/bottom4px开始，宽`(100%−8px)/N`，圆角7px，蓝色渐变`#3484ff → #1764e7`。以自身宽度为基准`translateX(index×100%)`，280ms spring移动；indicator不接收指针。执行[切换同步合同](admin-navigation.md#clean-admin-selection-sync)，只有被蓝面覆盖的部分显示白色前景。无法同步裁切时同帧切换整组，禁止保留移动蓝块却让目标文字提前变白。
-
-数据只有一个modelValue；左右键循环，Home/End首尾；只有当前选项tabindex0，其他−1。如果初始值不在options中，使用第一个有效值或显式空选项，同时保证视觉与aria-checked一致；不要让画出的第一段选中但全组都不可Tab进入。`role=radio`必须在radiogroup中，selected值与chip计数同步。
+分段选择的唯一动作与局部结构取[最新02号](templates/admin-lumen/index.html)，共享底面420ms源码曲线跟随实测矩形；状态、禁用与键盘语义见[分段合同](admin-navigation.md#clean-admin-segmented)，不再保留旧280ms蓝块实现。
 
 页面页签宽度可不等：渲染后测量当前项offsetLeft／offsetWidth，更新共享标记的transform／width，300ms spring；ResizeObserver监听轨道尺寸，watch当前页与打开列表后nextTick再测量。rAF只合并测量，不每帧无条件轮询。当前项在轨道外时只调整轨道scrollLeft，不能用默认scrollIntoView拉动整个文档。关闭项时选中邻页，清理observer和待执行frame。
 
 ## 数字、徽标与进度
 
 ```css
-.number-slot { display:inline-flex; overflow:hidden; line-height:1.2; }
-.number-slot.is-digit { width:.64em; justify-content:center; }
-.number-roll-enter-active,.number-roll-leave-active {
-  transition:transform 180ms cubic-bezier(.2,.75,.25,1),opacity 180ms ease;
-}
-.number-roll-enter-from { transform:translateY(85%); opacity:0; }
-.number-roll-leave-to { transform:translateY(-85%); opacity:0; }
 .badge-swap-enter-active,.badge-swap-leave-active {
   transition:transform 140ms ease,opacity 140ms ease;
 }
@@ -213,7 +206,7 @@
 .badge-swap-leave-to { opacity:0; transform:scale(.5) rotate(40deg); }
 ```
 
-数字格式化后逐字符显示，数位key取`digits.length-index`，每个字符再以digit作子key配合out-in过渡。屏幕阅读器读完整格式化值，动画字形aria-hidden；分隔符与小数点不误当数字。位数变化、1000→999、快速连续更新也要验证。数值一旦变化立即反映真实目标，不用计时器慢慢制造虚假中间业务数。
+数字局部变化改用[最新09／10号](admin-lumen-motion.md)，275ms y7→0及opacity .2→1，删除旧out-in双层版本；稳定字符槽、单位、小数和读屏终值保持。
 
 徽标只替换状态图标，外部胶囊位置稳定，label与tone同一数据源；loading图标循环，success／warning／danger／info静止。进度环按`ratio = total>0 ? clamp(value/total,0,1) : 0`，dasharray为2π×51，dashoffset=周长×(1−ratio)；配文字与可访问名称，减弱动态时直接到真实比例。
 
@@ -238,7 +231,7 @@
 - 文字提示复用库的hover/focus和180/100ms时序。菜单点击展开；Dialog、Drawer按其职责处理focus trap、关闭、Esc和return-focus。手机导航要可关闭、背景inert，桌面常驻侧栏不误标为模态对话框。
 - 账号提醒和重认证弹窗的入场是面板级200ms动画；只保留一个负责scale／translate的层，库遮罩可淡入。对于库已自带相同面板动画的目标，合并替换相应过渡，不能嵌套双重缩放。
 - 刷新与任务反馈的spinner仅在busy时出现。成功切绿面、错误保留能重试的说明。备份、校验和签名相关内容只取视觉状态，不复制原服务行为、安全策略或实际运行日志。
-- Toast／复制反馈短时呈现不夺取输入焦点；保留失败的行内信息。保存按钮有dirty、saving、saved与error状态，成功反馈约1600ms可自然消退，新编辑立刻清除旧成功提示。
+- Toast／复制反馈短时呈现不夺取输入焦点；保留失败的行内信息。保存按钮有dirty、saving、saved与error状态，成功反馈按最新07／18号约1450ms可自然消退，新编辑立刻清除旧成功提示。
 
 ## 减弱动态与检查
 

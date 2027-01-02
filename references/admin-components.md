@@ -1,5 +1,7 @@
 # 清爽蓝白后台：组件、按钮与全部状态
 
+**最新动作覆盖优先。**匹配[最新18组动效](admin-lumen-motion.md)的组件先看[源参考](templates/admin-lumen/index.html)，对应局部结构、外观、运动和时序取新版，删除重复旧实现；本页仅继续约束未重叠部分与业务／可访问性。不要让下文的通用默认值覆盖最新参考。
+
 配合 [设计基线](admin-design.md)、[页面组合](admin-pages.md) 和 [动效规范](admin-motion.md) 使用。此文件把原先的尺寸范围收敛为同风格的实现档位：已有明确参考值沿用；参考未精确规定的控件采用下方统一默认值，这些是落地约定而非逐像素原稿测量。用户的可访问性、明确风格或现有设计系统要求优先。
 
 实现或精修本页组件时必读[精细化实施与验收](admin-precision.md)，明确实际几何、排版、图标和适用状态，检查首帧与过渡过程；复用本页的蓝白档位，不以组件库默认外观代替。修复共享组件后复核本次使用它的页面组合。
@@ -632,10 +634,10 @@ disabled可让**整框**使用panel-muted，不能只让两端变灰；同时禁
 
 | 控件 | 本风格默认 | 语义与状态 |
 |---|---|---|
-| Switch | 40×20左右胶囊起点，thumb16、两侧2；开accent、关中性灰，必要时短“开／关”文字 | 保留项目库可访问实现；指示位置+名称表达值；saving时pending、失败回滚；表单保存型不伪称即时生效 |
+| Switch | 按最新16号：宽56、thumb29×22、位移21、320ms；设备控制按06号 | 保留项目库可访问实现；指示位置+名称表达值；saving时pending、失败回滚；表单保存型不伪称即时生效 |
 | Checkbox | 可见框16，圆角4，选中accent白Check，框与标签gap8 | unchecked／checked／indeterminate／disabled／focus俱全；大命中区wrapper；半选不是另一项真实值 |
 | Radio | 圆16，外边line、选中accent外环和中心圆点，标签gap8 | 单组选一，方向键；选中后不直接清空，允许无选择时提供明确选项；Select单选内部不用Radio圈 |
-| Segmented | 高38、padding4、外11内7圆角，共享蓝渐变indicator，单项字11–12 | 同组等分短文案，默认值有效；选中标签／图标／计数在hover、按下和focus-visible时仍为白色，蓝底不能被白色hover面覆盖，按钮保持透明；未选蓝字；键盘可达；280ms移动；完整状态CSS见admin-navigation |
+| Segmented | 按最新02号：padding4、外圆角16、字号13，共享浅色底面420ms移动 | 同组短文案，默认值有效；深色前景保持可读，不提前变白；键盘可达；结构和状态见admin-navigation及admin-lumen-motion |
 | Toggle／Chip | 28–32高紧凑标签、左右8–10、圆角7，未选浅面／选中浅蓝蓝字 | 多选和单选通过实际语义表达；删除chip有独立按钮名称，不因hover才让触屏用户看到删除 |
 
 <a id="clean-admin-checkbox-click-stability"></a>

@@ -4,6 +4,8 @@
 
 按实际业务对象选择结构：物流配载、企业门户、AI 工具、招聘、生产任务和统计列表的任务目标各不相同。先看条目摘要和静态总览，再查看相关单图细节；不要只因都采用蓝色就互换工作流。
 
+两套后台的重复动效统一采用[最新18组源码与动作合同](admin-lumen-motion.md)，先打开[可操作参考](templates/admin-lumen/index.html)再实施。旧重叠版本已移除，未重复业务场景保留。
+
 ## 证据与实现边界
 
 - 静态总览按图片编号从左到右、从上到下阅读；编号代表独立图片，不代表时间或交互状态。单图链接保留裁切后的完整分辨率。
@@ -113,12 +115,12 @@
 
 <!-- ui-atlas:details enterprise-workbenches/clean-admin -->
 - 原尺寸图片：[01 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-login.webp) · [02 · 704×652](../assets/details/enterprise-workbenches/clean-admin-login-puzzle.webp) · [03 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-overview.webp) · [04 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-overview-dark.webp) · [05 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-products.webp) · [06 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-docs.webp) · [07 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-account.webp) · [08 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-settings.webp) · [09 · 3840×2160](../assets/details/enterprise-workbenches/clean-admin-components.webp) · [10 · 290×78](../assets/details/enterprise-workbenches/clean-admin-arrow-default.webp) · [11 · 290×78](../assets/details/enterprise-workbenches/clean-admin-arrow-expanded.webp)。
-- 清晰度边界：页面图用于布局和材质；交互动图仅记录报告卡、清单和热力图的本地实现，以半速展示。静态对照图从上至下为起点、中间和终点。34项HTML示例中的上传、断网、权限、校验和续期均为明确标注的本地演示，不证明真实服务、原片逐帧一致或真机触摸通过。目标项目仍须按规范验证。
+- 清晰度边界：页面图用于布局和材质；交互动图仅记录报告卡、清单和热力图的本地实现，以半速展示。静态对照图从上至下为起点、中间和终点。21项保留HTML示例中的上传、断网、权限、校验和续期均为明确标注的本地演示，不证明真实服务、原片逐帧一致或真机触摸通过。目标项目仍须按规范验证。
 
 ![清爽蓝白后台、登录与组件动效：原尺寸独立参考](../assets/details/enterprise-workbenches/clean-admin-overview.webp)
 
 - 连续动效：[三栏循环 · 1203×474](../assets/details/enterprise-workbenches/clean-admin-interactions.webp)；[关键状态 · 1203×1252](../assets/details/enterprise-workbenches/clean-admin-interaction-states.webp)。
-- [34项可操作参考](templates/clean-admin/index.html)：保存HTML后用浏览器打开，支持主题、速度、减少动态、分类与重置。
+- [21项保留可操作参考](templates/clean-admin/index.html)：保存HTML后用浏览器打开，支持主题、速度、减少动态、分类与重置。
 
 ![报告切换、清单补位与热力图展开](../assets/details/enterprise-workbenches/clean-admin-interactions.webp)
 <!-- /ui-atlas:details -->

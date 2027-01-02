@@ -1,5 +1,7 @@
 # 清爽蓝白后台：工作台图表与完整概览
 
+匹配[最新18组动效](admin-lumen-motion.md)的局部组件，外观与路径／时序使用最新源码，重复旧版本已移除；本页继续定义真实页面组合、数据、认证与无障碍。月历采用新11号，不重加卷纸台历；未重叠图表和壳层保持本页规则。
+
 用于包含“工作台／运营概览／Dashboard”的后台，配合[逐页规范](admin-pages.md)、[组件规范](admin-components.md)、[设计基线](admin-design.md)及[动效规范](admin-motion.md)。已有[概览高清图](../assets/details/enterprise-workbenches/clean-admin-overview.webp)用于核对卡片、主图表和快捷卡；本文件补齐下方的状态进度环、对象对比和活动模块。截图只覆盖可见区域，不能据此删掉完整工作台的其余模块。
 
 ## 工作台的组合与业务映射

@@ -2,12 +2,22 @@
 """Build a reproducible skill ZIP with declared compact recipe media."""
 from pathlib import Path
 import argparse
+import json
 import zipfile
 
 from validate_library import validate
 from media_store import load_manifest, local_media
 from detail_media import load_quality, validate_quality
 from reference_docs import lightweight_document, offline_document
+
+
+def package_payload(path):
+    """Keep editable JSON readable on disk and compact in the distributed skill."""
+    payload = path.read_bytes()
+    if path.suffix == '.json':
+        return json.dumps(json.loads(payload), ensure_ascii=False,
+                          separators=(',', ':')).encode()
+    return payload
 
 
 def main():
@@ -29,9 +39,15 @@ def main():
     # Bound both groups so adding a demo cannot silently bundle an application.
     templates = [p for p in paths if p.is_relative_to(root / 'references/templates')]
     core = [p for p in paths if p not in templates]
-    if sum(p.stat().st_size for p in core) > 2 * 1024 * 1024:
+    if sum(len(package_payload(p)) for p in core) > 2 * 1024 * 1024:
         raise SystemExit('Core skill exceeds 2 MiB; inspect unexpected bundled content.')
-    if sum(p.stat().st_size for p in templates) > 256 * 1024:
+    # The deduplicated 18-scene source reference includes one embedded font and
+    # photo set. Keep its allowance separate from the existing demo budget.
+    lumen_templates = [p for p in templates
+                       if p.is_relative_to(root / 'references/templates/admin-lumen')]
+    if sum(p.stat().st_size for p in lumen_templates) > 512 * 1024:
+        raise SystemExit('Lumen reference exceeds 512 KiB; inspect repeated assets or scripts.')
+    if sum(p.stat().st_size for p in templates if p not in lumen_templates) > 256 * 1024:
         raise SystemExit('Runnable references exceed 256 KiB; inspect unexpected template content.')
     bundled = [root / p for p, record in load_manifest(root)['files'].items()
                if record.get('bundled')]
@@ -75,7 +91,7 @@ def main():
             info = zipfile.ZipInfo('ui-atlas/' + relative, (2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            payload = path.read_bytes()
+            payload = package_payload(path)
             if path.suffix == '.md':
                 if args.with_media:
                     prefix = '../' * (len(Path(relative).parts) - 1)
